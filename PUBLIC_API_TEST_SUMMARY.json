@@ -1,0 +1,13 @@
+{
+  "mode": "live_public_keyless_diagnostic",
+  "checked_utc": "2026-12-06T19:06:54.229911+00:00",
+  "coingecko_access": "public_keyless_not_analyst",
+  "solana_finalized_slot": 478293599,
+  "accounts_requested": 2,
+  "accounts_observed": 2,
+  "assets_with_valid_fresh_prices": 2,
+  "assets_requested": 2,
+  "valuation_complete": true,
+  "decision": "INVESTIGATE",
+  "analyst_verified": false
+}
