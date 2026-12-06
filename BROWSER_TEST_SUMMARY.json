@@ -1,0 +1,30 @@
+{
+  "mode": "synthetic",
+  "browser": "Chrome headless on macOS",
+  "date": "2026-12-06",
+  "verified_steps": [
+    "BASELINE",
+    "INVESTIGATE",
+    "BACKOFF"
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/step-0.png",
+      "width": 1440,
+      "height": 1180,
+      "sha256": "a67e6682d4f8d5dc1bb4dfa481028d2c7b679f56835ce003bc8ac7cfc7b50379"
+    },
+    {
+      "file": "screenshots/step-1.png",
+      "width": 1440,
+      "height": 1180,
+      "sha256": "bb1a82a2afdc470889be928876ca75d5cf4a1422da71df203513006f27ef5b67"
+    },
+    {
+      "file": "screenshots/step-2.png",
+      "width": 1440,
+      "height": 1180,
+      "sha256": "bd7d41e36e7f9a6308b6a23b282a4a6001b715ae5b4efe98c05bf59c446d35a1"
+    }
+  ]
+}

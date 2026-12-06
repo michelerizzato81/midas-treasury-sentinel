@@ -1,0 +1,20 @@
+{
+  "mode": "live_rpc_only",
+  "checked_utc": "2026-12-06T18:08:21.231133+00:00",
+  "finalized_slot": 478277110,
+  "accounts": [
+    {
+      "label": "Marinade reserve SOL PDA",
+      "kind": "sol",
+      "status": "observed",
+      "decimals_validated": false
+    },
+    {
+      "label": "Marinade treasury mSOL account",
+      "kind": "spl",
+      "status": "observed",
+      "decimals_validated": true
+    }
+  ],
+  "coingecko_tested": false
+}

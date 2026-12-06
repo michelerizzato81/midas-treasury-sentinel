@@ -1,0 +1,613 @@
+{
+  "mode": "synthetic",
+  "scenario": "Baseline, mixed loss/runway breach, missing price, recovery",
+  "reports": [
+    {
+      "version": "0.3",
+      "mode": "synthetic",
+      "decision": "BASELINE",
+      "details": [
+        {
+          "account": "Synthetic SOL reserve",
+          "address": "D29ApUbcEfdJTU3sWbj1Vef5rT2z6tXFvALDGN32JA8c",
+          "asset": "SOL",
+          "status": "observed",
+          "quantity": "100",
+          "usd": "10000",
+          "account_state": "native",
+          "usd_per_unit": "100",
+          "price_at": 990
+        },
+        {
+          "account": "Synthetic mSOL holding",
+          "address": "8YdV9aUD8Yd3n5CBjXVFS8pHEcqvywEoTX91MABL9Reg",
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "status": "observed",
+          "quantity": "50",
+          "usd": "6250",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "125",
+          "price_at": 990
+        },
+        {
+          "account": "Synthetic operating USDC",
+          "address": "46Vkpz1Q8HrnTLqcLQcEQTgE8ig2Vc26HwNvLSnqz5w1",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "status": "observed",
+          "quantity": "20000",
+          "usd": "20000",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "1",
+          "price_at": 990
+        }
+      ],
+      "alerts": [],
+      "allocation": [
+        {
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "usd": "20000",
+          "percent": "55.17241379310344827586206896551724137931034482758620689655172413793103"
+        },
+        {
+          "asset": "SOL",
+          "usd": "10000",
+          "percent": "27.58620689655172413793103448275862068965517241379310344827586206896552"
+        },
+        {
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "usd": "6250",
+          "percent": "17.24137931034482758620689655172413793103448275862068965517241379310345"
+        }
+      ],
+      "valuation_complete": true,
+      "total_usd": "36250",
+      "priced_subtotal_usd": "36250",
+      "runway": {
+        "eligible_accounts": 1,
+        "eligible_usdc_value_usd": "20000",
+        "configured_monthly_expense_usd": "2000",
+        "indicative_months": "10"
+      },
+      "evidence": {
+        "slot": 100,
+        "balance_at": 1000,
+        "observed_at": 1000,
+        "price_timestamps": {
+          "SOL": 990,
+          "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": 990,
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 990
+        },
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "max_asset_percent": "65",
+        "minimum_runway_months": "6",
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko \u2014 native SOL",
+          "url": "https://docs.coingecko.com/reference/simple-price"
+        },
+        {
+          "name": "Data provided by CoinGecko \u2014 mint-specific prices",
+          "url": "https://docs.coingecko.com/reference/simple-token-price"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        },
+        {
+          "name": "Circle canonical Solana USDC mint",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+        }
+      ],
+      "limitations": [
+        "Only explicitly configured accounts; no owner discovery, staking, debt, LP look-through or complete treasury NAV.",
+        "A single finalized slot covers on-chain balances; market-price timestamps differ.",
+        "Indicative market valuation is not executable liquidity or proof of ownership.",
+        "Runway uses configured monthly expenditure and selected, unfrozen canonical USDC accounts; not a forecast or proof of spendability.",
+        "Net balance effects do not identify underlying transfers. No signing, custody, trades or investment recommendations.",
+        "Classic SPL accounts only; Token-2022 and wrapped SOL excluded. Native lamports may include locked rent or program-controlled funds."
+      ],
+      "new_events": [],
+      "reason": "No new event",
+      "next_seconds": 120
+    },
+    {
+      "version": "0.3",
+      "mode": "synthetic",
+      "decision": "INVESTIGATE",
+      "details": [
+        {
+          "account": "Synthetic SOL reserve",
+          "address": "D29ApUbcEfdJTU3sWbj1Vef5rT2z6tXFvALDGN32JA8c",
+          "asset": "SOL",
+          "status": "observed",
+          "quantity": "90",
+          "usd": "8100",
+          "account_state": "native",
+          "usd_per_unit": "90",
+          "price_at": 1050,
+          "net_usd": "-1900",
+          "balance_effect_usd": "-1000",
+          "price_effect_usd": "-900"
+        },
+        {
+          "account": "Synthetic mSOL holding",
+          "address": "8YdV9aUD8Yd3n5CBjXVFS8pHEcqvywEoTX91MABL9Reg",
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "status": "observed",
+          "quantity": "50",
+          "usd": "5600",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "112",
+          "price_at": 1050,
+          "net_usd": "-650",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "-650"
+        },
+        {
+          "account": "Synthetic operating USDC",
+          "address": "46Vkpz1Q8HrnTLqcLQcEQTgE8ig2Vc26HwNvLSnqz5w1",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "status": "observed",
+          "quantity": "9000",
+          "usd": "9000",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "1",
+          "price_at": 1050,
+          "net_usd": "-11000",
+          "balance_effect_usd": "-11000",
+          "price_effect_usd": "0"
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "runway_below_policy",
+          "months": "4.5",
+          "threshold_months": "6"
+        },
+        {
+          "kind": "portfolio_drift",
+          "anchor_slot": 100,
+          "percent": "-37.37931034482758620689655172",
+          "before_usd": "36250",
+          "after_usd": "22700"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic SOL reserve",
+          "metric": "balance",
+          "anchor_slot": 100,
+          "percent": "-10.0",
+          "before": "100",
+          "after": "90"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic SOL reserve",
+          "metric": "price",
+          "anchor_slot": 100,
+          "percent": "-10.0",
+          "before": "100",
+          "after": "90"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic mSOL holding",
+          "metric": "price",
+          "anchor_slot": 100,
+          "percent": "-10.400",
+          "before": "125",
+          "after": "112"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic operating USDC",
+          "metric": "balance",
+          "anchor_slot": 100,
+          "percent": "-55.00",
+          "before": "20000",
+          "after": "9000"
+        }
+      ],
+      "allocation": [
+        {
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "usd": "9000",
+          "percent": "39.64757709251101321585903083700440528634361233480176211453744493392070"
+        },
+        {
+          "asset": "SOL",
+          "usd": "8100",
+          "percent": "35.68281938325991189427312775330396475770925110132158590308370044052863"
+        },
+        {
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "usd": "5600",
+          "percent": "24.66960352422907488986784140969162995594713656387665198237885462555066"
+        }
+      ],
+      "valuation_complete": true,
+      "total_usd": "22700",
+      "priced_subtotal_usd": "22700",
+      "runway": {
+        "eligible_accounts": 1,
+        "eligible_usdc_value_usd": "9000",
+        "configured_monthly_expense_usd": "2000",
+        "indicative_months": "4.5"
+      },
+      "evidence": {
+        "slot": 101,
+        "balance_at": 1060,
+        "observed_at": 1060,
+        "price_timestamps": {
+          "SOL": 1050,
+          "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": 1050,
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 1050
+        },
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "max_asset_percent": "65",
+        "minimum_runway_months": "6",
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko \u2014 native SOL",
+          "url": "https://docs.coingecko.com/reference/simple-price"
+        },
+        {
+          "name": "Data provided by CoinGecko \u2014 mint-specific prices",
+          "url": "https://docs.coingecko.com/reference/simple-token-price"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        },
+        {
+          "name": "Circle canonical Solana USDC mint",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+        }
+      ],
+      "limitations": [
+        "Only explicitly configured accounts; no owner discovery, staking, debt, LP look-through or complete treasury NAV.",
+        "A single finalized slot covers on-chain balances; market-price timestamps differ.",
+        "Indicative market valuation is not executable liquidity or proof of ownership.",
+        "Runway uses configured monthly expenditure and selected, unfrozen canonical USDC accounts; not a forecast or proof of spendability.",
+        "Net balance effects do not identify underlying transfers. No signing, custody, trades or investment recommendations.",
+        "Classic SPL accounts only; Token-2022 and wrapped SOL excluded. Native lamports may include locked rent or program-controlled funds."
+      ],
+      "new_events": [
+        {
+          "kind": "runway_below_policy",
+          "months": "4.5",
+          "threshold_months": "6"
+        },
+        {
+          "kind": "portfolio_drift",
+          "anchor_slot": 100,
+          "percent": "-37.37931034482758620689655172",
+          "before_usd": "36250",
+          "after_usd": "22700"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic SOL reserve",
+          "metric": "balance",
+          "anchor_slot": 100,
+          "percent": "-10.0",
+          "before": "100",
+          "after": "90"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic SOL reserve",
+          "metric": "price",
+          "anchor_slot": 100,
+          "percent": "-10.0",
+          "before": "100",
+          "after": "90"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic mSOL holding",
+          "metric": "price",
+          "anchor_slot": 100,
+          "percent": "-10.400",
+          "before": "125",
+          "after": "112"
+        },
+        {
+          "kind": "position_drift",
+          "account": "Synthetic operating USDC",
+          "metric": "balance",
+          "anchor_slot": 100,
+          "percent": "-55.00",
+          "before": "20000",
+          "after": "9000"
+        }
+      ],
+      "reason": "New policy or evidence event",
+      "next_seconds": 60
+    },
+    {
+      "version": "0.3",
+      "mode": "synthetic",
+      "decision": "BACKOFF",
+      "details": [
+        {
+          "account": "Synthetic SOL reserve",
+          "address": "D29ApUbcEfdJTU3sWbj1Vef5rT2z6tXFvALDGN32JA8c",
+          "asset": "SOL",
+          "status": "observed",
+          "quantity": "90",
+          "usd": "8100",
+          "account_state": "native",
+          "usd_per_unit": "90",
+          "price_at": 1110,
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        },
+        {
+          "account": "Synthetic mSOL holding",
+          "address": "8YdV9aUD8Yd3n5CBjXVFS8pHEcqvywEoTX91MABL9Reg",
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "status": "observed",
+          "quantity": "50",
+          "usd": "5600",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "112",
+          "price_at": 1110,
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        },
+        {
+          "account": "Synthetic operating USDC",
+          "address": "46Vkpz1Q8HrnTLqcLQcEQTgE8ig2Vc26HwNvLSnqz5w1",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "status": "unpriced",
+          "quantity": "9000",
+          "usd": null,
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "incomplete_valuation",
+          "missing": [
+            "Synthetic operating USDC: price unavailable"
+          ]
+        }
+      ],
+      "allocation": [
+        {
+          "asset": "SOL",
+          "usd": "8100",
+          "percent": null
+        },
+        {
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "usd": "5600",
+          "percent": null
+        }
+      ],
+      "valuation_complete": false,
+      "total_usd": null,
+      "priced_subtotal_usd": "13700",
+      "runway": {
+        "eligible_accounts": 1,
+        "eligible_usdc_value_usd": null,
+        "configured_monthly_expense_usd": "2000",
+        "indicative_months": null
+      },
+      "evidence": {
+        "slot": 102,
+        "balance_at": 1120,
+        "observed_at": 1120,
+        "price_timestamps": {
+          "SOL": 1110,
+          "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": 1110,
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": null
+        },
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "max_asset_percent": "65",
+        "minimum_runway_months": "6",
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko \u2014 native SOL",
+          "url": "https://docs.coingecko.com/reference/simple-price"
+        },
+        {
+          "name": "Data provided by CoinGecko \u2014 mint-specific prices",
+          "url": "https://docs.coingecko.com/reference/simple-token-price"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        },
+        {
+          "name": "Circle canonical Solana USDC mint",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+        }
+      ],
+      "limitations": [
+        "Only explicitly configured accounts; no owner discovery, staking, debt, LP look-through or complete treasury NAV.",
+        "A single finalized slot covers on-chain balances; market-price timestamps differ.",
+        "Indicative market valuation is not executable liquidity or proof of ownership.",
+        "Runway uses configured monthly expenditure and selected, unfrozen canonical USDC accounts; not a forecast or proof of spendability.",
+        "Net balance effects do not identify underlying transfers. No signing, custody, trades or investment recommendations.",
+        "Classic SPL accounts only; Token-2022 and wrapped SOL excluded. Native lamports may include locked rent or program-controlled funds."
+      ],
+      "reason": "Incomplete valuation; retain last complete observation.",
+      "next_seconds": 240
+    },
+    {
+      "version": "0.3",
+      "mode": "synthetic",
+      "decision": "INVESTIGATE",
+      "details": [
+        {
+          "account": "Synthetic SOL reserve",
+          "address": "D29ApUbcEfdJTU3sWbj1Vef5rT2z6tXFvALDGN32JA8c",
+          "asset": "SOL",
+          "status": "observed",
+          "quantity": "90",
+          "usd": "8100",
+          "account_state": "native",
+          "usd_per_unit": "90",
+          "price_at": 1170,
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        },
+        {
+          "account": "Synthetic mSOL holding",
+          "address": "8YdV9aUD8Yd3n5CBjXVFS8pHEcqvywEoTX91MABL9Reg",
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "status": "observed",
+          "quantity": "50",
+          "usd": "5600",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "112",
+          "price_at": 1170,
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        },
+        {
+          "account": "Synthetic operating USDC",
+          "address": "46Vkpz1Q8HrnTLqcLQcEQTgE8ig2Vc26HwNvLSnqz5w1",
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "status": "observed",
+          "quantity": "9000",
+          "usd": "9000",
+          "account_state": "initialized",
+          "authority": "6xphJRr6iGzRvyXJdCSwG445ds4MMdFx7BRWcUaD9H5X",
+          "delegated": false,
+          "usd_per_unit": "1",
+          "price_at": 1170,
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "runway_below_policy",
+          "months": "4.5",
+          "threshold_months": "6"
+        }
+      ],
+      "allocation": [
+        {
+          "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "usd": "9000",
+          "percent": "39.64757709251101321585903083700440528634361233480176211453744493392070"
+        },
+        {
+          "asset": "SOL",
+          "usd": "8100",
+          "percent": "35.68281938325991189427312775330396475770925110132158590308370044052863"
+        },
+        {
+          "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+          "usd": "5600",
+          "percent": "24.66960352422907488986784140969162995594713656387665198237885462555066"
+        }
+      ],
+      "valuation_complete": true,
+      "total_usd": "22700",
+      "priced_subtotal_usd": "22700",
+      "runway": {
+        "eligible_accounts": 1,
+        "eligible_usdc_value_usd": "9000",
+        "configured_monthly_expense_usd": "2000",
+        "indicative_months": "4.5"
+      },
+      "evidence": {
+        "slot": 103,
+        "balance_at": 1180,
+        "observed_at": 1180,
+        "price_timestamps": {
+          "SOL": 1170,
+          "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": 1170,
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 1170
+        },
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "max_asset_percent": "65",
+        "minimum_runway_months": "6",
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko \u2014 native SOL",
+          "url": "https://docs.coingecko.com/reference/simple-price"
+        },
+        {
+          "name": "Data provided by CoinGecko \u2014 mint-specific prices",
+          "url": "https://docs.coingecko.com/reference/simple-token-price"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        },
+        {
+          "name": "Circle canonical Solana USDC mint",
+          "url": "https://developers.circle.com/stablecoins/usdc-contract-addresses"
+        }
+      ],
+      "limitations": [
+        "Only explicitly configured accounts; no owner discovery, staking, debt, LP look-through or complete treasury NAV.",
+        "A single finalized slot covers on-chain balances; market-price timestamps differ.",
+        "Indicative market valuation is not executable liquidity or proof of ownership.",
+        "Runway uses configured monthly expenditure and selected, unfrozen canonical USDC accounts; not a forecast or proof of spendability.",
+        "Net balance effects do not identify underlying transfers. No signing, custody, trades or investment recommendations.",
+        "Classic SPL accounts only; Token-2022 and wrapped SOL excluded. Native lamports may include locked rent or program-controlled funds."
+      ],
+      "new_events": [
+        {
+          "kind": "source_recovered"
+        }
+      ],
+      "reason": "New policy or evidence event",
+      "next_seconds": 60
+    }
+  ]
+}

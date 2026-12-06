@@ -1,0 +1,97 @@
+# MIDAS | Treasury Sentinel
+**Release candidate v0.3 — 6 December 2026**
+
+A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
+
+## Quick start
+
+Python 3.9+ on Linux or macOS; no third-party packages required.
+
+    python3 -m unittest -v
+    python3 portfolio.py --demo > portfolio_demo.json
+    python3 render_portfolio.py
+    python3 ask.py --report portfolio_demo.json --step 1 --tool runway
+    python3 ask.py --report portfolio_demo.json --step 1 --tool allocation
+
+Open docs/index.html in your browser. The four demo steps are generated from the actual engine with synthetic balances and synthetic prices. They do not represent a real treasury. No network request or API key is required for this demonstration.
+
+## Live run
+
+Supply your own authorized CoinGecko Analyst key in the process environment. The included .env.example is an empty placeholder; it is not automatically loaded. Never commit credentials or post them in chat, screenshots, or videos. Confirm that your access terms cover this project before any live run.
+
+    python3 portfolio.py --config portfolio.example.json --rpc-check
+    python3 portfolio.py --config portfolio.example.json --state private_state/portfolio.json --report private_output/latest.json --cycles 1
+
+The first command performs a Solana-only adapter check and does not request CoinGecko data. The second requires authorized API access. A bounded run supports 1–20 observations and selects the interval autonomously. A changed configuration requires a fresh state file. No background service or scheduler is installed. No subscriptions, renewal, purchases or financial actions are authorized by the software.
+
+The example watchlist contains two documented Marinade public accounts: a reserve SOL PDA and a treasury mSOL token account. They are distinct protocol accounts, not a consolidated treasury. Their price and balance values are not included in the repository. The optional expenditure assumption is intentionally unset for this real watchlist; runway is not inferred from blockchain data.
+
+## How CoinGecko API is used
+
+- Pro /simple/price supplies SOL/USD and its source update timestamp.
+- Pro /simple/token_price/solana supplies mint-address-specific prices, not ticker matches. The returned source timestamp is validated for each asset.
+- A missing or invalid quote makes the portfolio valuation incomplete, rather than silently assigning a zero price. An incomplete valuation cannot advance the accepted complete-state anchor.
+- USDC is valued at the observed quote, not hardcoded to one dollar. A price deviation over 2% from the reference dollar value creates an inspection event, not a claim about redemption or solvency.
+
+Data provided by [CoinGecko API](https://www.coingecko.com/en/api). Synthetic examples are explicitly labeled. Real market data should remain private unless redistribution is permitted by the relevant terms.
+
+## How Solana is used
+
+A single getMultipleAccounts request at finalized commitment retrieves native lamports and parsed classic SPL token accounts at the same context slot. Token amounts use the integer raw amount and validated decimals, not floating-point UI amounts. The engine rejects unexpected mints, invalid account types, invalid amounts, wrong expected token authority, and duplicate accounts. Token-2022 and wrapped SOL are deliberately unsupported; this prevents unsupported extension semantics and accidental wrapped/native double-counting.
+
+The account scope is explicit: up to 20 configured accounts, not owner discovery or full protocol coverage. Missing accounts differ from observed zero balances. Frozen and delegated positions may have an indicative market value but are excluded from eligible runway. No wallet access, private keys, signing, custody, trades or transactions.
+
+Sources:
+- https://docs.coingecko.com/reference/simple-price
+- https://docs.coingecko.com/reference/simple-token-price
+- https://solana.com/docs/rpc/http/getmultipleaccounts
+- https://docs.marinade.finance/developers/contract-addresses/
+- https://developers.circle.com/stablecoins/usdc-contract-addresses
+- https://github.com/solana-foundation/solana-dev-skill/blob/main/skills/solana-dev/references/tokens.md
+
+## Decision loop
+
+- BASELINE establishes a complete observation.
+- WATCH continues normal monitoring (120 seconds by default).
+- INVESTIGATE raises an event on accumulated balance/price/portfolio drift, account metadata changes, threshold crossings, or source recovery (60 seconds by default).
+- BACKOFF preserves the previous complete observation and increases the interval on consecutive source failures (up to 900 seconds by default).
+
+Prices and quantities are represented as Decimal values. For comparable observations, the two-point change in value is separated into:
+
+    V1 - V0 = (B1 - B0) * P0 + B1 * (P1 - P0)
+
+The first term is a net balance effect, not transaction attribution. The second term is a price effect. Repeated persistent conditions are distinguished from new events. Portfolio concentration is shown only when the configured scope has complete valuation.
+
+The indicative runway equals the value of explicitly eligible, initialized, undelegated canonical USDC accounts divided by an operator-configured monthly USD expense. Eligibility requires an expected token authority. It is not a forecast of spending, liquidity, redemption or control. Price, risk thresholds and expenses are independent input parameters. The defaults are example policy choices, not financial recommendations.
+
+## Grounded agent queries
+
+    python3 ask.py --report portfolio_demo.json --step 1 --tool alerts
+    python3 ask.py --report portfolio_demo.json --step 1 --tool evidence
+    python3 ask.py --report portfolio_demo.json --step 1 --tool account --account "Synthetic operating USDC"
+
+An optional already-installed local Ollama model routes natural-language questions to allow-listed, read-only report tools:
+
+    python3 ask.py --report portfolio_demo.json --step 1 --question "How much runway remains?" --model YOUR_LOCAL_MODEL
+
+The model sees only the question and tool schema; numeric answers are extracted from the report, not generated by the model. The autonomous decision loop does not depend on an LLM. No model is downloaded and no paid AI endpoint is invoked. Model routing has mock tests, not a completed real-model integration test.
+
+## Validation, limitations and build window
+
+- 79 automated tests passed on EFESTO on 6 December 2026, including the native-SOL engine, multi-asset accounting, invalid/missing evidence and query routing.
+- Independent live Solana RPC adapter check: two documented accounts observed at finalized slot 478277110 (18:08:21 UTC), including an mSOL SPL account whose configured decimals matched the parsed response. See RPC_TEST_SUMMARY.json for aggregate evidence only.
+- Live CoinGecko integration for this project has not yet been verified. The adapters and complete decision scenarios have synthetic/mock tests. No fabricated live success is claimed.
+- The four-step interactive browser demo is generated from the engine output. Three states (baseline, anomaly and missing price) were rendered and checked in Chrome on macOS; see the screenshots and BROWSER_TEST_SUMMARY.json. A 51-second captioned demo MP4 has been generated from these actual browser screenshots and decoded successfully. It is not yet hosted publicly; see VIDEO_TEST_SUMMARY.json.
+- No complete treasury NAV, debt, staking or LP look-through; indicative mark-to-market values only. Native lamports may contain program-controlled or rent-restricted funds.
+- Built from 6 December 2026. AI-assisted implementation. Candidate only, not yet published or submitted. Human review before submission.
+
+
+## Screenshots
+
+All screenshots show synthetic scenarios rendered by the working demo.
+
+![Baseline](screenshots/step-0.png)
+
+![Anomaly](screenshots/step-1.png)
+
+![Incomplete evidence](screenshots/step-2.png)

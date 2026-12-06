@@ -1,0 +1,192 @@
+{
+  "mode": "synthetic",
+  "scenario": "Baseline, mixed balance/price decline, source failure, recovery",
+  "reports": [
+    {
+      "version": "0.2",
+      "mode": "synthetic",
+      "decision": "BASELINE",
+      "reason": "No new alert threshold crossed",
+      "next_seconds": 120,
+      "alerts": [],
+      "details": [
+        {
+          "account": "Synthetic reserve",
+          "address": "11111111111111111111111111111111",
+          "status": "observed",
+          "sol": "100",
+          "usd": "10000"
+        }
+      ],
+      "evidence": {
+        "slot": 100,
+        "observed_at": 1000,
+        "price_at": 990,
+        "price_age_seconds": 10,
+        "usd_per_sol": "100",
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko",
+          "url": "https://www.coingecko.com/en/api"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        }
+      ],
+      "limitations": [
+        "Native SOL lamports only; not total treasury NAV",
+        "Net balance effects do not identify underlying transfers",
+        "No signing, transactions or investment recommendations",
+        "Account labels are watchlist descriptions, not an ownership proof"
+      ]
+    },
+    {
+      "version": "0.2",
+      "mode": "synthetic",
+      "decision": "INVESTIGATE",
+      "reason": "New evidence warrants inspection",
+      "next_seconds": 60,
+      "alerts": [
+        {
+          "account": "Synthetic reserve",
+          "kind": "threshold_crossed",
+          "anchor_slot": 100,
+          "metrics": [
+            {
+              "metric": "balance",
+              "percent": "-10.0",
+              "threshold_percent": "5"
+            },
+            {
+              "metric": "price",
+              "percent": "-10.0",
+              "threshold_percent": "5"
+            },
+            {
+              "metric": "valuation",
+              "percent": "-19.00",
+              "threshold_percent": "5"
+            }
+          ],
+          "reason": "Change relative to the retained event anchor crossed policy threshold"
+        }
+      ],
+      "details": [
+        {
+          "account": "Synthetic reserve",
+          "address": "11111111111111111111111111111111",
+          "status": "observed",
+          "sol": "90",
+          "usd": "8100",
+          "net_usd": "-1900",
+          "balance_effect_usd": "-1000",
+          "price_effect_usd": "-900"
+        }
+      ],
+      "evidence": {
+        "slot": 101,
+        "observed_at": 1060,
+        "price_at": 1050,
+        "price_age_seconds": 10,
+        "usd_per_sol": "90",
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko",
+          "url": "https://www.coingecko.com/en/api"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        }
+      ],
+      "limitations": [
+        "Native SOL lamports only; not total treasury NAV",
+        "Net balance effects do not identify underlying transfers",
+        "No signing, transactions or investment recommendations",
+        "Account labels are watchlist descriptions, not an ownership proof"
+      ]
+    },
+    {
+      "version": "0.2",
+      "mode": "unavailable",
+      "decision": "BACKOFF",
+      "reason": "Source unavailable or inconsistent; prior evidence retained.",
+      "category": "SyntheticNetworkError",
+      "consecutive_failures": 1,
+      "next_seconds": 240,
+      "alerts": []
+    },
+    {
+      "version": "0.2",
+      "mode": "synthetic",
+      "decision": "INVESTIGATE",
+      "reason": "New evidence warrants inspection",
+      "next_seconds": 60,
+      "alerts": [
+        {
+          "kind": "source_recovered",
+          "reason": "Fresh consistent evidence obtained after source failure"
+        }
+      ],
+      "details": [
+        {
+          "account": "Synthetic reserve",
+          "address": "11111111111111111111111111111111",
+          "status": "observed",
+          "sol": "90",
+          "usd": "8100",
+          "net_usd": "0",
+          "balance_effect_usd": "0",
+          "price_effect_usd": "0"
+        }
+      ],
+      "evidence": {
+        "slot": 102,
+        "observed_at": 1120,
+        "price_at": 1110,
+        "price_age_seconds": 10,
+        "usd_per_sol": "90",
+        "commitment": "synthetic"
+      },
+      "policy": {
+        "threshold_percent": "5",
+        "normal_seconds": 120,
+        "rapid_seconds": 60,
+        "max_backoff_seconds": 900
+      },
+      "sources": [
+        {
+          "name": "Data provided by CoinGecko",
+          "url": "https://www.coingecko.com/en/api"
+        },
+        {
+          "name": "Solana finalized RPC",
+          "url": "https://solana.com/docs/rpc/http/getmultipleaccounts"
+        }
+      ],
+      "limitations": [
+        "Native SOL lamports only; not total treasury NAV",
+        "Net balance effects do not identify underlying transfers",
+        "No signing, transactions or investment recommendations",
+        "Account labels are watchlist descriptions, not an ownership proof"
+      ]
+    }
+  ]
+}
