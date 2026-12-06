@@ -3,6 +3,11 @@
 
 A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
 
+## Public demonstration
+
+- [Interactive browser demo](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/) — synthetic scenarios, no API key needed.
+- [51-second demo video](https://michelerizzato81.github.io/midas-treasury-sentinel/video/MIDAS_Treasury_Sentinel_Demo.mp4) — directly hosted MP4.
+
 ## Quick start
 
 Python 3.9+ on Linux or macOS; no third-party packages required.
@@ -81,9 +86,9 @@ The model sees only the question and tool schema; numeric answers are extracted 
 - 79 automated tests passed on EFESTO on 6 December 2026, including the native-SOL engine, multi-asset accounting, invalid/missing evidence and query routing.
 - Independent live Solana RPC adapter check: two documented accounts observed at finalized slot 478277110 (18:08:21 UTC), including an mSOL SPL account whose configured decimals matched the parsed response. See RPC_TEST_SUMMARY.json for aggregate evidence only.
 - Live CoinGecko integration for this project has not yet been verified. The adapters and complete decision scenarios have synthetic/mock tests. No fabricated live success is claimed.
-- The four-step interactive browser demo is generated from the engine output. Three states (baseline, anomaly and missing price) were rendered and checked in Chrome on macOS; see the screenshots and BROWSER_TEST_SUMMARY.json. A 51-second captioned demo MP4 has been generated from these actual browser screenshots and decoded successfully. It is not yet hosted publicly; see VIDEO_TEST_SUMMARY.json.
+- The four-step interactive browser demo is generated from the engine output. Three states (baseline, anomaly and missing price) were rendered and checked in Chrome on macOS; see the screenshots and BROWSER_TEST_SUMMARY.json. A 51-second captioned demo MP4 has been generated from these actual browser screenshots and decoded successfully. The MP4 is now publicly hosted; see the public demonstration links and VIDEO_TEST_SUMMARY.json. Publication on a contest-approved video platform remains outstanding.
 - No complete treasury NAV, debt, staking or LP look-through; indicative mark-to-market values only. Native lamports may contain program-controlled or rent-restricted funds.
-- Built from 6 December 2026. AI-assisted implementation. Candidate only, not yet published or submitted. Human review before submission.
+- Built from 6 December 2026. AI-assisted implementation. Public candidate; not yet submitted to the contest. Human review before submission.
 
 
 ## Screenshots
