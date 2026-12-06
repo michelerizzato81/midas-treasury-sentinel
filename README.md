@@ -31,6 +31,8 @@ The first command performs a Solana-only adapter check and does not request Coin
 
 The example watchlist contains two documented Marinade public accounts: a reserve SOL PDA and a treasury mSOL token account. They are distinct protocol accounts, not a consolidated treasury. Their price and balance values are not included in the repository. The optional expenditure assumption is intentionally unset for this real watchlist; runway is not inferred from blockchain data.
 
+For a separate optional one-shot private diagnostic, run `python3 public_api_check.py`. This uses the documented public keyless endpoint, which may be throttled or unavailable, and prints aggregate validation counts only. No recurring keyless polling or commercial rights are implied. It does not substitute for the Analyst test. The script reproduces the diagnostic procedure used for the recorded aggregate result.
+
 ## How CoinGecko API is used
 
 - Pro /simple/price supplies SOL/USD and its source update timestamp.
@@ -85,7 +87,7 @@ The model sees only the question and tool schema; numeric answers are extracted 
 
 - 79 automated tests passed on EFESTO on 6 December 2026, including the native-SOL engine, multi-asset accounting, invalid/missing evidence and query routing.
 - Independent live Solana RPC adapter check: two documented accounts observed at finalized slot 478277110 (18:08:21 UTC), including an mSOL SPL account whose configured decimals matched the parsed response. See RPC_TEST_SUMMARY.json for aggregate evidence only.
-- Live CoinGecko integration for this project has not yet been verified. The adapters and complete decision scenarios have synthetic/mock tests. No fabricated live success is claimed.
+- One-time live combined diagnostic on 6 December 2026: public keyless CoinGecko SOL/USD and mSOL mint-specific quotes were valid and fresh, and two Solana accounts were observed at finalized slot 478293599. The portfolio engine produced a complete valuation. See PUBLIC_API_TEST_SUMMARY.json. This verifies the public-data diagnostic, NOT the authenticated Analyst endpoint. The separately implemented Analyst adapter remains to be tested live. No real market values are published.
 - The four-step interactive browser demo is generated from the engine output. Three states (baseline, anomaly and missing price) were rendered and checked in Chrome on macOS; see the screenshots and BROWSER_TEST_SUMMARY.json. A 51-second captioned demo MP4 has been generated from these actual browser screenshots and decoded successfully. The MP4 is now publicly hosted; see the public demonstration links and VIDEO_TEST_SUMMARY.json. Publication on a contest-approved video platform remains outstanding.
 - No complete treasury NAV, debt, staking or LP look-through; indicative mark-to-market values only. Native lamports may contain program-controlled or rent-restricted funds.
 - Built from 6 December 2026. AI-assisted implementation. Public candidate; not yet submitted to the contest. Human review before submission.
