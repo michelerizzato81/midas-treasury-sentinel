@@ -1,0 +1,10 @@
+{
+  "accounts": [
+    {"label":"Marinade reserve SOL PDA","kind":"sol","address":"Du3Ysj1wKbxPKkuPPnvzQLQh8oMSVifs3jGZjJWXFmHN","reference":"https://docs.marinade.finance/developers/contract-addresses/"},
+    {"label":"Marinade treasury mSOL account","kind":"spl","address":"B1aLzaNMeFVAyQ6f3XbbUyKcH2YPHu2fqiEagmiF23VR","mint":"mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So","decimals":9,"reference":"https://docs.marinade.finance/developers/contract-addresses/"}
+  ],
+  "monthly_expense_usd":null,
+  "max_asset_percent":"65",
+  "minimum_runway_months":"6",
+  "policy":{"threshold_percent":"5","normal_seconds":120,"rapid_seconds":60,"max_backoff_seconds":900}
+}
