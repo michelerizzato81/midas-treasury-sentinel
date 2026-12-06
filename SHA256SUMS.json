@@ -9,7 +9,7 @@
   ".gitignore": "28480cfd6f55b5fd6b3b5091c9538f5e3c85f729ecf83441337550745c14a14d",
   ".env.example": "35aba5900c6ad8ee2cc7e3bf3de4d7e2b9ee25fd4ff2d44372c19802e01e62c1",
   "portfolio.example.json": "ac2f3ae20ac15dffd83991ec52f7e3075b1fa20ed7a1de1680adf8469d729f6c",
-  "README.md": "0ce0804afc7f040ad6facd230c85c321b112cb62d4bbe07e790796cf3d88924b",
+  "README.md": "5e9c70dbff49205596830684814ab69ad376f4f54f006f29b365cf3f5eadb793",
   "demo_report.json": "742b0380b53fcf2cdafe1ea6720e7a1a79efec00502aba64a1b71793f950126c",
   "portfolio_demo.json": "9ee0a8e411987bf1e49a755090c74f33ef0ee756a8fc03b0f6188a0b1a9d6b2e",
   "render_portfolio.py": "b9eeacea63b33d8fb0d90f2ccd5383aa9f684c917c1e146e35d5692c96eac087",
@@ -21,5 +21,7 @@
   "screenshots/step-0.png": "a67e6682d4f8d5dc1bb4dfa481028d2c7b679f56835ce003bc8ac7cfc7b50379",
   "screenshots/step-1.png": "bb1a82a2afdc470889be928876ca75d5cf4a1422da71df203513006f27ef5b67",
   "screenshots/step-2.png": "bd7d41e36e7f9a6308b6a23b282a4a6001b715ae5b4efe98c05bf59c446d35a1",
-  "video/MIDAS_Treasury_Sentinel_Demo.mp4": "ef3e82f308f20e650632758be590bcafad5e88f35cd98302a7f02e4eac7ecda9"
+  "video/MIDAS_Treasury_Sentinel_Demo.mp4": "ef3e82f308f20e650632758be590bcafad5e88f35cd98302a7f02e4eac7ecda9",
+  "public_api_check.py": "bb110957392820a8a336a9e03582b05253e7406dfed033196da929a9d7a966d7",
+  "PUBLIC_API_TEST_SUMMARY.json": "20a9116aa21676bba633fdd28b05aa9ebb13a730a47d322d5710cf0c1063a494"
 }
