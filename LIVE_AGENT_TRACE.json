@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-07T18:32:36.332091+00:00",
+  "scope": "three actual observations using public example accounts, original portfolio engine and authenticated shared gateway",
+  "completed": true,
+  "max_upstream_requests": 6,
+  "plan_independently_verified": false,
+  "credential_exposed": false,
+  "mode": "live",
+  "observations": [
+    {
+      "cycle": 1,
+      "mode": "live",
+      "decision": "INVESTIGATE",
+      "elapsed_seconds": 0.591,
+      "previous_wait_seconds": null,
+      "next_seconds": 30,
+      "valuation_complete": true,
+      "new_event_kinds": [
+        "concentration_limit"
+      ],
+      "state_preserved_on_failure": null,
+      "finalized_slot": 478689462,
+      "observed_accounts": 2,
+      "valid_prices": 2,
+      "grounded_tools_verified": true
+    },
+    {
+      "cycle": 2,
+      "mode": "live",
+      "decision": "WATCH",
+      "elapsed_seconds": 31.115,
+      "previous_wait_seconds": 30,
+      "next_seconds": 60,
+      "valuation_complete": true,
+      "new_event_kinds": [],
+      "state_preserved_on_failure": null,
+      "finalized_slot": 478689606,
+      "observed_accounts": 2,
+      "valid_prices": 2,
+      "grounded_tools_verified": true
+    },
+    {
+      "cycle": 3,
+      "mode": "live",
+      "decision": "WATCH",
+      "elapsed_seconds": 91.618,
+      "previous_wait_seconds": 60,
+      "next_seconds": 60,
+      "valuation_complete": true,
+      "new_event_kinds": [],
+      "state_preserved_on_failure": null,
+      "finalized_slot": 478689894,
+      "observed_accounts": 2,
+      "valid_prices": 2,
+      "grounded_tools_verified": true
+    }
+  ],
+  "cycles_completed": 3,
+  "complete_valuations": 3,
+  "all_grounded_tools_verified": true,
+  "all_failure_states_preserved": true,
+  "data_attribution": "Data by CoinGecko API",
+  "transaction_or_trade": false,
+  "review_policy": {
+    "threshold_percent": "5",
+    "normal_seconds": 60,
+    "rapid_seconds": 30,
+    "max_backoff_seconds": 120
+  },
+  "provider_access": "authenticated_private_gateway",
+  "gateway_stopped": true,
+  "socket_removed": true,
+  "upstream_attempts": 6,
+  "new_upstream_calls": 6,
+  "new_cache_hits": 0,
+  "finished_utc": "2026-12-07T18:34:08.465408+00:00"
+}

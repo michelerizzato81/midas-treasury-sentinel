@@ -108,3 +108,33 @@ All screenshots show synthetic scenarios rendered by the working demo.
 ## Post-submission authenticated evidence — 7 December 2026
 
 The existing engine received live authenticated gateway data and finalized Solana RPC evidence: 2/2 accounts, 2/2 fresh valid quotes, finalized slot 478643759, complete valuation. See AUTHENTICATED_GATEWAY_TEST_20261207.json. The monitoring decision was INVESTIGATE, an operational inspection event, not an investment recommendation. No actual balances or prices are published. A separate experimental local Ollama routing evaluation was performed; the published optional router is not claimed to have passed that evaluation. The deterministic agent remains the verified path. No change to the original contest form.
+
+
+## Reviewer quick start — autonomous evidence trace (7 December 2026)
+
+This additive review tool leaves the original v0.3 portfolio engine and submitted entry intact. Run from a clean checkout with Python 3.10+ and the standard library:
+
+```sh
+python3 -m unittest -v
+python3 agent_trace.py --demo
+```
+
+All 85 unit tests passed (79 original and six new). The offline seven-observation sequence reproduces BASELINE → INVESTIGATE → WATCH → BACKOFF → BACKOFF → INVESTIGATE → WATCH. Time is simulated in this scenario: the next interval is the actual engine decision, not a real elapsed wait. Both an incomplete valuation and a simulated source error preserve the last valid state and evidence anchors. See SYNTHETIC_AGENT_TRACE.json.
+
+For the bounded live review, use an independently authorized CoinGecko key stored in a mode-0600 file owned by the operator. Run one private gateway, not separate gateways sharing the same credential. If an approved local MIDAS gateway is already running, reuse its socket and cumulative ledger.
+
+Terminal 1:
+
+```sh
+python3 backend/run_gateway.py --authorized-key-file /path/to/private-key --state-dir /path/to/private-state --confirm-authorized
+```
+
+Terminal 2:
+
+```sh
+python3 agent_trace.py --live --gateway-socket /path/to/private-state/gateway.sock --cycles 3
+```
+
+The reviewer command fixes the public example watchlist, limits execution to three observations, and uses an explicitly shortened review policy (30-second investigation interval, 60-second normal interval, 120-second maximum backoff). The original example configuration remains unchanged. The source adapter performs finalized read-only getMultipleAccounts and uses the private gateway for exact-asset fresh prices. The deterministic read-only summary, events, evidence and allocation outputs are compared with the source report; the value decomposition is checked exactly. Raw balances, addresses from the observations and market prices are not included in the aggregate trace. Data by CoinGecko API.
+
+**Recorded real result:** all three authenticated observations on 7 December 2026 succeeded. A concentration-policy event produced INVESTIGATE, followed by WATCH and WATCH with no new event. The agent waited 30 seconds, then 60 seconds, as selected by its policy. Three finalized slots advanced from 478689462 to 478689606 to 478689894. Each observation had two observed accounts and two valid fresh prices. Six new CoinGecko requests were made; the bounded gateway stopped. See LIVE_AGENT_TRACE.json. Results vary with live evidence; no forced live anomalies or manufactured failures are claimed. No live failure occurred in this run; preservation under failure is tested separately in the synthetic replay. The model routes are optional and experimental; the trace exercises the deterministic report tools, not an LLM. No investment recommendation or transaction. This is post-submission supporting evidence, not a new contest entry.
