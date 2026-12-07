@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "scope": "Authenticated private shared gateway feeding the existing Treasury Sentinel engine; no submission modification",
+  "passed": true,
+  "project": "treasury-sentinel",
+  "mode": "live",
+  "checked_at": "2026-12-07T15:50:26+00:00",
+  "provider_access": "authorized_gateway",
+  "accounts_requested": 2,
+  "accounts_observed": 2,
+  "assets_requested": 2,
+  "fresh_valid_prices": 2,
+  "rpc_slot": 478643759,
+  "valuation_complete": true,
+  "decision": "INVESTIGATE",
+  "limitations": "One-shot observation; no raw balances, prices or financial actions.",
+  "subscription_tier_independently_verified": false
+}

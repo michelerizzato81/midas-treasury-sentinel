@@ -88,7 +88,7 @@ The model sees only the question and tool schema; numeric answers are extracted 
 
 - 79 automated tests passed on EFESTO on 6 December 2026, including the native-SOL engine, multi-asset accounting, invalid/missing evidence and query routing.
 - Independent live Solana RPC adapter check: two documented accounts observed at finalized slot 478277110 (18:08:21 UTC), including an mSOL SPL account whose configured decimals matched the parsed response. See RPC_TEST_SUMMARY.json for aggregate evidence only.
-- One-time live combined diagnostic on 6 December 2026: public keyless CoinGecko SOL/USD and mSOL mint-specific quotes were valid and fresh, and two Solana accounts were observed at finalized slot 478293599. The portfolio engine produced a complete valuation. See PUBLIC_API_TEST_SUMMARY.json. This verifies the public-data diagnostic, NOT the authenticated Analyst endpoint. The separately implemented Analyst adapter remains to be tested live. No real market values are published.
+- One-time live combined diagnostic on 6 December 2026: public keyless CoinGecko SOL/USD and mSOL mint-specific quotes were valid and fresh, and two Solana accounts were observed at finalized slot 478293599. The portfolio engine produced a complete valuation. See PUBLIC_API_TEST_SUMMARY.json. This verifies the public-data diagnostic, NOT the authenticated Analyst endpoint. The authenticated shared-gateway engine path was subsequently tested on 7 December; see the dated evidence below. No real market values are published.
 - The four-step interactive browser demo is generated from the engine output. Three states (baseline, anomaly and missing price) were rendered and checked in Chrome on macOS; see the screenshots and BROWSER_TEST_SUMMARY.json. A 51-second captioned demo MP4 has been generated from these actual browser screenshots and decoded successfully. The MP4 is now publicly hosted; see the public demonstration links and VIDEO_TEST_SUMMARY.json. The same demonstration was published on X; see the public demonstration links.
 - No complete treasury NAV, debt, staking or LP look-through; indicative mark-to-market values only. Native lamports may contain program-controlled or rent-restricted funds.
 - Built from 6 December 2026. AI-assisted implementation. Submitted to the Long Tail AI Agents track on 6 December 2026. Judging pending. Receipt of the entry does not establish eligibility, selection or a prize.
@@ -103,3 +103,8 @@ All screenshots show synthetic scenarios rendered by the working demo.
 ![Anomaly](screenshots/step-1.png)
 
 ![Incomplete evidence](screenshots/step-2.png)
+
+
+## Post-submission authenticated evidence — 7 December 2026
+
+The existing engine received live authenticated gateway data and finalized Solana RPC evidence: 2/2 accounts, 2/2 fresh valid quotes, finalized slot 478643759, complete valuation. See AUTHENTICATED_GATEWAY_TEST_20261207.json. The monitoring decision was INVESTIGATE, an operational inspection event, not an investment recommendation. No actual balances or prices are published. A separate experimental local Ollama routing evaluation was performed; the published optional router is not claimed to have passed that evaluation. The deterministic agent remains the verified path. No change to the original contest form.
