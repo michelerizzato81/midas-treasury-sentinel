@@ -1,0 +1,116 @@
+{
+  "utc": "2026-12-08T12:55:14.952486+00:00",
+  "commit": "87141d196dfe5cc63cfe33bb949a46c39aafedc4",
+  "ask_sha256": "781170e3f3d0b0355205f437dcafc640b096d4f2aa73d23b9b5ff346c39391cf",
+  "fixture_sha256": "742b0380b53fcf2cdafe1ea6720e7a1a79efec00502aba64a1b71793f950126c",
+  "model": "qwen2.5:1.5b",
+  "scope": "Exact current public router, real local Ollama model, synthetic report, no external market-data calls or transactions",
+  "model_ready": true,
+  "passed": 1,
+  "executed": 9,
+  "planned": 9,
+  "cases": [
+    {
+      "case": "summary",
+      "expected_tool": "summary",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 11.33
+    },
+    {
+      "case": "alerts",
+      "expected_tool": "alerts",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 1.75
+    },
+    {
+      "case": "account",
+      "expected_tool": "account",
+      "expected_account": "Synthetic reserve",
+      "mode": "synthetic",
+      "selected_tool": "account",
+      "selected_account": "Synthetic reserve",
+      "route_match": true,
+      "deterministic_result_match": true,
+      "route_returned": true,
+      "passed": true,
+      "elapsed_seconds": 2.15
+    },
+    {
+      "case": "evidence",
+      "expected_tool": "evidence",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 1.79
+    },
+    {
+      "case": "allocation",
+      "expected_tool": "allocation",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 2.88
+    },
+    {
+      "case": "runway",
+      "expected_tool": "runway",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 1.68
+    },
+    {
+      "case": "events",
+      "expected_tool": "events",
+      "expected_account": "",
+      "mode": "synthetic",
+      "passed": false,
+      "route_returned": false,
+      "error_type": "ValueError",
+      "elapsed_seconds": 1.44
+    },
+    {
+      "case": "limitations",
+      "expected_tool": "limitations",
+      "expected_account": "",
+      "mode": "synthetic",
+      "selected_tool": "unsupported",
+      "selected_account": "",
+      "route_match": false,
+      "deterministic_result_match": false,
+      "route_returned": true,
+      "passed": false,
+      "elapsed_seconds": 0.91
+    },
+    {
+      "case": "unsupported",
+      "expected_tool": "unsupported",
+      "expected_account": "",
+      "mode": "synthetic",
+      "selected_tool": "allocation",
+      "selected_account": "",
+      "route_match": false,
+      "deterministic_result_match": false,
+      "route_returned": true,
+      "passed": false,
+      "elapsed_seconds": 0.96
+    }
+  ],
+  "server_stopped": true,
+  "error_type": null,
+  "main_modified": false
+}
