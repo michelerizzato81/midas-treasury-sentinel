@@ -6,6 +6,8 @@ A read-only, stateful observation agent for a protocol operations analyst. It wa
 
 ## Temporal Evidence Gate — supplemental review (9 December 2026)
 
+**[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581773801144376)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
+
 The original economic engine and live CLI remain unchanged. This optional normalized-observation wrapper independently tracks the latest validated source evidence, even when the valuation is incomplete, without advancing the last complete portfolio or economic anchors.
 
 A reproduced limitation of the original engine: after a complete observation at slot 100 and an incomplete observation at slot 103, an observation at slot 102 could trigger a recovery. The gate rejects that regression. It also rejects exact observation replay after an outage, conflicting same-slot account evidence, regressed or conflicting quote timestamps and observations outside the receipt-clock age bound. It preserves BACKOFF and waits for a new valid observation. This is conservative evidence handling, not a proof of provider authenticity or consensus health.
