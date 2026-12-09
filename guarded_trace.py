@@ -6,6 +6,7 @@ scope. No credentials, writes to chain, new permissions or polling service.
 """
 import argparse
 import copy
+from contextlib import nullcontext
 import datetime as dt
 import json
 import os
@@ -59,12 +60,14 @@ def guarded_source(config,client,clock=time.time,rpc=None):
     return collect
 
 def run_cycles(config,source,cycles,*,mode,clock=time.time,
-               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None,review=None):
+               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None,review=None,memory=None):
     if mode not in ("synthetic","live") or type(cycles) is not int or not 1<=cycles<=(3 if mode=="live" else 8):
         raise ValueError("Invalid bounded review")
     if type(max_seconds) is not int or not 1<=max_seconds<=(300 if mode=="live" else 10000):
         raise ValueError("Invalid time budget")
-    state=gate.initial(config,mode)
+    if memory is not None and review is not None:
+        raise ValueError("Persistent mission owns its review state")
+    state=gate.initial(config,mode) if memory is None else memory.begin(config,mode)
     rows=[]; start=monotonic(); delay=None; reason=None
     for i in range(cycles):
         if monotonic()-start>=max_seconds:
@@ -72,27 +75,52 @@ def run_cycles(config,source,cycles,*,mode,clock=time.time,
         if mode=="live":
             try:live_time(clock)
             except StopReview:reason="local_cutoff_or_clock";break
+        if memory is not None and not memory.ready(int(clock())):
+            reason="persistent_backoff_or_capacity";break
         previous=copy.deepcopy(state["agent"])
         minimum=state["watermark"]["slot"] if state["watermark"] else None
         stop=False
-        try:
-            obs,stop=source(minimum)
+        persisted=None
+        if memory is None:
+            try:
+                obs,stop=source(minimum)
+                received=int(clock())
+                if mode=="live":live_time(lambda:received)
+                if monotonic()-start>=max_seconds:
+                    reason="time_budget";break
+                state,report=gate.advance(state,config,obs,received_at=received)
+            except StopReview:
+                reason="local_cutoff_or_clock";break
+            except Exception:
+                state,report=gate.unavailable(state,config)
+        else:
+            started_at=int(clock())
+            try:
+                obs,stop=source(minimum)
+            except StopReview:
+                reason="local_cutoff_or_clock";break
+            except Exception:
+                obs=None
             received=int(clock())
-            if mode=="live":live_time(lambda:received)
+            if mode=="live":
+                try:live_time(lambda:received)
+                except StopReview:reason="local_cutoff_or_clock";break
+            if received<started_at:
+                reason="receipt_clock_regressed";break
             if monotonic()-start>=max_seconds:
                 reason="time_budget";break
-            state,report=gate.advance(state,config,obs,received_at=received)
-        except StopReview:
-            reason="local_cutoff_or_clock";break
-        except Exception:
-            state,report=gate.unavailable(state,config)
+            # Journal errors propagate; never turn a failed commit into a
+            # transport retry. Commit the entire gate/mission transition first.
+            state,report,persisted=memory.record(obs,received,provider_stop=stop)
         row=original.summarize(config,state["agent"],report,previous,number=i+1,
                                 elapsed=monotonic()-start,requested_delay=delay)
         row.update(minimum_requested_slot=minimum if mode=="live" else None,
                    gate_status=report["gate"]["status"],
                    gate_category=report["gate"].get("category"),
                    last_seen_slot=state["watermark"]["slot"] if state["watermark"] and mode=="live" else None)
-        if review is not None:
+        if memory is not None:
+            row["mission"]=persisted
+        elif review is not None:
             row["mission"]=review(copy.deepcopy(report))
         rows.append(row)
         if emit:emit(row)
@@ -105,7 +133,7 @@ def run_cycles(config,source,cycles,*,mode,clock=time.time,
             if mode=="live" and int(clock())+delay>=CUTOFF:
                 reason="local_cutoff_or_clock";break
             wait(delay)
-    return {"mode":mode,"temporal_gate":True,"observations":rows,
+    result={"mode":mode,"temporal_gate":True,"observations":rows,
             "cycles_requested":cycles,"cycles_completed":len(rows),
             "complete_valuations":sum(x["valuation_complete"] for x in rows),
             "all_grounded_tools_verified":bool(rows) and all(x["grounded_tools_verified"] for x in rows),
@@ -113,6 +141,8 @@ def run_cycles(config,source,cycles,*,mode,clock=time.time,
             "stop_reason":reason,
             "data_attribution":"Data by CoinGecko API" if mode=="live" else "Synthetic fixtures only",
             "transaction_or_trade":False}
+    if memory is not None:result["persistent_memory"]=memory.summary()
+    return result
 
 def demo():
     c=p.demo_config()
@@ -149,7 +179,13 @@ def main():
     parser.add_argument("--cycles",type=int,default=3)
     parser.add_argument("--output",type=Path)
     parser.add_argument("--mission",action="store_true",help="Opt-in local goal/incident review; live output must be private")
+    parser.add_argument("--memory",type=Path,help="Existing private mission journal; requires live mission mode")
+    parser.add_argument("--expected-head",help="Optional independently retained exact journal head")
     args=parser.parse_args()
+    if args.memory and not (args.live and args.mission):
+        parser.error("Persistent journal requires explicit live mission mode")
+    if args.expected_head and not args.memory:
+        parser.error("Expected head requires a journal")
     if args.demo:
         if args.gateway_socket:parser.error("Demo accepts no live gateway")
         if args.mission:
@@ -166,27 +202,34 @@ def main():
         raw=json.loads((ROOT/"portfolio.example.json").read_text())
         raw["policy"].update(normal_seconds=60,rapid_seconds=30,max_backoff_seconds=120)
         c=p.cfg(raw)
-        client=Client(args.gateway_socket,mode="live")
-        status=client.request({"status":True})["status"]
-        if status["mode"]!="live" or "treasury-sentinel" not in status["counts"]:
-            raise ValueError("Approved gateway unavailable")
-        if status.get("paused_until",0)>int(time.time()):raise StopReview("gateway_paused")
         review=None
-        if args.mission:
+        context=nullcontext(None)
+        if args.memory:
+            from mission_memory import Journal
+            context=Journal(args.memory,c,"live",expected_head=args.expected_head)
+        elif args.mission:
             from mission_review import Mission
             review=Mission().review
-        result=run_cycles(c,guarded_source(c,client),args.cycles,mode="live",
-                          review=review,
-                          emit=None if args.mission else lambda row:print(json.dumps(row),file=sys.stderr,flush=True))
+        with context as memory:
+            client=Client(args.gateway_socket,mode="live")
+            status=client.request({"status":True})["status"]
+            if status["mode"]!="live" or "treasury-sentinel" not in status["counts"]:
+                raise ValueError("Approved gateway unavailable")
+            if status.get("paused_until",0)>int(time.time()):raise StopReview("gateway_paused")
+            result=run_cycles(c,guarded_source(c,client),args.cycles,mode="live",
+                              review=review,memory=memory,
+                              emit=None if args.mission else lambda row:print(json.dumps(row),file=sys.stderr,flush=True))
         result.update(review_policy=c["policy"],provider_access="authenticated_private_gateway",
                       subscription_tier_independently_verified=False)
     if args.output:
         fd=os.open(args.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         with os.fdopen(fd,"w") as f:json.dump(result,f,indent=2);f.write("\n")
     if args.live and args.mission:
-        print(json.dumps({"mode":result["mode"],"cycles_completed":result["cycles_completed"],
-                          "complete_valuations":result["complete_valuations"],"stop_reason":result["stop_reason"],
-                          "private_mission_report_written":True},indent=2))
+        aggregate={"mode":result["mode"],"cycles_completed":result["cycles_completed"],
+                   "complete_valuations":result["complete_valuations"],"stop_reason":result["stop_reason"],
+                   "private_mission_report_written":True}
+        if args.memory:aggregate["persistent_memory"]=result["persistent_memory"]
+        print(json.dumps(aggregate,indent=2))
     else:print(json.dumps(result,indent=2))
     return 0 if args.demo or result["complete_valuations"]==args.cycles else 2
 

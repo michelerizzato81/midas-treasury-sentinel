@@ -1,0 +1,216 @@
+{
+  "final": {
+    "entries": 7,
+    "evidence_gap_open": false,
+    "head_sha256": "8a2a00672bf5c344d3689c38a976975281497d1dc54bf12ccda597be2e20d67a",
+    "maximum_entries": 256,
+    "mode": "synthetic",
+    "next_eligible_receipt_at": 2140,
+    "open_incidents": 0,
+    "replay_verified_on_open": true,
+    "sessions_with_entries": 3
+  },
+  "genesis_sha256": "fad5a6a49c4b5f3c64475a8e2d265705ff0e239381bf7a4c649fc4d8c71972b2",
+  "mode": "synthetic",
+  "scope": "Synthetic only; local journal replay, no new provider access. Hash chain is not an external attestation.",
+  "sessions": [
+    {
+      "completed": 2,
+      "early_restart_blocked": false,
+      "head_sha256": "57e795307040faaa4b847b00c302e8292089d2ce26216d50dc0b826e2d711c23",
+      "resumed_entries": 0,
+      "session": 1
+    },
+    {
+      "completed": 2,
+      "early_restart_blocked": true,
+      "head_sha256": "1c51a8fdfc613fbd5a9b6a6521b3da920d677cda5a328da8ce1ed6c9c116765c",
+      "resumed_entries": 2,
+      "session": 2
+    },
+    {
+      "completed": 3,
+      "early_restart_blocked": false,
+      "head_sha256": "8a2a00672bf5c344d3689c38a976975281497d1dc54bf12ccda597be2e20d67a",
+      "resumed_entries": 4,
+      "session": 3
+    }
+  ],
+  "timeline": [
+    {
+      "core_decision": "BASELINE",
+      "disposition": "MONITOR",
+      "entry_sha256": "1b42b963f9efefdc85699d1a4053aa3133ca4d677682539a79f3e78188a3cb26",
+      "gate_category": null,
+      "gate_status": "accepted_complete",
+      "open_incidents": [],
+      "runway_goal": "observed_within_policy",
+      "sequence": 1,
+      "session": 1,
+      "transitions": []
+    },
+    {
+      "core_decision": "INVESTIGATE",
+      "disposition": "OPERATOR_REVIEW",
+      "entry_sha256": "57e795307040faaa4b847b00c302e8292089d2ce26216d50dc0b826e2d711c23",
+      "gate_category": null,
+      "gate_status": "accepted_complete",
+      "open_incidents": [
+        {
+          "current_alert_pointer": "/alerts/0",
+          "goal": "operating_runway",
+          "kind": "runway_below_policy",
+          "last_confirmed_cycle": 2,
+          "opened_cycle": 2,
+          "scope": "configured_scope",
+          "status": "active"
+        }
+      ],
+      "runway_goal": "below_policy",
+      "sequence": 2,
+      "session": 1,
+      "transitions": [
+        {
+          "event": "OPENED",
+          "kind": "runway_below_policy",
+          "opened_cycle": 2,
+          "scope": "configured_scope"
+        }
+      ]
+    },
+    {
+      "core_decision": "WATCH",
+      "disposition": "OPERATOR_REVIEW",
+      "entry_sha256": "7345582d91b723e95bf5d1b439b600e996a64754f07b31f7f7357e0eb7f46b18",
+      "gate_category": null,
+      "gate_status": "accepted_complete",
+      "open_incidents": [
+        {
+          "current_alert_pointer": "/alerts/0",
+          "goal": "operating_runway",
+          "kind": "runway_below_policy",
+          "last_confirmed_cycle": 3,
+          "opened_cycle": 2,
+          "scope": "configured_scope",
+          "status": "active"
+        }
+      ],
+      "runway_goal": "below_policy",
+      "sequence": 3,
+      "session": 2,
+      "transitions": [
+        {
+          "event": "CONTINUED",
+          "kind": "runway_below_policy",
+          "opened_cycle": 2,
+          "scope": "configured_scope"
+        }
+      ]
+    },
+    {
+      "core_decision": "BACKOFF",
+      "disposition": "NEEDS_EVIDENCE",
+      "entry_sha256": "1c51a8fdfc613fbd5a9b6a6521b3da920d677cda5a328da8ce1ed6c9c116765c",
+      "gate_category": null,
+      "gate_status": "accepted_incomplete",
+      "open_incidents": [
+        {
+          "current_alert_pointer": null,
+          "goal": "operating_runway",
+          "kind": "runway_below_policy",
+          "last_confirmed_cycle": 3,
+          "opened_cycle": 2,
+          "scope": "configured_scope",
+          "status": "unknown"
+        }
+      ],
+      "runway_goal": "unknown",
+      "sequence": 4,
+      "session": 2,
+      "transitions": [
+        {
+          "event": "EVIDENCE_GAP_OPENED"
+        },
+        {
+          "event": "SUSPENDED",
+          "kind": "runway_below_policy",
+          "opened_cycle": 2,
+          "scope": "configured_scope"
+        }
+      ]
+    },
+    {
+      "core_decision": "BACKOFF",
+      "disposition": "NEEDS_EVIDENCE",
+      "entry_sha256": "c4df0b4a349ff1c012ab93e4375d81395f1de497d6bcdfb8724a10626e08a8a1",
+      "gate_category": "slot_below_watermark",
+      "gate_status": "rejected",
+      "open_incidents": [
+        {
+          "current_alert_pointer": null,
+          "goal": "operating_runway",
+          "kind": "runway_below_policy",
+          "last_confirmed_cycle": 3,
+          "opened_cycle": 2,
+          "scope": "configured_scope",
+          "status": "unknown"
+        }
+      ],
+      "runway_goal": "unknown",
+      "sequence": 5,
+      "session": 3,
+      "transitions": []
+    },
+    {
+      "core_decision": "INVESTIGATE",
+      "disposition": "OPERATOR_REVIEW",
+      "entry_sha256": "d30280da998615f2f5c256bcf8221984c45102454d59507f955a7c4855db1cee",
+      "gate_category": null,
+      "gate_status": "accepted_complete",
+      "open_incidents": [
+        {
+          "current_alert_pointer": "/alerts/0",
+          "goal": "operating_runway",
+          "kind": "runway_below_policy",
+          "last_confirmed_cycle": 6,
+          "opened_cycle": 2,
+          "scope": "configured_scope",
+          "status": "active"
+        }
+      ],
+      "runway_goal": "below_policy",
+      "sequence": 6,
+      "session": 3,
+      "transitions": [
+        {
+          "event": "EVIDENCE_RECOVERED"
+        },
+        {
+          "event": "RESUMED",
+          "kind": "runway_below_policy",
+          "opened_cycle": 2,
+          "scope": "configured_scope"
+        }
+      ]
+    },
+    {
+      "core_decision": "INVESTIGATE",
+      "disposition": "OPERATOR_REVIEW",
+      "entry_sha256": "8a2a00672bf5c344d3689c38a976975281497d1dc54bf12ccda597be2e20d67a",
+      "gate_category": null,
+      "gate_status": "accepted_complete",
+      "open_incidents": [],
+      "runway_goal": "observed_within_policy",
+      "sequence": 7,
+      "session": 3,
+      "transitions": [
+        {
+          "event": "RESOLVED",
+          "kind": "runway_below_policy",
+          "opened_cycle": 2,
+          "scope": "configured_scope"
+        }
+      ]
+    }
+  ]
+}

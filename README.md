@@ -4,9 +4,35 @@
 A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
 
 
+## Mission Memory — cross-session persistence (9 December 2026)
+
+**[Explore the cross-session synthetic timeline](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-memory.html)**. The optional private SQLite journal stores each normalized observation, receipt clock, provider-stop flag, deterministic mission decision and gate/mission checkpoint digest in an atomic hash-linked entry. On reopening, it replays the journal against the same configuration, evidence mode and engine source hashes. Open incidents, evidence watermarks, economic anchors and the next eligible observation time survive restart. An early restart cannot erase the prior backoff. An exclusive cooperative local-file lease prevents overlapping journal sessions. Each committed transition survives process termination; a failed write stops the run, rather than triggering another provider call.
+
+The synthetic demo contains seven committed decisions in three separate sessions, an early restart blocked before source access, rejection of a regressed slot after reopening, a suspended incident resumed on fresh evidence, and its later resolution. The final stored state describes the last committed observation, not the current market. Only committed records can be reconstructed; this is not exactly-once acquisition across a crash before commit.
+
+```sh
+python3 mission_memory.py --demo
+python3 render_memory_review.py
+python3 -m unittest discover -v
+```
+
+[Reproduced synthetic report](MEMORY_DEMO.json). 166 tests passed (138 existing + 28 new), including restart, replay, crash after commit, concurrent lease refusal, write rollback, private-file checks, capacity limit, scope mismatch, corrupted record and independent-head mismatch. Original guarded/stress/mission reports remain reproducible. All new observations were synthetic or injected test data.
+
+Optional live-compatible integration, only with the **existing approved private gateway and its existing cumulative provider ledger**, in an operator-owned 0700 directory:
+
+```sh
+python3 mission_memory.py --init-live --memory /path/to/private-output/mission.sqlite
+python3 guarded_trace.py --live --mission --memory /path/to/private-output/mission.sqlite --expected-head PREVIOUS_RETAINED_HEAD --gateway-socket /path/to/private-state/gateway.sock --cycles 3 --output /path/to/private-output/new-report.json
+python3 mission_memory.py --verify-live --memory /path/to/private-output/mission.sqlite --expected-head LATEST_RETAINED_HEAD
+```
+
+Initialization and verification do not access providers. Create the journal once; use the same file for subsequent sessions. The optional expected-head argument compares the exact last independently retained digest (including the genesis digest on first use). Retain the latest committed digest separately after each successful run. If it differs, investigate; do not silently reset the journal. Live mission stdout remains aggregate only; the journal and detailed output are private. The journal is limited to 256 committed entries and local trusted storage. At capacity, collection stops; there is no automatic rollover or deletion. A changed scope, mode or engine requires an explicit reviewed migration, not an automatic reset. The hash chain checks internal consistency, not provider authenticity or external attestation; detecting tail rollback requires a separately retained head. A party controlling both the journal and anchor can rewrite them. The file lease assumes one trusted local directory, not a shared filesystem. Clock validity remains the operator's responsibility.
+
+This extension does not create another provider quota ledger, extend permissions, change the existing per-run three-observation/300-second limits or the local cutoff of 31 December 2026, 00:00 in Italy. No scheduled service, automatic financial action, new live provider run or LLM execution. The optional path was tested using injected sources only.
+
 ## Mission Review — goal-driven operational agent (9 December 2026)
 
-**[Explore the interactive mission replay](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-review.html)**. The deterministic agent maintains policy incident state within a bounded review, distinguishes core WATCH (no new event) from an unresolved breach, marks incidents unknown on incomplete/rejected evidence, resumes them after fresh evidence, and verifies resolution on a complete observation. It prioritizes and executes up to six additional local report tools per cycle, retains exact structured results and their SHA-256 identifiers, and exposes tools not executed within the budget. The next cycle recomputes priorities; there is no promised deferred job or cross-run incident persistence.
+**[Explore the interactive mission replay](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-review.html)**. The deterministic agent maintains policy incident state within a bounded review, distinguishes core WATCH (no new event) from an unresolved breach, marks incidents unknown on incomplete/rejected evidence, resumes them after fresh evidence, and verifies resolution on a complete observation. It prioritizes and executes up to six additional local report tools per cycle, retains exact structured results and their SHA-256 identifiers, and exposes tools not executed within the budget. The next cycle recomputes priorities; there is no promised deferred job; cross-run incident persistence is available only through the optional Mission Memory journal above.
 
 The eight-cycle synthetic replay demonstrates an operating-runway breach, a persistent WATCH, missing price, rejected regressed slot, evidence recovery without false policy resolution, a restricted reserve account and eventual policy recovery. It executes 32 mission tool calls and shows four not executed within the per-cycle budget. Underlying observation count, policy cadence, source watermarks and backoff remain unchanged. No LLM-generated decision, new provider request, wallet, trade or financial recommendation.
 
