@@ -60,7 +60,7 @@ def guarded_source(config,client,clock=time.time,rpc=None):
     return collect
 
 def run_cycles(config,source,cycles,*,mode,clock=time.time,
-               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None,review=None,memory=None):
+               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None,review=None,memory=None,counterfactual=False):
     if mode not in ("synthetic","live") or type(cycles) is not int or not 1<=cycles<=(3 if mode=="live" else 8):
         raise ValueError("Invalid bounded review")
     if type(max_seconds) is not int or not 1<=max_seconds<=(300 if mode=="live" else 10000):
@@ -122,6 +122,9 @@ def run_cycles(config,source,cycles,*,mode,clock=time.time,
             row["mission"]=persisted
         elif review is not None:
             row["mission"]=review(copy.deepcopy(report))
+        if counterfactual:
+            from counterfactual import analyze
+            row["counterfactual"]=analyze(config,state["agent"]["last_good"],report)
         rows.append(row)
         if emit:emit(row)
         if stop:
@@ -181,14 +184,20 @@ def main():
     parser.add_argument("--mission",action="store_true",help="Opt-in local goal/incident review; live output must be private")
     parser.add_argument("--memory",type=Path,help="Existing private mission journal; requires live mission mode")
     parser.add_argument("--expected-head",help="Optional independently retained exact journal head")
+    parser.add_argument("--counterfactual",action="store_true",help="Opt-in local policy sensitivities; live requires private mission mode")
     args=parser.parse_args()
+    if args.counterfactual and args.live and not args.mission:
+        parser.error("Live counterfactual requires private mission mode")
     if args.memory and not (args.live and args.mission):
         parser.error("Persistent journal requires explicit live mission mode")
     if args.expected_head and not args.memory:
         parser.error("Expected head requires a journal")
     if args.demo:
         if args.gateway_socket:parser.error("Demo accepts no live gateway")
-        if args.mission:
+        if args.counterfactual:
+            from counterfactual import demo as counterfactual_demo
+            result=counterfactual_demo()
+        elif args.mission:
             from mission_review import demo as mission_demo
             result=mission_demo()
         else:result=demo()
@@ -217,7 +226,7 @@ def main():
                 raise ValueError("Approved gateway unavailable")
             if status.get("paused_until",0)>int(time.time()):raise StopReview("gateway_paused")
             result=run_cycles(c,guarded_source(c,client),args.cycles,mode="live",
-                              review=review,memory=memory,
+                              review=review,memory=memory,counterfactual=args.counterfactual,
                               emit=None if args.mission else lambda row:print(json.dumps(row),file=sys.stderr,flush=True))
         result.update(review_policy=c["policy"],provider_access="authenticated_private_gateway",
                       subscription_tier_independently_verified=False)

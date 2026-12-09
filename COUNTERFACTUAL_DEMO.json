@@ -1,0 +1,349 @@
+{
+  "baseline": {
+    "concentration": [
+      {
+        "aggregate_raw": "20000000000",
+        "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "breached": false,
+        "first_breaching_raw": "30178571429",
+        "note": "Strictly greater than threshold is a breach.",
+        "other_assets_value_at_equality_usd_exact": "140000/13",
+        "price_at_equality_usd_exact": "169/112",
+        "price_change_to_equality_percent_exact": "1425/28",
+        "price_usd": "1",
+        "raw_boundary_within_aggregate_u64_capacity": true,
+        "share_percent_exact": "1600/29",
+        "status": "finite_boundary",
+        "threshold_percent": "65"
+      },
+      {
+        "aggregate_raw": "100000000000",
+        "asset": "SOL",
+        "breached": false,
+        "first_breaching_raw": "487500000001",
+        "note": "Strictly greater than threshold is a breach.",
+        "other_assets_value_at_equality_usd_exact": "70000/13",
+        "price_at_equality_usd_exact": "975/2",
+        "price_change_to_equality_percent_exact": "775/2",
+        "price_usd": "100",
+        "raw_boundary_within_aggregate_u64_capacity": true,
+        "share_percent_exact": "800/29",
+        "status": "finite_boundary",
+        "threshold_percent": "65"
+      },
+      {
+        "aggregate_raw": "50000000000",
+        "asset": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+        "breached": false,
+        "first_breaching_raw": "445714285715",
+        "note": "Strictly greater than threshold is a breach.",
+        "other_assets_value_at_equality_usd_exact": "43750/13",
+        "price_at_equality_usd_exact": "7800/7",
+        "price_change_to_equality_percent_exact": "5540/7",
+        "price_usd": "125",
+        "raw_boundary_within_aggregate_u64_capacity": true,
+        "share_percent_exact": "500/29",
+        "status": "finite_boundary",
+        "threshold_percent": "65"
+      }
+    ],
+    "joint_price_grid": [
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "1",
+        "runway_breach": false,
+        "runway_months_exact": "10",
+        "total_usd_exact": "36250",
+        "usdc_deviation": false,
+        "usdc_price_factor": "1"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "1",
+        "runway_breach": false,
+        "runway_months_exact": "99/10",
+        "total_usd_exact": "36050",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.99"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "1",
+        "runway_breach": false,
+        "runway_months_exact": "49/5",
+        "total_usd_exact": "35850",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.98"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "1",
+        "runway_breach": false,
+        "runway_months_exact": "19/2",
+        "total_usd_exact": "35250",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.95"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "1",
+        "runway_breach": false,
+        "runway_months_exact": "6",
+        "total_usd_exact": "28250",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.6"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.9",
+        "runway_breach": false,
+        "runway_months_exact": "10",
+        "total_usd_exact": "34625",
+        "usdc_deviation": false,
+        "usdc_price_factor": "1"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.9",
+        "runway_breach": false,
+        "runway_months_exact": "99/10",
+        "total_usd_exact": "34425",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.99"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.9",
+        "runway_breach": false,
+        "runway_months_exact": "49/5",
+        "total_usd_exact": "34225",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.98"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.9",
+        "runway_breach": false,
+        "runway_months_exact": "19/2",
+        "total_usd_exact": "33625",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.95"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.9",
+        "runway_breach": false,
+        "runway_months_exact": "6",
+        "total_usd_exact": "26625",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.6"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.75",
+        "runway_breach": false,
+        "runway_months_exact": "10",
+        "total_usd_exact": "64375/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "1"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.75",
+        "runway_breach": false,
+        "runway_months_exact": "99/10",
+        "total_usd_exact": "63975/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.99"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.75",
+        "runway_breach": false,
+        "runway_months_exact": "49/5",
+        "total_usd_exact": "63575/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.98"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.75",
+        "runway_breach": false,
+        "runway_months_exact": "19/2",
+        "total_usd_exact": "62375/2",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.95"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.75",
+        "runway_breach": false,
+        "runway_months_exact": "6",
+        "total_usd_exact": "48375/2",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.6"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.5",
+        "runway_breach": false,
+        "runway_months_exact": "10",
+        "total_usd_exact": "28125",
+        "usdc_deviation": false,
+        "usdc_price_factor": "1"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.5",
+        "runway_breach": false,
+        "runway_months_exact": "99/10",
+        "total_usd_exact": "27925",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.99"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.5",
+        "runway_breach": false,
+        "runway_months_exact": "49/5",
+        "total_usd_exact": "27725",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.98"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.5",
+        "runway_breach": false,
+        "runway_months_exact": "19/2",
+        "total_usd_exact": "27125",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.95"
+      },
+      {
+        "concentration_breaches": [],
+        "non_usdc_price_factor": "0.5",
+        "runway_breach": false,
+        "runway_months_exact": "6",
+        "total_usd_exact": "20125",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.6"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.25",
+        "runway_breach": false,
+        "runway_months_exact": "10",
+        "total_usd_exact": "48125/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "1"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.25",
+        "runway_breach": false,
+        "runway_months_exact": "99/10",
+        "total_usd_exact": "47725/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.99"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.25",
+        "runway_breach": false,
+        "runway_months_exact": "49/5",
+        "total_usd_exact": "47325/2",
+        "usdc_deviation": false,
+        "usdc_price_factor": "0.98"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.25",
+        "runway_breach": false,
+        "runway_months_exact": "19/2",
+        "total_usd_exact": "46125/2",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.95"
+      },
+      {
+        "concentration_breaches": [
+          "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+        ],
+        "non_usdc_price_factor": "0.25",
+        "runway_breach": false,
+        "runway_months_exact": "6",
+        "total_usd_exact": "32125/2",
+        "usdc_deviation": true,
+        "usdc_price_factor": "0.6"
+      }
+    ],
+    "limitations": [
+      "One-variable frontiers hold all other inputs fixed; the grid applies explicit joint price multipliers.",
+      "Reserve eligibility is a policy model, not proof of spendability or executable market liquidity.",
+      "No probabilities, future prices, market recommendations or implied transfers. Aggregate raw thresholds are not per-account transactions.",
+      "An unavailable or rejected observation yields no fresh sensitivity analysis. Exact fractions are serialized as strings."
+    ],
+    "observation_sha256": "3320b8f5bce6dd30ac2b8067eb64a0a51f5e1f26b39efd8104b63cb8ed9424da",
+    "observed_at": 1000,
+    "report_sha256": "31f804b0596e7d79f010d9f8b129c02c610868cd37632fb7e0c2ac1bd580804c",
+    "runway": {
+      "critical_price_usd_exact": "3/5",
+      "eligible_raw": "20000000000",
+      "eligible_value_usd_exact": "20000",
+      "margin_usd_exact": "8000",
+      "minimum_eligible_raw_at_current_price": "12000000000",
+      "minimum_months": "6",
+      "minimum_raw_loss_to_breach": "8000000001",
+      "note": "Strictly below target is a breach; raw loss is a mathematical threshold, not an instruction to transfer.",
+      "price_change_to_equality_percent_exact": "-40",
+      "required_reserve_usd_exact": "12000",
+      "runway_months_exact": "10",
+      "single_reserve_restrictions": [
+        {
+          "account": "Synthetic operating USDC",
+          "remaining_eligible_value_usd_exact": "0",
+          "runway_breach": true,
+          "runway_months_exact": "0",
+          "status": "hypothetical_restriction"
+        }
+      ],
+      "status": "within_policy"
+    },
+    "schema": "midas.treasury.counterfactual.v1",
+    "scope": "conditional static policy sensitivities; no forecast or trade",
+    "scope_sha256": "73d6c7dbc1001764568c9d6901a706dcd48f7d3ddbeff6b915061b3476bc7198",
+    "source_mode": "synthetic",
+    "source_slot": 100,
+    "status": "available_at_observation",
+    "usdc_reference": {
+      "breached": false,
+      "current_price_exact": "1",
+      "lower_inclusive": "0.98",
+      "upper_inclusive": "1.02"
+    }
+  },
+  "missing_evidence": {
+    "reason": "no accepted complete evidence",
+    "report_sha256": "e59a6ec3b474c7144b60fdd5dd09b9ef0561b040d08872cbf6611bcb44593364",
+    "schema": "midas.treasury.counterfactual.v1",
+    "scope": "conditional static policy sensitivities; no forecast or trade",
+    "source_mode": "synthetic",
+    "status": "unavailable"
+  },
+  "mode": "synthetic"
+}

@@ -4,6 +4,23 @@
 A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
 
 
+## Counterfactual policy frontiers (9 December 2026)
+
+**[Explore the synthetic policy-frontier dashboard](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/counterfactual.html)**. After an accepted complete temporal-gate observation, the optional local analysis computes exact rational one-variable boundaries for reserve runway and per-asset concentration; it distinguishes equality from strict breach, calculates minimum eligible aggregate atomic units and the first breaching concentration quantity, and models exclusion of each currently eligible reserve without subtracting it from marked portfolio value. The USDC reference-deviation policy remains separate. Twenty-five explicit joint price scenarios are included when USDC and other assets are scoped. Missing or rejected evidence produces no current economic frontiers.
+
+The synthetic baseline uses 20,000 USDC at USD 1, monthly expenditure of USD 2,000 and a six-month minimum runway: USD 8,000 reserve margin and USD 0.60 per USDC at equality, holding balance and expenditure fixed. These are mathematical policy sensitivities, **not executable prices, predictions, probabilities, trading advice, actual treasury coverage or transfer instructions**. Exact values are serialized as rational strings; the browser display rounds them.
+
+```sh
+python3 counterfactual.py --demo
+python3 guarded_trace.py --demo --counterfactual
+python3 render_counterfactual.py
+python3 -m unittest discover -v
+```
+
+[Reproduced synthetic report](COUNTERFACTUAL_DEMO.json). 187 tests passed (166 existing + 21 new), including 256 seeded exact raw-unit boundary cases, 25 joint-price scenarios compared against the original Decimal policy engine, reserve eligibility restrictions, equality and zero-exposure edge cases, report/observation mismatch rejection and missing evidence. The two demo commands yield identical structured data (JSON key ordering differs). Previous guarded, stress and mission-memory reports and generated mission pages remain reproducible.
+
+For separately authorized private reviews using the existing approved gateway, add `--counterfactual` to the explicit `--live --mission` invocation below; the same private-output requirements and existing provider budget apply. It can also accompany the optional existing mission journal. This is derived local analysis of the current accepted report, not a new journal event or a new acquisition. It does not change observation count, policy cadence, gate state, source watermarks or the three-observation/300-second limits and local cutoff. No newly executed live review, market request or LLM action.
+
 ## Mission Memory — cross-session persistence (9 December 2026)
 
 **[Explore the cross-session synthetic timeline](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-memory.html)**. The optional private SQLite journal stores each normalized observation, receipt clock, provider-stop flag, deterministic mission decision and gate/mission checkpoint digest in an atomic hash-linked entry. On reopening, it replays the journal against the same configuration, evidence mode and engine source hashes. Open incidents, evidence watermarks, economic anchors and the next eligible observation time survive restart. An early restart cannot erase the prior backoff. An exclusive cooperative local-file lease prevents overlapping journal sessions. Each committed transition survives process termination; a failed write stops the run, rather than triggering another provider call.
