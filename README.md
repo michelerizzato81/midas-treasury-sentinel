@@ -6,6 +6,26 @@ A read-only, stateful observation agent for a protocol operations analyst. It wa
 
 ## Temporal Evidence Gate — supplemental review (9 December 2026)
 
+### Opt-in guarded operational review
+
+The supplemental `guarded_trace.py` connects the temporal gate to the existing bounded gateway/RPC review path. The original CLI and previous live evidence remain unchanged.
+
+```sh
+python3 guarded_trace.py --demo
+python3 -m unittest discover -v
+```
+
+120 tests passed on 9 December (108 existing + 12 integration tests). The recorded synthetic replay is in [GUARDED_TRACE_DEMO.json](GUARDED_TRACE_DEMO.json). The injected-transport tests verify the minimum slot after incomplete evidence, refusal of regression, conservative backoff, no automatic retry after gateway failure, and cutoff/time/cycle limits. The earlier stress report remains byte-for-byte reproducible.
+
+For an independently authorized review, the same private gateway and cumulative ledger must already be running:
+
+```sh
+python3 guarded_trace.py --live --gateway-socket /path/to/private-state/gateway.sock --cycles 3
+```
+
+No more than three live observations or 300 seconds of review budget; no additional provider scope or credentials. The local cutoff is inherited from the gateway (31 December 2026, 00:00 in Italy). The guarded collector requests the most recent validated slot, including incomplete valuations. When a quote request raises an exception, valid normalized balance evidence can be retained as incomplete and the review stops without another provider attempt. No production service or recurring schedule is installed. This new live-capable path has been tested with injected sources, **not newly executed against the live provider**. Earlier authenticated cycles remain evidence for the original path only.
+
+
 **[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581773801144376)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
 
 The original economic engine and live CLI remain unchanged. This optional normalized-observation wrapper independently tracks the latest validated source evidence, even when the valuation is incomplete, without advancing the last complete portfolio or economic anchors.
