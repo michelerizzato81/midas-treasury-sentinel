@@ -4,6 +4,30 @@
 A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
 
 
+## Mission Review — goal-driven operational agent (9 December 2026)
+
+**[Explore the interactive mission replay](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/mission-review.html)**. The deterministic agent maintains policy incident state within a bounded review, distinguishes core WATCH (no new event) from an unresolved breach, marks incidents unknown on incomplete/rejected evidence, resumes them after fresh evidence, and verifies resolution on a complete observation. It prioritizes and executes up to six additional local report tools per cycle, retains exact structured results and their SHA-256 identifiers, and exposes tools not executed within the budget. The next cycle recomputes priorities; there is no promised deferred job or cross-run incident persistence.
+
+The eight-cycle synthetic replay demonstrates an operating-runway breach, a persistent WATCH, missing price, rejected regressed slot, evidence recovery without false policy resolution, a restricted reserve account and eventual policy recovery. It executes 32 mission tool calls and shows four not executed within the per-cycle budget. Underlying observation count, policy cadence, source watermarks and backoff remain unchanged. No LLM-generated decision, new provider request, wallet, trade or financial recommendation.
+
+```sh
+python3 mission_review.py --demo
+python3 guarded_trace.py --demo --mission
+python3 render_mission_review.py
+python3 -m unittest discover -v
+node test_mission_browser.mjs
+```
+
+138 offline tests passed (120 existing + 18 new). The two earlier guarded/stress reports reproduce byte-for-byte. The [synthetic summary](MISSION_REVIEW_SUMMARY.json) is generated from the actual runner, and [browser audit](MISSION_BROWSER_AUDIT.json) records 342 checks across measured desktop/mobile viewports with all tool results inspected, no horizontal overflow and no external HTTP requests. Browser test requires Node.js 24 and Chrome; set CHROME_BIN for a different installed Chrome path. Complete Python suite requires Python 3.10+.
+
+For a separate explicitly authorized review with the **existing approved private gateway and cumulative ledger**, the optional mission path is:
+
+```sh
+python3 guarded_trace.py --live --mission --gateway-socket /path/to/private-state/gateway.sock --cycles 3 --output /path/to/private-output/new-mission-report.json
+```
+
+The existing operator-owned output directory must be private (0700); the new report is created exclusively with 0600 permissions. Stdout is aggregate only in this mode. Full mission evidence can contain real scoped data and must remain private unless independently authorized for redistribution. The three-observation/300-second review limits and local cutoff (31 December 2026, 00:00 in Italy) remain unchanged. No additional permission, new provider scope or budget, key handling, or recurring job. The live-compatible mission path passed injected-transport tests, **not a new live provider run**. Hashes identify serialized records, not external source authenticity. The existing recorded live reviews and separate language-model experiments remain distinct evidence.
+
 ## Temporal Evidence Gate — supplemental review (9 December 2026)
 
 ### Opt-in guarded operational review
@@ -53,7 +77,7 @@ Recorded on 9 December: 108 tests passed (85 original plus 23 supplemental). The
 
 ## Quick start
 
-Python 3.9+ on Linux or macOS; no third-party packages required.
+Python 3.10+ on Linux or macOS for the complete gateway-compatible suite; no third-party packages required.
 
     python3 -m unittest -v
     python3 portfolio.py --demo > portfolio_demo.json

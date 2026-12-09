@@ -1,0 +1,30 @@
+{
+  "scope": "built-in synthetic mission replay; isolated Chrome",
+  "results": [
+    {
+      "label": "desktop",
+      "checks": 171,
+      "toolResults": 32,
+      "cycles": 8,
+      "viewport": [
+        1440,
+        1000
+      ],
+      "no_overflow": true
+    },
+    {
+      "label": "mobile",
+      "checks": 171,
+      "toolResults": 32,
+      "cycles": 8,
+      "viewport": [
+        390,
+        844
+      ],
+      "no_overflow": true
+    }
+  ],
+  "checks_passed": 342,
+  "external_http_requests": 0,
+  "all_passed": true
+}

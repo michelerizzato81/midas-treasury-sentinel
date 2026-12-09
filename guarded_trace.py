@@ -59,7 +59,7 @@ def guarded_source(config,client,clock=time.time,rpc=None):
     return collect
 
 def run_cycles(config,source,cycles,*,mode,clock=time.time,
-               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None):
+               wait=time.sleep,monotonic=time.monotonic,max_seconds=300,emit=None,review=None):
     if mode not in ("synthetic","live") or type(cycles) is not int or not 1<=cycles<=(3 if mode=="live" else 8):
         raise ValueError("Invalid bounded review")
     if type(max_seconds) is not int or not 1<=max_seconds<=(300 if mode=="live" else 10000):
@@ -92,6 +92,8 @@ def run_cycles(config,source,cycles,*,mode,clock=time.time,
                    gate_status=report["gate"]["status"],
                    gate_category=report["gate"].get("category"),
                    last_seen_slot=state["watermark"]["slot"] if state["watermark"] and mode=="live" else None)
+        if review is not None:
+            row["mission"]=review(copy.deepcopy(report))
         rows.append(row)
         if emit:emit(row)
         if stop:
@@ -129,6 +131,14 @@ def demo():
     result["simulated_waits"]=True
     return result
 
+def private_mission_path(path):
+    """Live mission details stay in a new file in an operator-owned private directory."""
+    if path is None or path.exists() or path.is_symlink():
+        raise ValueError("New private mission output required")
+    parent=path.parent.stat()
+    if not path.parent.is_dir() or parent.st_uid!=os.getuid() or parent.st_mode&0o077:
+        raise ValueError("Use an existing operator-owned 0700 output directory")
+
 def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(description=__doc__)
@@ -138,13 +148,18 @@ def main():
     parser.add_argument("--gateway-socket",type=Path)
     parser.add_argument("--cycles",type=int,default=3)
     parser.add_argument("--output",type=Path)
+    parser.add_argument("--mission",action="store_true",help="Opt-in local goal/incident review; live output must be private")
     args=parser.parse_args()
     if args.demo:
         if args.gateway_socket:parser.error("Demo accepts no live gateway")
-        result=demo()
+        if args.mission:
+            from mission_review import demo as mission_demo
+            result=mission_demo()
+        else:result=demo()
     else:
         if not args.gateway_socket or not 1<=args.cycles<=3:
             parser.error("Supply approved private gateway socket and 1–3 cycles")
+        if args.mission:private_mission_path(args.output)
         live_time(time.time)
         sys.path.insert(0,str(ROOT/"backend"))
         from client import Client
@@ -156,14 +171,23 @@ def main():
         if status["mode"]!="live" or "treasury-sentinel" not in status["counts"]:
             raise ValueError("Approved gateway unavailable")
         if status.get("paused_until",0)>int(time.time()):raise StopReview("gateway_paused")
+        review=None
+        if args.mission:
+            from mission_review import Mission
+            review=Mission().review
         result=run_cycles(c,guarded_source(c,client),args.cycles,mode="live",
-                          emit=lambda row:print(json.dumps(row),file=sys.stderr,flush=True))
+                          review=review,
+                          emit=None if args.mission else lambda row:print(json.dumps(row),file=sys.stderr,flush=True))
         result.update(review_policy=c["policy"],provider_access="authenticated_private_gateway",
                       subscription_tier_independently_verified=False)
     if args.output:
         fd=os.open(args.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         with os.fdopen(fd,"w") as f:json.dump(result,f,indent=2);f.write("\n")
-    print(json.dumps(result,indent=2))
+    if args.live and args.mission:
+        print(json.dumps({"mode":result["mode"],"cycles_completed":result["cycles_completed"],
+                          "complete_valuations":result["complete_valuations"],"stop_reason":result["stop_reason"],
+                          "private_mission_report_written":True},indent=2))
+    else:print(json.dumps(result,indent=2))
     return 0 if args.demo or result["complete_valuations"]==args.cycles else 2
 
 if __name__=="__main__":
