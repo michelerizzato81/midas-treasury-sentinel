@@ -3,6 +3,26 @@
 
 A read-only, stateful observation agent for a protocol operations analyst. It watches explicitly configured Solana accounts, values native SOL and classic SPL positions using CoinGecko, separates price effects from balance effects, and responds to evidence failures and treasury policy events. Its purpose is operational monitoring, not trading or investment recommendations. Built independently during the Long Tail hackathon for the AI Agents track; it is not a reskin or alternate entry of the MIDAS Solana Observatory pool catalogue.
 
+
+## Temporal Evidence Gate — supplemental review (9 December 2026)
+
+The original economic engine and live CLI remain unchanged. This optional normalized-observation wrapper independently tracks the latest validated source evidence, even when the valuation is incomplete, without advancing the last complete portfolio or economic anchors.
+
+A reproduced limitation of the original engine: after a complete observation at slot 100 and an incomplete observation at slot 103, an observation at slot 102 could trigger a recovery. The gate rejects that regression. It also rejects exact observation replay after an outage, conflicting same-slot account evidence, regressed or conflicting quote timestamps and observations outside the receipt-clock age bound. It preserves BACKOFF and waits for a new valid observation. This is conservative evidence handling, not a proof of provider authenticity or consensus health.
+
+- [Synthetic side-by-side browser review](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/temporal-gate.html)
+- [Method, integration and limitations](TEMPORAL_GATE_REVIEW.md)
+- [Machine-readable stress report](STRESS_EVIDENCE_GATE.json) · [reproduced timeline](TEMPORAL_GATE_DEMO.json)
+
+```sh
+python3 -m unittest discover -v
+python3 review_temporal_gate.py --demo
+python3 stress_evidence_gate.py
+```
+
+Recorded on 9 December: 108 tests passed (85 original plus 23 supplemental). The offline audit enumerated 3,125 five-event sequences (15,625 transitions) after a stable baseline, and independently checked 1,000 two-observation accounting cases using exact Fraction arithmetic. All 225,875 scalar/state checks passed. These are aggregate assertion counts, not unique unit tests, real portfolios or live market performance. No provider request, wallet, trade, transaction or new LLM test was performed. The earlier live observations and separate structured-router evaluation remain distinct evidence.
+
+
 ## Public demonstration
 
 - [Interactive browser demo](https://michelerizzato81.github.io/midas-treasury-sentinel/docs/) — synthetic scenarios, no API key needed.

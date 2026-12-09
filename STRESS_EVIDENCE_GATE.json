@@ -1,0 +1,56 @@
+{
+  "mode": "synthetic",
+  "version": "temporal-evidence-review-1.0",
+  "source_sha256": {
+    "evidence_gate.py": "cc289feab1e268cf4320deb17f82779e9650f17162b06d0a6067708b20d91306",
+    "portfolio.py": "b56c7aa692ec6cd099bb2840f0cd0f8f35e9eca4aa6fd95a692609fe83922303",
+    "stress_evidence_gate.py": "ccc6e1a16d88374ece95013d53997f261c4b6c053accce84cddb83702158128d",
+    "test_evidence_gate.py": "627c00e1c85d39b3787c373178d8cfd576133f8a206b42a3df0b99cc9e60d6d1"
+  },
+  "source_health": {
+    "sequence_count": 3125,
+    "sequence_length": 5,
+    "transitions": 15625,
+    "checks_passed": 196875,
+    "transition_counts": {
+      "complete:INVESTIGATE": 2000,
+      "complete:WATCH": 1125,
+      "incomplete:BACKOFF": 3125,
+      "regression:BACKOFF": 3125,
+      "replay:BACKOFF": 3125,
+      "unavailable:BACKOFF": 3125
+    },
+    "symbols": [
+      "complete",
+      "incomplete",
+      "unavailable",
+      "replay",
+      "regression"
+    ],
+    "scope": "Stable synthetic portfolio; exhaustive five-event sequences following one valid baseline."
+  },
+  "accounting": {
+    "case_count": 1000,
+    "seed": 20261209,
+    "checks_passed": 29000,
+    "max_absolute_numeric_difference": "4.998805e-69",
+    "numeric_reference": "Exact Fraction arithmetic; allocation ratios tolerate 1e-60 percentage points.",
+    "policy_event_case_counts": {
+      "account_metadata_changed": 550,
+      "concentration_limit": 709,
+      "portfolio_drift": 954,
+      "position_drift": 1000,
+      "runway_account_restricted": 201,
+      "runway_below_policy": 1000,
+      "usdc_price_deviation": 763
+    },
+    "scope": "Two complete synthetic observations per case; independent valuation, decomposition, runway, concentration and drift oracle."
+  },
+  "checks_passed": 225875,
+  "limitations": [
+    "No network, provider request, real portfolio, LLM evaluation, trading or transaction.",
+    "Health oracle uses stable balances and prices; accounting oracle uses complete observation pairs.",
+    "Temporal gate is an additive normalized-observation wrapper; original live CLI remains unchanged.",
+    "Clock and normalized observations must come from trusted caller; not proof of provider provenance or consensus health."
+  ]
+}

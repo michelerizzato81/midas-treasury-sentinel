@@ -1,0 +1,101 @@
+{
+  "mode": "synthetic",
+  "timeline": [
+    {
+      "event": "Baseline",
+      "received_at": 1000,
+      "incoming_slot": 100,
+      "original_decision": "BASELINE",
+      "original_last_complete_slot": 100,
+      "guarded_decision": "BASELINE",
+      "guarded_last_complete_slot": 100,
+      "guarded_last_seen_slot": 100,
+      "gate_status": "accepted_complete",
+      "gate_category": null,
+      "guarded_next_seconds": 120
+    },
+    {
+      "event": "Missing USDC quote",
+      "received_at": 1180,
+      "incoming_slot": 103,
+      "original_decision": "BACKOFF",
+      "original_last_complete_slot": 100,
+      "guarded_decision": "BACKOFF",
+      "guarded_last_complete_slot": 100,
+      "guarded_last_seen_slot": 103,
+      "gate_status": "accepted_incomplete",
+      "gate_category": null,
+      "guarded_next_seconds": 240
+    },
+    {
+      "event": "Regressed finalized slot",
+      "received_at": 1181,
+      "incoming_slot": 102,
+      "original_decision": "INVESTIGATE",
+      "original_last_complete_slot": 102,
+      "guarded_decision": "BACKOFF",
+      "guarded_last_complete_slot": 100,
+      "guarded_last_seen_slot": 103,
+      "gate_status": "rejected",
+      "gate_category": "slot_below_watermark",
+      "guarded_next_seconds": 480
+    },
+    {
+      "event": "Fresh recovery",
+      "received_at": 1240,
+      "incoming_slot": 104,
+      "original_decision": "WATCH",
+      "original_last_complete_slot": 104,
+      "guarded_decision": "INVESTIGATE",
+      "guarded_last_complete_slot": 104,
+      "guarded_last_seen_slot": 104,
+      "gate_status": "accepted_complete",
+      "gate_category": null,
+      "guarded_next_seconds": 60
+    },
+    {
+      "event": "Transport unavailable",
+      "received_at": 1241,
+      "incoming_slot": null,
+      "original_decision": "BACKOFF",
+      "original_last_complete_slot": 104,
+      "guarded_decision": "BACKOFF",
+      "guarded_last_complete_slot": 104,
+      "guarded_last_seen_slot": 104,
+      "gate_status": "rejected",
+      "gate_category": "source_unavailable",
+      "guarded_next_seconds": 240
+    },
+    {
+      "event": "Exact replay after outage",
+      "received_at": 1242,
+      "incoming_slot": 104,
+      "original_decision": "INVESTIGATE",
+      "original_last_complete_slot": 104,
+      "guarded_decision": "BACKOFF",
+      "guarded_last_complete_slot": 104,
+      "guarded_last_seen_slot": 104,
+      "gate_status": "rejected",
+      "gate_category": "observation_not_new",
+      "guarded_next_seconds": 480
+    },
+    {
+      "event": "Fresh observation",
+      "received_at": 1300,
+      "incoming_slot": 105,
+      "original_decision": "WATCH",
+      "original_last_complete_slot": 105,
+      "guarded_decision": "INVESTIGATE",
+      "guarded_last_complete_slot": 105,
+      "guarded_last_seen_slot": 105,
+      "gate_status": "accepted_complete",
+      "gate_category": null,
+      "guarded_next_seconds": 60
+    }
+  ],
+  "limitations": [
+    "Illustrative normalized observations; no network or market data.",
+    "Original and guarded agent use the same economic policy.",
+    "The temporal wrapper is supplemental; the original live entry point is unchanged."
+  ]
+}
