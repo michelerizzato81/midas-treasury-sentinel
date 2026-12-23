@@ -25,3 +25,7 @@ ATHENA private demo deployed and rechecked the actual transaction (ledger 640201
 SmolLM2 executed locally, but the initial and revised experiments both scored 2/8 overall (two deterministic refusal guards; 0/6 correct ordinary intents). Initial and revised logs are retained. The model is not promoted to the operational agent. The existing trained classifier remains authoritative; the generative router is strictly an offline experiment. A second model experiment is available at llm/qwen_router.mjs.
 
 The hybrid_router.py optional second opinion cannot override the learned classifier or report: agreement, disagreement or unavailable is metadata only. Four additional Python tests verify this boundary.
+
+## 23 December build follow-up
+
+Release Wasm built successfully (see BUILD_STATUS.txt). Native testing initially failed at a dependency compatibility issue, corrected in the locked dependency graph; CI reruns on the updated branch. Qwen's actual local benchmark (QWEN_BENCHMARK.json): 4/6 ordinary intents correct, 2/2 deterministic guard refusals; 6/8 overall. Neither generative model is authoritative.
