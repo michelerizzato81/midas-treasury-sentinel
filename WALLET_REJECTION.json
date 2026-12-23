@@ -1,0 +1,7 @@
+{
+  "contract": "CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM",
+  "observed_state": "Revoked",
+  "result": "REJECTED",
+  "reason": "only unexpired pending proposal can be approved",
+  "transaction_submitted": false
+}

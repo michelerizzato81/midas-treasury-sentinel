@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.6
+
+See [v0.6 stress, receipt monitoring and external signing](README-v0.6.md). Historical milestones follow.
+
 # MIDAS – Stellar Treasury Sentinel v0.5
 
 See [v0.5 evidence-bound review and scenario lab](README-v0.5.md). Historical verified milestones follow.

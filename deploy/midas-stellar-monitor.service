@@ -1,0 +1,6 @@
+[Unit]
+Description=MIDAS Stellar Testnet receipt monitor
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/midas-stellar-demo/monitor.py
+UMask=0077

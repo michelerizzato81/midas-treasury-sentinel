@@ -8,7 +8,7 @@ class DemoServerTests(unittest.TestCase):
  def tearDown(self):
   self.s.shutdown();self.s.server_close();self.t.join()
  def test_health(self):
-  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.5')
+  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.6')
  def test_index(self):
   with urllib.request.urlopen(self.url) as r:self.assertIn(b'Controlled Stellar payment',r.read())
  def test_no_file_serving(self):
@@ -18,3 +18,7 @@ class DemoServerTests(unittest.TestCase):
  def test_payment_endpoint(self):
   with patch.object(d,'check',return_value={'verified':True,'ledger':123}):
    with urllib.request.urlopen(self.url+'/api/payment') as r:self.assertTrue(json.load(r)['verified'])
+
+ def test_monitor_endpoint(self):
+  with patch.object(d,'snapshot',return_value={'status':'FRESH','current':[],'alerts':[]}):
+   with urllib.request.urlopen(self.url+'/api/monitor') as r:self.assertEqual(json.load(r)['status'],'FRESH')

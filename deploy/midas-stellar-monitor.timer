@@ -1,0 +1,8 @@
+[Unit]
+Description=Check MIDAS Testnet receipts every five minutes
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=5min
+Persistent=true
+[Install]
+WantedBy=timers.target
