@@ -1,0 +1,54 @@
+{
+  "contract_id": "CCS2MKDWKVMFOBT5PFXCYF7SKG62RASLCO74WVQY6CSAFGF73RRWAENU",
+  "ledger": 6402488,
+  "state": "Revoked",
+  "active": false,
+  "proposal_stroops": 5000000,
+  "evidence_digest": "034446a63a4733909ea4f07ab024bfff2c281ead845d3bd09ca39fdd5f88cf2d",
+  "expires": 6403481,
+  "transactions": {
+    "prior_upload": {
+      "hash": "d64305d8664812fbae3396d0f9a860d2f5b16abf5353a8056ec88e9a4147daa7",
+      "ledger": 6402464,
+      "status": "SUCCESS"
+    },
+    "deploy": {
+      "hash": "59208076e53ee33df1e684ca260774de0dfe1dd99e8857c595ad986634fe400c",
+      "ledger": 6402481,
+      "status": "SUCCESS"
+    },
+    "propose": {
+      "hash": "0d3a3acbc3213e38aa864f688b9523fc2d93147b384d79b656cbb3b77e27009e",
+      "ledger": 6402482,
+      "status": "SUCCESS"
+    },
+    "approve": {
+      "hash": "ce1f989704a974fd825616489d5457b4e030777e3215285ad90e4651cf17f57e",
+      "ledger": 6402483,
+      "status": "SUCCESS"
+    },
+    "revoke": {
+      "hash": "1719c1d3085af8f0c64207b420f91e72899b338c1f8d59b0dc4cc0e83a971063",
+      "ledger": 6402484,
+      "status": "SUCCESS"
+    }
+  },
+  "policy_checks": {
+    "over_cap": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    },
+    "revoked_cannot_approve": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    },
+    "invalid_expiry": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    }
+  },
+  "scope": "Public readback and recording simulations only. Actual authorization rejection is separately tested with enforcing simulation; duplicate approval tested natively."
+}

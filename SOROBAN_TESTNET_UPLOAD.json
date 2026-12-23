@@ -1,0 +1,18 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "started_at": "2026-12-23T14:25:55.070613+00:00",
+  "wasm_sha256": "ab5769e8b6fdc28587ec281815407968ca93ffae9102709f4e05af4da89bc3ab",
+  "operator": "GB2BYOWERTXPGUYUAAY6HK6XMOGGTLWTTR65DZ4273DC7EGUYKZ724LJ",
+  "reviewer": "GBGFRNVCQESWRQYYOXHQWQDUMGW3HUCJYA6FKHEACXEVTV4YS43OYG6P",
+  "transactions": {
+    "upload": {
+      "hash": "d64305d8664812fbae3396d0f9a860d2f5b16abf5353a8056ec88e9a4147daa7",
+      "status": "SUCCESS",
+      "fee_stroops": 21467839,
+      "ledger": 6402464
+    }
+  },
+  "checks": {},
+  "scope": "Disposable Testnet accounts only; no token transfers. Negative cases are enforcing RPC simulations, not submitted transactions."
+}

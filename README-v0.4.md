@@ -14,7 +14,7 @@ python demo_server.py
 
 Open http://127.0.0.1:18765. To host privately, use a specific Tailscale IPv4 address (never 0.0.0.0). The demo does not contain real treasury credentials or personal data. Tailscale ACLs govern access; HTTP within the encrypted tailnet is not public TLS.
 
-Rust: `cd contracts/approval && cargo test --locked && cargo build --locked --target wasm32v1-none --release`. Contract is not deployed; authorization and build must be tested before any Testnet deployment. Generative model: `cd llm && npm install && node router.mjs` (downloads public model weights; no API credential needed).
+Rust: `cd contracts/approval && cargo test --locked && cargo build --locked --target wasm32v1-none --release`. A disposable approval registry is deployed on Testnet; see the verified lifecycle below. Do not deploy to Mainnet. Generative model: `cd llm && npm install && node router.mjs` (downloads public model weights; no API credential needed).
 
 Official contract documentation: https://developers.stellar.org/docs/build/smart-contracts ; model: https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX-MHA .
 
@@ -29,3 +29,7 @@ The hybrid_router.py optional second opinion cannot override the learned classif
 ## 23 December build follow-up
 
 Release Wasm built successfully (see BUILD_STATUS.txt). Native testing initially failed at a dependency compatibility issue, corrected in the locked dependency graph; CI reruns on the updated branch. Qwen's actual local benchmark (QWEN_BENCHMARK.json): 4/6 ordinary intents correct, 2/2 deterministic guard refusals; 6/8 overall. Neither generative model is authoritative.
+
+## Verified Soroban lifecycle
+
+Contract `CCS2MKDWKVMFOBT5PFXCYF7SKG62RASLCO74WVQY6CSAFGF73RRWAENU` deployed on Testnet. Five successful transactions including upload, deploy, propose, approve, and revoke. Readback on ledger 6402488 confirms Revoked and inactive. Two unauthorized actions rejected with enforcing simulation; over-cap, revoked approval and invalid expiry rejected using recording simulation without submission. Duplicate approval is covered by native tests, not proven on-chain. No token movement. Roles use disposable keys discarded at process exit; contract is a historical demo, not an operational wallet. See SOROBAN_TESTNET.json, SOROBAN_READBACK.json, SOROBAN_TESTS.txt.

@@ -1,1 +1,2 @@
 2026-12-23: Rust 1.100.1, wasm32v1-none, Soroban SDK 23.0.3. Release Wasm build passed, SHA-256 ab5769e8b6fdc28587ec281815407968ca93ffae9102709f4e05af4da89bc3ab. Earlier native build / GitHub CI failed due to a broad transitive requirement resolving incompatible ed25519-dalek 3.0.0; Cargo.lock corrected to 2.2.0 and native tests restarted. No native-test success claimed until completed.
+Native tests after correction: 5 passed, 0 failed. Wasm upload and registry deployment confirmed, see SOROBAN_READBACK.json.

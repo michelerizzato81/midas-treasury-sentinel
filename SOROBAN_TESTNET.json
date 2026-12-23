@@ -1,0 +1,72 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "started_at": "2026-12-23T14:27:25.662404+00:00",
+  "wasm_sha256": "ab5769e8b6fdc28587ec281815407968ca93ffae9102709f4e05af4da89bc3ab",
+  "operator": "GCXOIFPLQJNG2QXXJME4JJJDAYAWVI6MC2GS4OZM5L3ZTEEZBIKEUXQM",
+  "reviewer": "GBQWKC7I4FK3AZDXPKLIC25AEZQ2ZH2FO56XVJX4SO5BYGZ5NXTUVDF3",
+  "transactions": {
+    "prior_upload": {
+      "hash": "d64305d8664812fbae3396d0f9a860d2f5b16abf5353a8056ec88e9a4147daa7",
+      "status": "SUCCESS",
+      "fee_stroops": 21467839,
+      "ledger": 6402464
+    },
+    "deploy": {
+      "hash": "59208076e53ee33df1e684ca260774de0dfe1dd99e8857c595ad986634fe400c",
+      "status": "SUCCESS",
+      "fee_stroops": 297088,
+      "ledger": 6402481
+    },
+    "propose": {
+      "hash": "0d3a3acbc3213e38aa864f688b9523fc2d93147b384d79b656cbb3b77e27009e",
+      "status": "SUCCESS",
+      "fee_stroops": 68555,
+      "ledger": 6402482
+    },
+    "approve": {
+      "hash": "ce1f989704a974fd825616489d5457b4e030777e3215285ad90e4651cf17f57e",
+      "status": "SUCCESS",
+      "fee_stroops": 9061,
+      "ledger": 6402483
+    },
+    "revoke": {
+      "hash": "1719c1d3085af8f0c64207b420f91e72899b338c1f8d59b0dc4cc0e83a971063",
+      "status": "SUCCESS",
+      "fee_stroops": 9061,
+      "ledger": 6402484
+    }
+  },
+  "checks": {
+    "pending_inactive": true,
+    "operator_cannot_approve": {
+      "passed": true,
+      "mode": "RPC simulation with authorization enforcement",
+      "error": "HostError: Error(Auth, InvalidAction)"
+    },
+    "operator_cannot_revoke": {
+      "passed": true,
+      "mode": "RPC simulation with authorization enforcement",
+      "error": "HostError: Error(Auth, InvalidAction)"
+    },
+    "reviewer_approval_active": true,
+    "revoked_inactive": true
+  },
+  "scope": "Disposable Testnet accounts only; no token transfers. Negative cases are enforcing RPC simulations, not submitted transactions.",
+  "contract_id": "CCS2MKDWKVMFOBT5PFXCYF7SKG62RASLCO74WVQY6CSAFGF73RRWAENU",
+  "completed_at": "2026-12-23T14:28:01.574703+00:00",
+  "inconclusive_policy_simulations": {
+    "over_cap": {
+      "passed": false,
+      "mode": "RPC simulation with authorization enforcement",
+      "error": "HostError: Error(Auth, InvalidAction)",
+      "note": "Auth rejection occurred before the specific policy condition; cannot count as policy test."
+    },
+    "duplicate_approval": {
+      "passed": false,
+      "mode": "RPC simulation with authorization enforcement",
+      "error": "HostError: Error(Auth, InvalidAction)",
+      "note": "Auth rejection occurred before the specific policy condition; cannot count as policy test."
+    }
+  }
+}

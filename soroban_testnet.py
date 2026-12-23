@@ -10,7 +10,7 @@ NET=Network.TESTNET_NETWORK_PASSPHRASE
 FEE_CAP=100_000_000  # 10 faucet Testnet XLM per non-upload transaction
 UPLOAD_CAP=1_000_000_000  # 100 faucet Testnet XLM, bounded Wasm storage fee
 
-def run(wasm_path, output):
+def run(wasm_path, output, existing_upload=None):
     if not __debug__: raise RuntimeError('Assertions required')
     output=Path(output)
     if output.exists(): raise FileExistsError('Refusing to overwrite previous deployment evidence')
@@ -32,10 +32,14 @@ def run(wasm_path, output):
     def simulate(tx,mode=AuthMode.RECORD):
         return rpc.simulate_transaction(tx,auth_mode=mode,use_upgraded_auth=False)
     def value(sim):
-        if sim.error or not sim.results:raise RuntimeError('Simulation failed: '+str(sim.error))
+        if sim.error or not sim.results:
+            for event in sim.events or []:
+                try: print('diagnostic',xdr.DiagnosticEvent.from_xdr(event),flush=True)
+                except Exception: pass
+            raise RuntimeError('Simulation failed: '+str(sim.error))
         return scval.to_native(sim.results[0].xdr)
     def submit(name,tx,k,authorized=()):
-        sim=simulate(tx); predicted=value(sim)
+        sim=simulate(tx,AuthMode.RECORD_ALL_NOROOT if name=='deploy' else AuthMode.RECORD); predicted=value(sim)
         tx=rpc.prepare_transaction(tx,sim,use_upgraded_auth=False)
         entries=tx.transaction.operations[0].auth
         signed=[]
@@ -72,31 +76,39 @@ def run(wasm_path, output):
     def read(name,args):
         return value(simulate(invoke(operator,name,args),AuthMode.ENFORCE))
     def reject(name,tx,auth_error=False):
-        sim=simulate(tx,AuthMode.ENFORCE)
+        sim=simulate(tx,AuthMode.ENFORCE if auth_error else AuthMode.RECORD)
         if not sim.error:raise RuntimeError('Unexpected successful simulation: '+name)
         # Authorization failures must be explicit, not inferred from network failure.
         if auth_error and not ('auth' in sim.error.lower() or 'unauthorized' in sim.error.lower()):
             raise RuntimeError('Unclassified error: '+sim.error)
-        report['checks'][name]={'passed':True,'mode':'RPC simulation with authorization enforcement','error':sim.error[:1000]};save()
-    uploaded=submit('upload',builder(operator).append_upload_contract_wasm_op(wasm).build(),operator)
-    assert uploaded==hashlib.sha256(wasm).digest()
+        if not auth_error and 'Auth' in sim.error:raise RuntimeError('Policy test blocked before policy evaluation: '+sim.error)
+        report['checks'][name]={'passed':True,'mode':'enforcing authorization simulation' if auth_error else 'recording simulation to reach policy condition','error':sim.error[:1000]};save()
+    if existing_upload:
+        prior=json.loads(Path(existing_upload).read_text()); uploaded=hashlib.sha256(wasm).digest()
+        assert prior['network']==NET and prior['wasm_sha256']==uploaded.hex()
+        tx=prior['transactions']['upload']; observed=rpc.get_transaction(tx['hash'])
+        assert observed.status==GetTransactionStatus.SUCCESS and observed.ledger==tx['ledger']
+        report['transactions']['prior_upload']=tx; save()
+    else:
+        uploaded=submit('upload',builder(operator).append_upload_contract_wasm_op(wasm).build(),operator)
+        assert uploaded==hashlib.sha256(wasm).digest()
     cap=10_000_000
-    deployed=submit('deploy',builder(operator).append_create_contract_op(uploaded,operator.public_key,constructor_args=[scval.from_address(operator.public_key),scval.from_address(reviewer.public_key),scval.from_int128(cap)]).build(),operator,(reviewer,operator))
+    deployed=submit('deploy',builder(operator).append_create_contract_op(uploaded,operator.public_key,constructor_args=[scval.to_address(operator.public_key),scval.to_address(reviewer.public_key),scval.to_int128(cap)]).build(),operator,(reviewer,operator))
     contract=deployed.address
     report['contract_id']=contract;save()
     expiry=rpc.get_latest_ledger().sequence+1000
     evidence=hashlib.sha256(b'MIDAS controlled testnet approval demonstration').digest()
-    args=[scval.from_bytes(evidence),scval.from_address(reviewer.public_key),scval.from_int128(5_000_000),scval.from_uint32(expiry)]
+    args=[scval.to_bytes(evidence),scval.to_address(reviewer.public_key),scval.to_int128(5_000_000),scval.to_uint32(expiry)]
     proposal=submit('propose',invoke(operator,'propose',args),operator)
     assert proposal==0
-    pid=[scval.from_uint64(proposal)]
+    pid=[scval.to_uint64(proposal)]
     p=read('get',pid)
     assert p['evidence']==evidence and p['stroops']==5_000_000 and p['recipient'].address==reviewer.public_key and p['expires']==expiry and p['state']==['Pending']
     assert read('is_active',pid) is False
     report['checks']['pending_inactive']=True;save()
     reject('operator_cannot_approve',invoke(operator,'approve',pid),True)
     reject('operator_cannot_revoke',invoke(operator,'revoke',pid),True)
-    reject('over_cap',invoke(operator,'propose',[*args[:2],scval.from_int128(cap+1),args[3]]))
+    reject('over_cap',invoke(operator,'propose',[*args[:2],scval.to_int128(cap+1),args[3]]))
     submit('approve',invoke(reviewer,'approve',pid),reviewer)
     assert read('is_active',pid) is True and read('get',pid)['state']==['Approved']
     report['checks']['reviewer_approval_active']=True;save()
@@ -108,4 +120,4 @@ def run(wasm_path, output):
     print(json.dumps(report,indent=2),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('wasm');p.add_argument('output');a=p.parse_args();run(a.wasm,a.output)
+    p=argparse.ArgumentParser();p.add_argument('wasm');p.add_argument('output');p.add_argument('--existing-upload');a=p.parse_args();run(a.wasm,a.output,a.existing_upload)
