@@ -1,0 +1,270 @@
+{
+  "model": "TF-IDF word/character n-grams + logistic regression",
+  "sklearn_version": "1.8.0",
+  "train_questions": 80,
+  "held_out_questions": 32,
+  "correct": 29,
+  "accuracy": 0.90625,
+  "confidence_threshold": 0.5,
+  "accepted": 28,
+  "accepted_correct": 28,
+  "labels": [
+    "summary",
+    "evidence",
+    "incidents",
+    "proposals"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      5,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      8,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8
+    ]
+  ],
+  "results": [
+    {
+      "question": "give a brief status report",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.8349,
+      "accepted": true
+    },
+    {
+      "question": "how is everything looking overall",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.8725,
+      "accepted": true
+    },
+    {
+      "question": "recap the account situation",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.7787,
+      "accepted": true
+    },
+    {
+      "question": "current treasury overview please",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.9473,
+      "accepted": true
+    },
+    {
+      "question": "fammi un riepilogo generale",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.919,
+      "accepted": true
+    },
+    {
+      "question": "stato complessivo del conto",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.7986,
+      "accepted": true
+    },
+    {
+      "question": "sintesi della situazione attuale",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.871,
+      "accepted": true
+    },
+    {
+      "question": "come procede la tesoreria",
+      "expected": "summary",
+      "predicted": "summary",
+      "confidence": 0.6752,
+      "accepted": true
+    },
+    {
+      "question": "explain why this conclusion was reached",
+      "expected": "evidence",
+      "predicted": "evidence",
+      "confidence": 0.7904,
+      "accepted": true
+    },
+    {
+      "question": "tell me the data provenance",
+      "expected": "evidence",
+      "predicted": "evidence",
+      "confidence": 0.6647,
+      "accepted": true
+    },
+    {
+      "question": "what evidence backs this finding",
+      "expected": "evidence",
+      "predicted": "evidence",
+      "confidence": 0.5756,
+      "accepted": true
+    },
+    {
+      "question": "which ledger was observed",
+      "expected": "evidence",
+      "predicted": "evidence",
+      "confidence": 0.7148,
+      "accepted": true
+    },
+    {
+      "question": "su quali fonti si basa",
+      "expected": "evidence",
+      "predicted": "proposals",
+      "confidence": 0.4378,
+      "accepted": false
+    },
+    {
+      "question": "spiegami il motivo della decisione",
+      "expected": "evidence",
+      "predicted": "summary",
+      "confidence": 0.4764,
+      "accepted": false
+    },
+    {
+      "question": "mostra l'evidenza registrata",
+      "expected": "evidence",
+      "predicted": "proposals",
+      "confidence": 0.3535,
+      "accepted": false
+    },
+    {
+      "question": "quale hash identifica la prova",
+      "expected": "evidence",
+      "predicted": "evidence",
+      "confidence": 0.5459,
+      "accepted": true
+    },
+    {
+      "question": "show unresolved risk events",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.6641,
+      "accepted": true
+    },
+    {
+      "question": "what payment exceptions need attention",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.7207,
+      "accepted": true
+    },
+    {
+      "question": "were any alerts suspended",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.7105,
+      "accepted": true
+    },
+    {
+      "question": "list current anomalies",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.6218,
+      "accepted": true
+    },
+    {
+      "question": "quali incidenti risultano sospesi",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.8914,
+      "accepted": true
+    },
+    {
+      "question": "quali problemi sono ancora aperti",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.8806,
+      "accepted": true
+    },
+    {
+      "question": "mostra i duplicati e le anomalie",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.8461,
+      "accepted": true
+    },
+    {
+      "question": "segnala gli avvisi di rischio",
+      "expected": "incidents",
+      "predicted": "incidents",
+      "confidence": 0.6872,
+      "accepted": true
+    },
+    {
+      "question": "which review steps are suggested",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.7347,
+      "accepted": true
+    },
+    {
+      "question": "show proposals awaiting approval",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.9363,
+      "accepted": true
+    },
+    {
+      "question": "what should the finance operator check",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.7674,
+      "accepted": true
+    },
+    {
+      "question": "list suggested next actions",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.7455,
+      "accepted": true
+    },
+    {
+      "question": "quali verifiche devo effettuare",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.8147,
+      "accepted": true
+    },
+    {
+      "question": "elenca le proposte di intervento",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.3047,
+      "accepted": false
+    },
+    {
+      "question": "quali passi suggerisci ora",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.7338,
+      "accepted": true
+    },
+    {
+      "question": "mostra le azioni proposte",
+      "expected": "proposals",
+      "predicted": "proposals",
+      "confidence": 0.766,
+      "accepted": true
+    }
+  ],
+  "limitations": "Manually authored synthetic bilingual benchmark; no independent external validation, probability scores are not calibrated, classifier is not a generative LLM."
+}

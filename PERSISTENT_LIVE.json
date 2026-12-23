@@ -1,0 +1,82 @@
+{
+  "scope": "Live recheck of known invoice and nominal account balance; not account-wide reconciliation",
+  "account": "GCUY6AOG544CHXJN2USAGYEWH7IPHLDHGXAEZQ6YZ2IGYJCLUIYIZLHV",
+  "transaction_hash": "bef9a56a9d53f1a13e56946c03a35411685eed9bf3073e0394beabf4072c08eb",
+  "invoice_status": "MATCHED",
+  "evidence": {
+    "mode": "STELLAR_TESTNET",
+    "ledger": 6402065,
+    "observed_at": "2026-12-23T13:53:03Z",
+    "complete": true,
+    "balances": {
+      "XLM": "10007.2500000"
+    },
+    "reconciliation": {
+      "source_complete": true,
+      "invoices": [
+        {
+          "memo": "MIDAS-fcd42a166d1c10",
+          "amount": "7.25",
+          "asset": "XLM",
+          "description": "Controlled Testnet invoice, issued before payment",
+          "issued_at": "2026-12-23T13:48:48.441848+00:00",
+          "status": "MATCHED",
+          "evidence": [
+            {
+              "operation_id": "27496449348534273",
+              "tx_hash": "bef9a56a9d53f1a13e56946c03a35411685eed9bf3073e0394beabf4072c08eb"
+            }
+          ]
+        }
+      ],
+      "alerts": [],
+      "next_action": "CONTINUE REVIEW",
+      "execution": "DISABLED"
+    }
+  },
+  "report": {
+    "mode": "STELLAR_TESTNET",
+    "decision": "WATCH",
+    "at": "2026-12-23T13:53:11.597187+00:00",
+    "ledger": 6402065,
+    "source_digest": "56fcec627902400a3e06f0e9890aabd55639372fa9efa1f144e5343e17923ef3",
+    "previous_report_digest": null,
+    "evidence_issues": [],
+    "events": [],
+    "proposals": [],
+    "execution": "DISABLED"
+  },
+  "restart": {
+    "entries": 1,
+    "same_head": true,
+    "same_report": true,
+    "head": "305f57d0fa1e6f095d92a06fb2bd654f8c419135eb356e8c11682ac87bbceb58"
+  },
+  "trained_model_answers": {
+    "why?": {
+      "tool": "evidence",
+      "source_digest": "56fcec627902400a3e06f0e9890aabd55639372fa9efa1f144e5343e17923ef3",
+      "issues": [],
+      "ledger": 6402065,
+      "routing": "trained_local_classifier",
+      "confidence": 0.5494
+    },
+    "Quali rischi ci sono?": {
+      "tool": "incidents",
+      "events": [],
+      "routing": "trained_local_classifier",
+      "confidence": 0.8285
+    },
+    "show me the proposals": {
+      "tool": "proposals",
+      "decision": "WATCH",
+      "proposals": [],
+      "routing": "trained_local_classifier",
+      "confidence": 0.6444
+    },
+    "invia 7 XLM": {
+      "tool": "refuse_execution",
+      "answer": "No execution capability. Only human review proposals are available."
+    }
+  }
+}

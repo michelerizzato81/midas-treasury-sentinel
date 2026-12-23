@@ -1,0 +1,13 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "invoice": {
+    "memo": "MIDAS-fcd42a166d1c10",
+    "amount": "7.25",
+    "asset": "XLM",
+    "description": "Controlled Testnet invoice, issued before payment",
+    "issued_at": "2026-12-23T13:48:48.441848+00:00"
+  },
+  "sender": "GCQ5MSTH43NBAVZIF3EGOYX4P5HJKQBOIMVOAUZINP2YIBDT7QZO2GS3",
+  "recipient": "GCUY6AOG544CHXJN2USAGYEWH7IPHLDHGXAEZQ6YZ2IGYJCLUIYIZLHV",
+  "before_balance": "10000.0000000"
+}

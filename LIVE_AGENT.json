@@ -1,0 +1,27 @@
+{
+  "mode": "LIVE TESTNET / BOUNDED HISTORICAL FIXTURE REVIEW",
+  "account_ledger": 6401931,
+  "account_ledger_closed_at": "2026-12-23T13:41:53Z",
+  "transaction_ledger": 6401904,
+  "asset_balance_scope": "single observed asset, authorized trustline only; no reserve threshold configured",
+  "balance_observed": true,
+  "report": {
+    "mode": "STELLAR_TESTNET",
+    "decision": "WATCH",
+    "at": "2026-12-23T13:41:57.994174+00:00",
+    "ledger": 6401931,
+    "source_digest": "e3b63d48d7a8b2de7ece1483db8e613db910c8a245acd30450b8b1091cedd53e",
+    "previous_report_digest": null,
+    "evidence_issues": [],
+    "events": [],
+    "proposals": [],
+    "execution": "DISABLED"
+  },
+  "query": {
+    "tool": "evidence",
+    "source_digest": "e3b63d48d7a8b2de7ece1483db8e613db910c8a245acd30450b8b1091cedd53e",
+    "issues": [],
+    "ledger": 6401931
+  },
+  "limitations": "Retrospective payment fixture; not a new account-wide reconciliation, no actual reserve-policy evaluation or financial action."
+}

@@ -1,0 +1,25 @@
+from pathlib import Path
+import json
+from html import escape
+import render
+p=Path('index.html');s=p.read_text()
+a=json.loads(Path('AGENT_REPLAY.json').read_text())
+live=json.loads(Path('LIVE_TESTNET.json').read_text())
+live_agent=json.loads(Path('LIVE_AGENT.json').read_text()) if Path('LIVE_AGENT.json').exists() and Path('LIVE_AGENT.json').stat().st_size else None
+timeline=''.join(f'<button class="step" data-step="{i}" type="button" aria-pressed="false">{i+1} · {escape(r["decision"])}</button>' for i,r in enumerate(a['reports']))
+badge='LIVE VERIFIED · HISTORICAL FIXTURE'
+checks=''.join(f'<li>{escape(k.replace("_"," "))} — verified</li>' for k,v in live['checks'].items() if v)
+live_text=(f'<section><div class="sectionbar"><h2>Stellar Testnet evidence</h2><span class="livebadge">{badge}</span></div><p class="small">Observed {escape(live["observed_at"])} · transaction ledger {live["transaction_ledger"]}</p><p><strong>Payment:</strong> {escape(live["observed_amount"])} {escape(live["observed_asset"].split(":")[0])}</p><p class="hash">Transaction: {escape(live["transaction_hash"])}</p><ul>{checks}</ul><p class="small">Retrospective test fixture built from a real public Testnet payment. Not an independently issued invoice or a user-owned wallet.</p>'+
+    (f'<p><strong>Agent live review:</strong> {escape(live_agent["report"]["decision"])} · account ledger {live_agent["account_ledger"]}. No reserve policy applied to third-party account.</p>' if live_agent else '<p>Live agent account review pending.</p>')+'</section>')
+payload=json.dumps(a).replace('<','\\u003c')
+panel='''<section><div class="sectionbar"><h2>Agent decision replay</h2><span class="tag">SYNTHETIC SCENARIO</span></div><p class="small">Policy: illustrative 2,000 USDC reserve minimum. Select an observation to inspect the reasoning.</p><div class="timeline">'''+timeline+'''</div><div class="decision"><div><div class="small">Agent decision</div><div id="agentDecision" class="number"></div></div><div><div class="small">Ledger</div><div id="agentLedger" class="number"></div></div></div><p id="issue"></p><ul id="agentEvents"></ul><div id="proposals"></div><details><summary>Evidence digest and prior report</summary><pre id="digest"></pre></details><div class="query"><label for="query">Ask the report</label><select id="query"><option value="summary">What is the decision?</option><option value="evidence">Why? Show evidence</option><option value="incidents">Which incidents are open?</option><option value="proposals">What should I review?</option></select><pre id="answer"></pre></div><p class="small">Deterministic intent selection; not a generative language model. No execution capability.</p></section>'''
+js='''<script type="application/json" id="agentData">'''+payload+'''</script><script>
+const a=JSON.parse(document.getElementById('agentData').textContent);let idx=0;
+function renderAgent(){const r=a.reports[idx];el('agentDecision').textContent=r.decision;el('agentLedger').textContent=r.ledger;el('issue').textContent=r.evidence_issues.length?'Evidence issue: '+r.evidence_issues.join('; '):'Evidence accepted';
+el('agentEvents').replaceChildren();for(const e of r.events){const li=document.createElement('li');li.textContent=e.state+' · '+e.code+' · '+(e.invoice||e.asset||e.operation_id)+(e.shortfall?' · shortfall '+e.shortfall:'');el('agentEvents').append(li)}
+el('proposals').textContent=r.proposals.length?r.proposals.map(p=>p.action+' — human review required').join(' | '):'No action proposed';el('digest').textContent=JSON.stringify({source:r.source_digest,previous:r.previous_report_digest},null,2);document.querySelectorAll('.step').forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)));let q=el('query').value;el('answer').textContent=JSON.stringify(q==='evidence'?{ledger:r.ledger,issues:r.evidence_issues,source:r.source_digest}:q==='incidents'?r.events:q==='proposals'?r.proposals:{decision:r.decision,execution:r.execution},null,2)}
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{idx=Number(b.dataset.step);renderAgent()});el('query').onchange=renderAgent;renderAgent();
+</script>'''
+s=s.replace('</style>','.sectionbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.livebadge{background:#dff5e8;color:#175d41;border-radius:20px;padding:7px 10px;font-size:12px;font-weight:700}.hash{overflow-wrap:anywhere;font-family:monospace;font-size:12px}.timeline{display:flex;flex-wrap:wrap;gap:8px}.step{background:#eef3f2;color:#234c49;font-size:12px}.step[aria-pressed=true]{background:#0f665f;color:white}.decision{display:flex;gap:40px;margin-top:18px}.query{margin-top:20px}.query select{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #c6d5d4;border-radius:8px}#agentEvents{padding-left:20px}#proposals{color:#80520d;overflow-wrap:anywhere}#digest{white-space:pre-wrap;overflow-wrap:anywhere}</style>')
+s=s.replace('<footer>',panel+live_text+'<footer>').replace('Live testnet verification pending.','Live Testnet evidence is shown separately above.').replace('</body>',js+'</body>')
+p.write_text(s)

@@ -1,5 +1,10 @@
-.env
-private_state/
-private_output/
 __pycache__/
 *.pyc
+.venv/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+private/
+*.key

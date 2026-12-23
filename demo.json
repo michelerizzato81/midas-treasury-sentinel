@@ -1,0 +1,70 @@
+{
+  "mode": "SYNTHETIC FIXTURE",
+  "destination": "DEMO_TREASURY",
+  "source_complete": true,
+  "invoices": [
+    {
+      "memo": "INV-2601",
+      "amount": "128.50",
+      "asset": "USDC:DEMO_ISSUER",
+      "description": "Wholesale supplies",
+      "status": "MATCHED",
+      "evidence": [
+        {
+          "operation_id": "1",
+          "tx_hash": "DEMO-1"
+        }
+      ]
+    },
+    {
+      "memo": "INV-2602",
+      "amount": "249.00",
+      "asset": "USDC:DEMO_ISSUER",
+      "description": "Service invoice",
+      "status": "REVIEW",
+      "evidence": []
+    },
+    {
+      "memo": "INV-2603",
+      "amount": "75.00",
+      "asset": "USDC:DEMO_ISSUER",
+      "description": "Purchase order",
+      "status": "REVIEW",
+      "evidence": [
+        {
+          "operation_id": "3",
+          "tx_hash": "DEMO-3"
+        },
+        {
+          "operation_id": "4",
+          "tx_hash": "DEMO-4"
+        }
+      ]
+    },
+    {
+      "memo": "INV-2604",
+      "amount": "42.00",
+      "asset": "USDC:DEMO_ISSUER",
+      "description": "Delivery",
+      "status": "OPEN",
+      "evidence": []
+    }
+  ],
+  "alerts": [
+    {
+      "kind": "amount_or_asset_mismatch",
+      "invoice": "INV-2602",
+      "id": "2"
+    },
+    {
+      "kind": "unmatched_incoming",
+      "id": "5"
+    },
+    {
+      "kind": "multiple_exact_payments",
+      "invoice": "INV-2603"
+    }
+  ],
+  "next_action": "INSPECT EVIDENCE",
+  "execution": "DISABLED"
+}

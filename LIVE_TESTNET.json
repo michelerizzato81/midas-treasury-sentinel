@@ -1,0 +1,43 @@
+{
+  "mode": "LIVE TESTNET / RETROSPECTIVE FIXTURE",
+  "observed_at": "2026-12-23T13:40:25.362609+00:00",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "horizon_history_latest_ledger": 6401913,
+  "transaction_ledger": 6401904,
+  "operation_id": "27495968312156161",
+  "transaction_hash": "bdab59a5248efa82daa8a7a8a1644ec01e4b09a13cf56d0fc2a42ce3db2a7872",
+  "recipient": "GDV5IF2RFCLF3LP24R5VMO2EU5XAA6KYFTYQMRBRQAUPW75UH3JAV6WQ",
+  "payment_created_at": "2026-12-23T13:39:38Z",
+  "observed_asset": "CDRY:GCGGSHMK4QIHLUQFG57DEUOMWYIREKR3PIEWWJYZLPNFLSGWGSUHXZ7J",
+  "observed_amount": "3322.7200000",
+  "checks": {
+    "network_testnet": true,
+    "operation_transaction_link": true,
+    "transaction_successful": true,
+    "account_identity": true,
+    "account_payment_listing_consistent": true,
+    "exact_fixture_match": true
+  },
+  "reconciliation": {
+    "source_complete": true,
+    "invoices": [
+      {
+        "memo": "CDRY:MINT:TBILL-3M",
+        "amount": "3322.7200000",
+        "asset": "CDRY:GCGGSHMK4QIHLUQFG57DEUOMWYIREKR3PIEWWJYZLPNFLSGWGSUHXZ7J",
+        "description": "Retrospective test fixture (not a real invoice)",
+        "status": "MATCHED",
+        "evidence": [
+          {
+            "operation_id": "27495968312156161",
+            "tx_hash": "bdab59a5248efa82daa8a7a8a1644ec01e4b09a13cf56d0fc2a42ce3db2a7872"
+          }
+        ]
+      }
+    ],
+    "alerts": [],
+    "next_action": "CONTINUE REVIEW",
+    "execution": "DISABLED"
+  },
+  "limitations": "Retrospective fixture derived from a public testnet payment; this verifies reading and normalization, not independently issued invoice settlement, full account history or a user-owned wallet."
+}

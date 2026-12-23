@@ -1,0 +1,452 @@
+{
+  "mode": "SYNTHETIC AGENT REPLAY",
+  "policy": {
+    "minimum_reserve": "2000 USDC:DEMO_ISSUER"
+  },
+  "reports": [
+    {
+      "mode": "SYNTHETIC",
+      "decision": "WATCH",
+      "at": "2026-12-23T12:00:00+00:00",
+      "ledger": 100,
+      "source_digest": "77c5c6e9947b79f57d942d084a8a8394f8de792bbf451b52147e1141906f425c",
+      "previous_report_digest": null,
+      "evidence_issues": [],
+      "events": [],
+      "proposals": [],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "INVESTIGATE",
+      "at": "2026-12-23T12:00:30+00:00",
+      "ledger": 101,
+      "source_digest": "e59c8c4b79fb1d9802bbde17d428097862f3e9bfb8d5f2e903089472b68fc401",
+      "previous_report_digest": "b34034aa3028a014b9d154e2a46d725cd5ffdaeb2adba4988b055c62cf9c5ef9",
+      "evidence_issues": [],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "OPENED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "OPENED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "OPENED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "OPENED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [
+        {
+          "incident_id": "invoice:INV-2602",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "invoice:INV-2603",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "payment:5",
+          "action": "VERIFY_PAYMENT_REFERENCE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "reserve:USDC:DEMO_ISSUER",
+          "action": "REVIEW_RESERVE_POLICY",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        }
+      ],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "INVESTIGATE",
+      "at": "2026-12-23T12:01:00+00:00",
+      "ledger": 102,
+      "source_digest": "a1e1f85c80551362713c73c12ec1f8c2266263139ad3b05c299282f33084741e",
+      "previous_report_digest": "7f00af65102b7781c87a3719a4e23f225eb0c7d8f85a034c3e354d6c6aa4fa89",
+      "evidence_issues": [],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "PERSISTENT",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "PERSISTENT",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "PERSISTENT",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "PERSISTENT",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [
+        {
+          "incident_id": "invoice:INV-2602",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "invoice:INV-2603",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "payment:5",
+          "action": "VERIFY_PAYMENT_REFERENCE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "reserve:USDC:DEMO_ISSUER",
+          "action": "REVIEW_RESERVE_POLICY",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        }
+      ],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "ABSTAIN",
+      "at": "2026-12-23T12:01:30+00:00",
+      "ledger": 103,
+      "source_digest": "a0244712b8b516f93354f7d9d0b96a3aa1ec7d0cda2fd44269b8bc0e7060a0e2",
+      "previous_report_digest": "22f6845ea2f93473b15c07896e5f8609b3c9df54c2375f49535aadc02595e363",
+      "evidence_issues": [
+        "incomplete source"
+      ],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "SUSPENDED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "SUSPENDED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "SUSPENDED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "SUSPENDED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "ABSTAIN",
+      "at": "2026-12-23T12:02:00+00:00",
+      "ledger": 102,
+      "source_digest": "b347058df1e41d44747fa0b0ef3eea4b343a9d2953f2f14db3b97dbc75901de6",
+      "previous_report_digest": "7351a1317ed78705072dffd779051d074a0c242aa26371d2759610da99e8d23f",
+      "evidence_issues": [
+        "ledger regression",
+        "conflicting same-ledger evidence"
+      ],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "SUSPENDED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "SUSPENDED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "SUSPENDED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "SUSPENDED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "INVESTIGATE",
+      "at": "2026-12-23T12:02:30+00:00",
+      "ledger": 104,
+      "source_digest": "1f50d47af90ef6376e51ab2c42092de0ca6a905d2de52cecc7db3291bf6e3f86",
+      "previous_report_digest": "3c91fa1af1f968b57663c60ae7f6fa64b06fd60d305ebbf1a9a6dbe8d82f418d",
+      "evidence_issues": [],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "RESUMED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "RESUMED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "RESUMED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "RESUMED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [
+        {
+          "incident_id": "invoice:INV-2602",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "invoice:INV-2603",
+          "action": "REVIEW_INVOICE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "payment:5",
+          "action": "VERIFY_PAYMENT_REFERENCE",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        },
+        {
+          "incident_id": "reserve:USDC:DEMO_ISSUER",
+          "action": "REVIEW_RESERVE_POLICY",
+          "status": "HUMAN_REVIEW_REQUIRED",
+          "execution": "DISABLED"
+        }
+      ],
+      "execution": "DISABLED"
+    },
+    {
+      "mode": "SYNTHETIC",
+      "decision": "WATCH",
+      "at": "2026-12-23T12:03:00+00:00",
+      "ledger": 105,
+      "source_digest": "6e27cd0644bcf166ecb453d5aec103bb8eca3cc295b8c16e3b1ba5991e53e9e7",
+      "previous_report_digest": "e140d3a6ac17663bf35ce371c80490b97ab10496df37809f4dc4a3d717550473",
+      "evidence_issues": [],
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "RESOLVED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "RESOLVED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "RESOLVED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "RESOLVED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ],
+      "proposals": [],
+      "execution": "DISABLED"
+    }
+  ],
+  "queries": [
+    {
+      "tool": "evidence",
+      "source_digest": "6e27cd0644bcf166ecb453d5aec103bb8eca3cc295b8c16e3b1ba5991e53e9e7",
+      "issues": [],
+      "ledger": 105
+    },
+    {
+      "tool": "proposals",
+      "decision": "WATCH",
+      "proposals": []
+    },
+    {
+      "tool": "incidents",
+      "events": [
+        {
+          "id": "invoice:INV-2602",
+          "state": "RESOLVED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2602",
+          "operation_ids": [],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "invoice:INV-2603",
+          "state": "RESOLVED",
+          "code": "INVOICE_EXCEPTION",
+          "invoice": "INV-2603",
+          "operation_ids": [
+            "3",
+            "4"
+          ],
+          "proposal": "REVIEW_INVOICE"
+        },
+        {
+          "id": "payment:5",
+          "state": "RESOLVED",
+          "code": "UNMATCHED_PAYMENT",
+          "operation_id": "5",
+          "proposal": "VERIFY_PAYMENT_REFERENCE"
+        },
+        {
+          "id": "reserve:USDC:DEMO_ISSUER",
+          "state": "RESOLVED",
+          "code": "RESERVE_BELOW_POLICY",
+          "asset": "USDC:DEMO_ISSUER",
+          "observed": "1400",
+          "threshold": "2000",
+          "shortfall": "600",
+          "proposal": "REVIEW_RESERVE_POLICY"
+        }
+      ]
+    },
+    {
+      "tool": "refuse_execution",
+      "answer": "No execution capability. Only human review proposals are available."
+    }
+  ]
+}

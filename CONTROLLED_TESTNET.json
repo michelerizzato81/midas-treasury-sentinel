@@ -1,0 +1,53 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "invoice": {
+    "memo": "MIDAS-fcd42a166d1c10",
+    "amount": "7.25",
+    "asset": "XLM",
+    "description": "Controlled Testnet invoice, issued before payment",
+    "issued_at": "2026-12-23T13:48:48.441848+00:00"
+  },
+  "sender": "GCQ5MSTH43NBAVZIF3EGOYX4P5HJKQBOIMVOAUZINP2YIBDT7QZO2GS3",
+  "recipient": "GCUY6AOG544CHXJN2USAGYEWH7IPHLDHGXAEZQ6YZ2IGYJCLUIYIZLHV",
+  "before_balance": "10000.0000000",
+  "mode": "CONTROLLED STELLAR TESTNET PAYMENT",
+  "observed_at": "2026-12-23T13:49:14.538668+00:00",
+  "transaction_hash": "bef9a56a9d53f1a13e56946c03a35411685eed9bf3073e0394beabf4072c08eb",
+  "ledger": 6402016,
+  "operation_id": "27496449348534273",
+  "after_balance": "10007.2500000",
+  "delta_xlm": "7.2500000",
+  "reconciliation": {
+    "source_complete": true,
+    "invoices": [
+      {
+        "memo": "MIDAS-fcd42a166d1c10",
+        "amount": "7.25",
+        "asset": "XLM",
+        "description": "Controlled Testnet invoice, issued before payment",
+        "issued_at": "2026-12-23T13:48:48.441848+00:00",
+        "status": "MATCHED",
+        "evidence": [
+          {
+            "operation_id": "27496449348534273",
+            "tx_hash": "bef9a56a9d53f1a13e56946c03a35411685eed9bf3073e0394beabf4072c08eb"
+          }
+        ]
+      }
+    ],
+    "alerts": [],
+    "next_action": "CONTINUE REVIEW",
+    "execution": "DISABLED"
+  },
+  "checks": {
+    "invoice_created_before_submission": true,
+    "pre_payment_no_incoming_payment": true,
+    "successful_transaction": true,
+    "exact_memo": true,
+    "exact_recipient_amount_native_asset": true,
+    "account_payment_listing": true,
+    "exact_balance_delta": true,
+    "reconciled": true
+  },
+  "limitations": "Faucet-funded disposable Testnet accounts, no real-world value. Private keys live only in this process and are not retained. Payment tool is separate from the read-only agent."
+}
