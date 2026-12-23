@@ -22,7 +22,7 @@ def facts(frame,role):
     else:neg=sum(x['balance']<x['reserve']+x['selling_liabilities'] for x in observed)
     return {'accounts':len(a),'missing':len(a)-len(observed),'deficits':neg,'projected_deficits':sum(x.get('adverse_7d',0)<0 for x in f),'history_missing':sum(x['status']!='SCENARIO' for x in f)}
 def worker(role,rows,script=None):
-    script=Path(script or ROOT/'llm/council_worker.mjs').resolve()
+    script=Path(script or ROOT/'llm/council_worker_baseline.mjs').resolve()
     # No API keys, inherited tokens or arbitrary financial data.
     env={k:os.environ[k] for k in ('PATH','HOME','MIDAS_MODEL_CACHE','LANG','TMPDIR') if k in os.environ}
     try:

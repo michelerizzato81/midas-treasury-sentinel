@@ -21,3 +21,6 @@ OK
 PASS: unsigned review draft controls, exact digest and no submitted/signed flags (mock DOM).
 PASS: portfolio observation, native units, no valuation, stale content removed (mock DOM).
 PASS: jury case navigation, evidence veto, deterministic result, local JSON export (mock DOM).
+
+PASS: Mac mini actual Chrome DOM smoke check, initial case and rendered final disposition.
+PASS: 11 council unit tests rerun after default prompt selection.

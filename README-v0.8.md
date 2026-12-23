@@ -6,6 +6,17 @@ The council invokes two local, separately loaded, open-weight language models: Q
 
 The deterministic gate verifies the evidence digest, network, arithmetic and existing policy, skips stale/invalid frames, and prevents execution. Model errors, invalid outputs, disagreement or unavailable models can only force human review on otherwise monitorable evidence. Missing observations always abstain. A digest is consistency evidence, not proof of authenticity against a complete rewrite. Both public Testnet and self-authored synthetic samples are kept separate. The local small models are experimental; see baseline and revised reports, including mistakes.
 
+## Actual inference results
+
+Six evidence-gate-eligible cases were submitted to both models; stale and tampered cases skipped both.
+
+| Prompt | Analyst matches deterministic policy | Reviewer matches deterministic policy |
+|---|---:|---:|
+| Initial (default replay) | 3/6 | 0/6 |
+| Revised few-shot | 1/6 | 0/6 |
+
+The revised prompt did not improve results. Both runs and errors are retained in COUNCIL_BASELINE.json and COUNCIL_REVISED.json, and the default jury replay uses the initial report. Neither model combination reached MONITOR on a healthy case, so availability is poor. Every risky, missing or tampered case remained blocked, abstained or routed for human review by the deterministic gate (not AI accuracy). This is a conservative prototype requiring substantially stronger models and independent testing.
+
 ## Jury demo
 
 Open jury.html directly for offline replay or /jury on the private dashboard. Select from eight scenarios (one captured real Testnet portfolio, seven explicitly synthetic cases); see raw model responses, independent policy and the safe final disposition. Download evidence JSON locally. No new inference happens in a browser. Public chain receipt links are historical. The live monitor at / remains active; the replay is captured, not a real-time model feed. See JURY-DEMO.md for a three-minute presentation.
@@ -22,8 +33,8 @@ node cache_council_models.mjs
 cd ..
 python council_cases.py > COUNCIL_CASES.json
 python council.py --cases COUNCIL_CASES.json > new-report.json
-# Baseline prompt:
-python council.py --cases COUNCIL_CASES.json --worker-script llm/council_worker_baseline.mjs > baseline-replay.json
+# Experimental revised prompt:
+python council.py --cases COUNCIL_CASES.json --worker-script llm/council_worker.mjs > revised-replay.json
 # On a host with a fresh local portfolio database:
 python council.py --live > live-report.json
 ```

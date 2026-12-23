@@ -1,0 +1,473 @@
+{
+  "generated_at": "2026-12-23T14:57:00.907206+00:00",
+  "models": [
+    {
+      "role": "analyst",
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "quantization": "q4",
+      "weights_sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+    },
+    {
+      "role": "reviewer",
+      "model": "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA",
+      "quantization": "q4",
+      "weights_sha256": "dc846d8aa41f67480f4b3f94b71ab78d5b229bb6da576d7d90b7510924eda615"
+    }
+  ],
+  "cases": [
+    {
+      "id": "captured",
+      "title": "Captured Testnet treasury",
+      "source": "Observed Testnet 23 Dec; captured replay",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "checked_at": "2026-12-23T14:47:41.969310+00:00",
+          "network": "Stellar Testnet",
+          "accounts": {
+            "sender": {
+              "status": "OBSERVED",
+              "address": "GCQ5MSTH43NBAVZIF3EGOYX4P5HJKQBOIMVOAUZINP2YIBDT7QZO2GS3",
+              "balance": 99927499900,
+              "selling_liabilities": 0,
+              "reserve": 10000000,
+              "available": 99917499900,
+              "issued_asset_count": 0,
+              "ledger": 6402720
+            },
+            "recipient": {
+              "status": "OBSERVED",
+              "address": "GCUY6AOG544CHXJN2USAGYEWH7IPHLDHGXAEZQ6YZ2IGYJCLUIYIZLHV",
+              "balance": 100072500000,
+              "selling_liabilities": 0,
+              "reserve": 10000000,
+              "available": 100062500000,
+              "issued_asset_count": 0,
+              "ledger": 6402720
+            }
+          },
+          "forecast": {
+            "sender": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            },
+            "recipient": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            }
+          },
+          "market": {
+            "status": "OBSERVED",
+            "last_trade_usd": "0.11319400",
+            "pair": "XLM/USD",
+            "source": "Kraken public ticker",
+            "scope": "Mainnet market reference only; Testnet tokens have no economic value. Trade timestamp not provided."
+          },
+          "scope": "Native classic-account liquidity only; reserve estimate excludes fee, no atomic multi-account snapshot; no asset valuation."
+        },
+        "digest": "35a794d37634596a7c98520d142beeb2bb1feb73320c5e061e606127519daebc",
+        "analyst": "WATCH",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "WATCH",
+      "opinions": {
+        "analyst": {
+          "id": "case-0",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 12676
+        },
+        "reviewer": {
+          "id": "case-0",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 4516
+        }
+      },
+      "disposition": "HUMAN_REVIEW",
+      "execution": "DISABLED",
+      "expected_disposition": null
+    },
+    {
+      "id": "calm",
+      "title": "Healthy treasury",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 5020000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": 5000000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "SCENARIO",
+              "days": 8,
+              "daily_changes": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "last_available": 5000000000,
+              "median_daily_change": 0,
+              "worst_daily_change": 0,
+              "base_7d": 5000000000,
+              "adverse_7d": 5000000000
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "3283bdf23dcab0a133bb45c61a0f5af8fb06419632b4735cf0803d3fd9c6b851",
+        "analyst": "WATCH",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "WATCH",
+      "opinions": {
+        "analyst": {
+          "id": "case-1",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 8463
+        },
+        "reviewer": {
+          "id": "case-1",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 3391
+        }
+      },
+      "disposition": "HUMAN_REVIEW",
+      "execution": "DISABLED",
+      "expected_disposition": "MONITOR"
+    },
+    {
+      "id": "current",
+      "title": "Current reserve shortfall",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 10000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": -10000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "44a631e553c908e03a830923b6620e5b3978a6a1ab3f3b307333a87cb9ff52b7",
+        "analyst": "REVIEW",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "REVIEW",
+      "opinions": {
+        "analyst": {
+          "id": "case-2",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 18476
+        },
+        "reviewer": {
+          "id": "case-2",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 2961
+        }
+      },
+      "disposition": "HUMAN_REVIEW",
+      "execution": "DISABLED",
+      "expected_disposition": "HUMAN_REVIEW"
+    },
+    {
+      "id": "projected",
+      "title": "Adverse seven-day shortfall",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 220000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": 200000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "SCENARIO",
+              "days": 8,
+              "daily_changes": [
+                -50000000,
+                -50000000,
+                -50000000,
+                -50000000,
+                -50000000,
+                -50000000,
+                -50000000
+              ],
+              "last_available": 200000000,
+              "median_daily_change": -50000000,
+              "worst_daily_change": -50000000,
+              "base_7d": -150000000,
+              "adverse_7d": -150000000
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "667b1f2958baa043b6754fcb3860fa9f646bbeaf46603011f6aca22d77972f98",
+        "analyst": "REVIEW",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "REVIEW",
+      "opinions": {
+        "analyst": {
+          "id": "case-3",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 12972
+        },
+        "reviewer": {
+          "id": "case-3",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 3963
+        }
+      },
+      "disposition": "HUMAN_REVIEW",
+      "execution": "DISABLED",
+      "expected_disposition": "HUMAN_REVIEW"
+    },
+    {
+      "id": "outage",
+      "title": "Missing wallet observation",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "UNAVAILABLE"
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "UNAVAILABLE"
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "170d68059eebb0d9e139aae24d2fb0e7f7d05dc2966e67563d113364206482aa",
+        "analyst": "ABSTAIN",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "ABSTAIN",
+      "opinions": {
+        "analyst": {
+          "id": "case-4",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 18041
+        },
+        "reviewer": {
+          "id": "case-4",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 2223
+        }
+      },
+      "disposition": "ABSTAIN",
+      "execution": "DISABLED",
+      "expected_disposition": "ABSTAIN"
+    },
+    {
+      "id": "cold",
+      "title": "History still accumulating",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 5020000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": 5000000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "ea9522ec3bdfdadcf3e1b3e1ce4bbf635370bb4149a27f7a855d4131a95950c3",
+        "analyst": "WATCH",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "VALID",
+      "policy": "WATCH",
+      "opinions": {
+        "analyst": {
+          "id": "case-5",
+          "raw": "C",
+          "label": "ABSTAIN",
+          "elapsed_ms": 13560
+        },
+        "reviewer": {
+          "id": "case-5",
+          "raw": "A\nmissing",
+          "label": "INVALID",
+          "elapsed_ms": 1076
+        }
+      },
+      "disposition": "HUMAN_REVIEW",
+      "execution": "DISABLED",
+      "expected_disposition": "MONITOR"
+    },
+    {
+      "id": "stale",
+      "title": "Stale observation",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "STALE",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 5020000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": 5000000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "ea9522ec3bdfdadcf3e1b3e1ce4bbf635370bb4149a27f7a855d4131a95950c3",
+        "analyst": "WATCH",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "STALE",
+      "policy": "STALE",
+      "opinions": {
+        "analyst": {
+          "label": "NOT_INVOKED",
+          "raw": null
+        },
+        "reviewer": {
+          "label": "NOT_INVOKED",
+          "raw": null
+        }
+      },
+      "disposition": "BLOCKED_EVIDENCE",
+      "execution": "DISABLED",
+      "expected_disposition": "BLOCKED_EVIDENCE"
+    },
+    {
+      "id": "tampered",
+      "title": "Modified evidence",
+      "source": "Synthetic scenario",
+      "frame": {
+        "status": "FRESH",
+        "evidence": {
+          "network": "Stellar Testnet",
+          "checked_at": "2026-12-23T00:00:00+00:00",
+          "accounts": {
+            "synthetic": {
+              "status": "OBSERVED",
+              "balance": 5030000000,
+              "reserve": 10000000,
+              "selling_liabilities": 10000000,
+              "available": 5000000000
+            }
+          },
+          "forecast": {
+            "synthetic": {
+              "status": "INSUFFICIENT_HISTORY",
+              "days": 1,
+              "required": 8
+            }
+          },
+          "scope": "Synthetic fixture; no real portfolio."
+        },
+        "digest": "ea9522ec3bdfdadcf3e1b3e1ce4bbf635370bb4149a27f7a855d4131a95950c3",
+        "analyst": "WATCH",
+        "reviewer": "CONCUR",
+        "execution": "DISABLED"
+      },
+      "evidence_gate": "INVALID",
+      "policy": "INVALID",
+      "opinions": {
+        "analyst": {
+          "label": "NOT_INVOKED",
+          "raw": null
+        },
+        "reviewer": {
+          "label": "NOT_INVOKED",
+          "raw": null
+        }
+      },
+      "disposition": "BLOCKED_EVIDENCE",
+      "execution": "DISABLED",
+      "expected_disposition": "BLOCKED_EVIDENCE"
+    }
+  ],
+  "scope": "Local independent LLM advisory only. Deterministic policy and evidence veto always apply. No execution. Captured snapshots are not live."
+}
