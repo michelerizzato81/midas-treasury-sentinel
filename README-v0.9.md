@@ -14,6 +14,10 @@ python benchmark_v09.py --dataset BENCHMARK_V09_DATA.json --output private/bench
 ```
 Run on a suitably provisioned host with both named models in the local isolated Ollama server. The script verifies the dataset digest and reports installed model manifest digests, checkpoints each response, resumes only for same data/model digests, and pauses on three consecutive model errors. Do not interpret deterministic vetoes as LLM accuracy. The v0.8 jury replay has small captured-model scores; it is not updated with placeholder 7B outputs.
 
+## Partial actual Mac inference
+
+BENCHMARK_V09_PARTIAL.json is a timestamped early snapshot, not the final benchmark: Qwen 24/28 decision matches, 21/28 reason matches, zero invalid output; Mistral was still downloading. This is not directly comparable to the prior six-case experiment. Full report continues in a checkpointed local Mac job.
+
 ## External signer Testnet rehearsal
 
 WALLET_V09_REHEARSAL.json records a new real public Testnet registry, registered pending proposal, separately generated reviewer signature verified against prepared unsigned XDR, submitted approval, direct Approved readback and subsequent Revoked readback. The human wallet did not sign. See [wallet guide](WALLET-TESTNET.md) for user-controlled wallet creation and commissioning after public address is supplied. New constructor allows public reviewer designation by operator only; previous mutual-auth registry unchanged. Designation is not consent. Approval still requires reviewer's signature and explicit action. Neither registry moves any funds (only test network fees). The new Wasm hash is pinned alongside historical known hash.

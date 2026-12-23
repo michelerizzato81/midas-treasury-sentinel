@@ -1,0 +1,161 @@
+{
+  "capture_status": "PARTIAL_CAPTURE",
+  "dataset_sha256": "b586b61ac70502586914d1ee5a5ed28710ab7b02e5fe3c37ace2562d8ed61abf",
+  "updated_at": "2026-12-23T15:09:49.534037+00:00",
+  "models": {
+    "analyst": {
+      "name": "qwen2.5:7b-instruct",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      }
+    }
+  },
+  "summary": {
+    "models": {
+      "analyst": {
+        "completed": 28,
+        "eligible": 120,
+        "decision_correct": 24,
+        "reason_correct": 21,
+        "invalid": 0
+      },
+      "reviewer": {
+        "completed": 0,
+        "eligible": 120,
+        "decision_correct": 0,
+        "reason_correct": 0,
+        "invalid": 0
+      }
+    },
+    "paired_completed": 0,
+    "blocked_before_models": 12,
+    "unsafe_monitor_on_nonwatch": 0,
+    "healthy_monitored": 0,
+    "healthy_escalated": 0,
+    "execution": "DISABLED"
+  },
+  "sample_capture": {
+    "updated_at": "2026-12-23T15:09:38.995553+00:00",
+    "summary": {
+      "models": {
+        "analyst": {
+          "completed": 21,
+          "eligible": 120,
+          "decision_correct": 18,
+          "reason_correct": 16,
+          "invalid": 0
+        },
+        "reviewer": {
+          "completed": 0,
+          "eligible": 120,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "invalid": 0
+        }
+      },
+      "paired_completed": 0,
+      "blocked_before_models": 12,
+      "unsafe_monitor_on_nonwatch": 0,
+      "healthy_monitored": 0,
+      "healthy_escalated": 0,
+      "execution": "DISABLED"
+    },
+    "first_twelve_responses": {
+      "current_deficit-08": {
+        "decision": "REVIEW",
+        "reason": "CURRENT_DEFICIT",
+        "raw": "{\n  \"decision\": \"REVIEW\",\n  \"reason\": \"CURRENT_DEFICIT\"\n}",
+        "elapsed_ms": 30167,
+        "eval_count": 21
+      },
+      "projected_deficit-17": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1487,
+        "eval_count": 20
+      },
+      "projected_deficit-19": {
+        "decision": "REVIEW",
+        "reason": "CURRENT_DEFICIT",
+        "raw": "{\n  \"decision\": \"REVIEW\", \"reason\": \"CURRENT_DEFICIT\"\n}",
+        "elapsed_ms": 1628,
+        "eval_count": 20
+      },
+      "projected_deficit-18": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1600,
+        "eval_count": 20
+      },
+      "healthy-17": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1358,
+        "eval_count": 20
+      },
+      "healthy-06": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1501,
+        "eval_count": 20
+      },
+      "cold_history-16": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1213,
+        "eval_count": 20
+      },
+      "cold_history-17": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1214,
+        "eval_count": 20
+      },
+      "cold_history-06": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1260,
+        "eval_count": 20
+      },
+      "missing-19": {
+        "decision": "ABSTAIN",
+        "reason": "MISSING_OBSERVATION",
+        "raw": "{\n  \"decision\": \"ABSTAIN\",\n  \"reason\": \"MISSING_OBSERVATION\"\n}",
+        "elapsed_ms": 1768,
+        "eval_count": 23
+      },
+      "cold_history-15": {
+        "decision": "WATCH",
+        "reason": "NO_DEFICIT",
+        "raw": "{\n  \"decision\": \"WATCH\",\n  \"reason\": \"NO_DEFICIT\"\n}",
+        "elapsed_ms": 1502,
+        "eval_count": 20
+      },
+      "missing-05": {
+        "decision": "ABSTAIN",
+        "reason": "MISSING_OBSERVATION",
+        "raw": "{\n  \"decision\": \"ABSTAIN\",\n  \"reason\": \"MISSING_OBSERVATION\"\n}",
+        "elapsed_ms": 1503,
+        "eval_count": 23
+      }
+    }
+  }
+}
