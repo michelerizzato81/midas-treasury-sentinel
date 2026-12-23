@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.8
+
+See [independent AI council and jury demo](README-v0.8.md) and [3-minute jury walkthrough](JURY-DEMO.md). Historical milestones follow.
+
 # MIDAS – Stellar Treasury Sentinel v0.7
 
 See [live portfolio and liquidity scenarios](README-v0.7.md). Historical milestones follow.

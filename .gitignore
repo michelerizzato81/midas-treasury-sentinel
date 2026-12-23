@@ -12,3 +12,4 @@ private/
 contracts/**/target/
 llm/node_modules/
 llm/.cache/
+COUNCIL_REPORT-v2.tmp

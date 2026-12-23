@@ -1,0 +1,23 @@
+127.0.0.1 - - [23/Dec/2026 14:55:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:55:46] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /jury HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /api/monitor HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /memory.py HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /../state.db HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /CONTROLLED_TESTNET.json HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /api/payment?url=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:55:47] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:55:47] "GET /api/portfolio?address=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:55:48] "GET /api/payment HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:55:48] "GET /api/portfolio HTTP/1.1" 200 -
+----------------------------------------------------------------------
+Ran 121 tests in 5.784s
+
+OK
+PASS: unsigned review draft controls, exact digest and no submitted/signed flags (mock DOM).
+PASS: portfolio observation, native units, no valuation, stale content removed (mock DOM).
+PASS: jury case navigation, evidence veto, deterministic result, local JSON export (mock DOM).

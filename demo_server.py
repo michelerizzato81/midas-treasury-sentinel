@@ -26,8 +26,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path=='/':
             data=(ROOT/'index.html').read_bytes();kind='text/html; charset=utf-8'
+        elif self.path=='/jury':
+            data=(ROOT/'jury.html').read_bytes();kind='text/html; charset=utf-8'
         elif self.path=='/health':
-            data=b'{"status":"ok","version":"0.7","mode":"read-only testnet demo"}';kind='application/json'
+            data=b'{"status":"ok","version":"0.8","mode":"read-only testnet demo"}';kind='application/json'
         elif self.path=='/api/payment':
             data=json.dumps(check()).encode();kind='application/json'
         elif self.path=='/api/monitor':

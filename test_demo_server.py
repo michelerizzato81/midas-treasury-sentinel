@@ -8,7 +8,7 @@ class DemoServerTests(unittest.TestCase):
  def tearDown(self):
   self.s.shutdown();self.s.server_close();self.t.join()
  def test_health(self):
-  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.7')
+  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.8')
  def test_index(self):
   with urllib.request.urlopen(self.url) as r:self.assertIn(b'Controlled Stellar payment',r.read())
  def test_no_file_serving(self):
@@ -29,3 +29,6 @@ class DemoServerTests(unittest.TestCase):
  def test_no_portfolio_query(self):
   with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(self.url+'/api/portfolio?address=evil')
   self.assertEqual(e.exception.code,404)
+
+ def test_jury(self):
+  with urllib.request.urlopen(self.url+'/jury') as r:self.assertIn(b'AI can advise.',r.read())
