@@ -17,3 +17,11 @@ Open http://127.0.0.1:18765. To host privately, use a specific Tailscale IPv4 ad
 Rust: `cd contracts/approval && cargo test --locked && cargo build --locked --target wasm32v1-none --release`. Contract is not deployed; authorization and build must be tested before any Testnet deployment. Generative model: `cd llm && npm install && node router.mjs` (downloads public model weights; no API credential needed).
 
 Official contract documentation: https://developers.stellar.org/docs/build/smart-contracts ; model: https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX-MHA .
+
+## Observed results
+
+64 Python tests passed, including HTTP allowlist and path rejection (TESTS-v0.4.txt).
+ATHENA private demo deployed and rechecked the actual transaction (ledger 6402016); separate Mac mini browser rendered its JavaScript-driven decision and invoice counters (BROWSER-v0.4.txt). No public deployment.
+SmolLM2 executed locally, but the initial and revised experiments both scored 2/8 overall (two deterministic refusal guards; 0/6 correct ordinary intents). Initial and revised logs are retained. The model is not promoted to the operational agent. The existing trained classifier remains authoritative; the generative router is strictly an offline experiment. A second model experiment is available at llm/qwen_router.mjs.
+
+The hybrid_router.py optional second opinion cannot override the learned classifier or report: agreement, disagreement or unavailable is metadata only. Four additional Python tests verify this boundary.

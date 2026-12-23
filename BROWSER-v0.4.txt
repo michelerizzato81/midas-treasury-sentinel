@@ -1,0 +1,5 @@
+2026-12-23: macOS Mac mini -> ATHENA via private Tailscale HTTP:
+GET /health returned status ok, v0.4.
+Google Chrome headless, separate temporary profile: GET / rendered DOM (24782 bytes), agentDecision=WATCH, matched=1, Controlled Stellar payment heading present.
+ATHENA /api/payment returned verified=true, ledger=6402016, checked_at=2026-12-23T14:03:17.121137+00:00.
+MBP direct health request timed out; Mac mini verified. iPhone access not tested. No visual screenshot or button automation in this run.

@@ -1,0 +1,1 @@
+2026-12-23: local Rust 1.100.1 installed, wasm32v1-none target installed, Soroban SDK 23.0.3 dependency lock resolved. Native test compile and Wasm build were initiated; no successful Rust test or deploy is claimed absent a completed result. See CI workflow for independent build.

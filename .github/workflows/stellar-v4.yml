@@ -1,0 +1,27 @@
+name: Stellar v0.4 validation
+on:
+  push:
+    branches: [stellar-sentinel-v0.4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python render_v4.py
+      - run: python -m unittest -v
+  soroban:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32v1-none
+      - working-directory: contracts/approval
+        run: cargo +stable test --locked
+      - working-directory: contracts/approval
+        run: cargo +stable build --locked --target wasm32v1-none --release
