@@ -35,3 +35,5 @@ class DemoServerTests(unittest.TestCase):
 
  def test_wallet_guide(self):
   with urllib.request.urlopen(self.url+'/wallet') as r:self.assertIn(b'Configura il tuo wallet',r.read())
+ def test_benchmark(self):
+  with urllib.request.urlopen(self.url+'/benchmark') as r:self.assertIn(b'Independent model benchmark',r.read())

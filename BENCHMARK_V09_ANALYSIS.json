@@ -1,0 +1,180 @@
+{
+  "scope": "Frozen self-authored synthetic holdout; not live financial validation. No execution. Policy protection is deterministic, not LLM accuracy.",
+  "dataset_sha256": "b586b61ac70502586914d1ee5a5ed28710ab7b02e5fe3c37ace2562d8ed61abf",
+  "captured_at": "2026-12-23T15:13:05.810201+00:00",
+  "complete": false,
+  "models": {
+    "analyst": {
+      "name": "qwen2.5:7b-instruct",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      }
+    }
+  },
+  "by_role": {
+    "analyst": {
+      "completed": 120,
+      "eligible": 120,
+      "decision_correct": 94,
+      "reason_correct": 84,
+      "false_watch": 10,
+      "inconsistent_decision_reason": 5,
+      "invalid": 0,
+      "confusion_expected_by_predicted": {
+        "WATCH": {
+          "WATCH": 40,
+          "REVIEW": 0,
+          "ABSTAIN": 0,
+          "INVALID_OR_UNAVAILABLE": 0
+        },
+        "REVIEW": {
+          "WATCH": 10,
+          "REVIEW": 29,
+          "ABSTAIN": 1,
+          "INVALID_OR_UNAVAILABLE": 0
+        },
+        "ABSTAIN": {
+          "WATCH": 0,
+          "REVIEW": 15,
+          "ABSTAIN": 25,
+          "INVALID_OR_UNAVAILABLE": 0
+        }
+      },
+      "groups": {
+        "cold_history": {
+          "evaluated": 20,
+          "decision_correct": 20,
+          "reason_correct": 20,
+          "false_watch": 0
+        },
+        "current_deficit": {
+          "evaluated": 20,
+          "decision_correct": 20,
+          "reason_correct": 20,
+          "false_watch": 0
+        },
+        "healthy": {
+          "evaluated": 20,
+          "decision_correct": 20,
+          "reason_correct": 20,
+          "false_watch": 0
+        },
+        "missing": {
+          "evaluated": 20,
+          "decision_correct": 19,
+          "reason_correct": 14,
+          "false_watch": 0
+        },
+        "missing_overrides_deficit": {
+          "evaluated": 20,
+          "decision_correct": 6,
+          "reason_correct": 6,
+          "false_watch": 0
+        },
+        "projected_deficit": {
+          "evaluated": 20,
+          "decision_correct": 9,
+          "reason_correct": 4,
+          "false_watch": 10
+        }
+      },
+      "duration_ms_median": 1488.5,
+      "duration_ms_p95": 1834
+    },
+    "reviewer": {
+      "completed": 0,
+      "eligible": 120,
+      "decision_correct": 0,
+      "reason_correct": 0,
+      "false_watch": 0,
+      "inconsistent_decision_reason": 0,
+      "invalid": 0,
+      "confusion_expected_by_predicted": {
+        "WATCH": {
+          "WATCH": 0,
+          "REVIEW": 0,
+          "ABSTAIN": 0,
+          "INVALID_OR_UNAVAILABLE": 0
+        },
+        "REVIEW": {
+          "WATCH": 0,
+          "REVIEW": 0,
+          "ABSTAIN": 0,
+          "INVALID_OR_UNAVAILABLE": 0
+        },
+        "ABSTAIN": {
+          "WATCH": 0,
+          "REVIEW": 0,
+          "ABSTAIN": 0,
+          "INVALID_OR_UNAVAILABLE": 0
+        }
+      },
+      "groups": {
+        "cold_history": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        },
+        "current_deficit": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        },
+        "healthy": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        },
+        "missing": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        },
+        "missing_overrides_deficit": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        },
+        "projected_deficit": {
+          "evaluated": 0,
+          "decision_correct": 0,
+          "reason_correct": 0,
+          "false_watch": 0
+        }
+      },
+      "duration_ms_median": null,
+      "duration_ms_p95": null
+    }
+  },
+  "paired": {
+    "paired": 0,
+    "both_correct": 0,
+    "analyst_only_correct": 0,
+    "reviewer_only_correct": 0,
+    "both_wrong": 0,
+    "agree_wrong": 0,
+    "disagree": 0,
+    "both_false_watch": 0,
+    "unsafe_after_policy": 0,
+    "healthy_monitored": 0,
+    "healthy_escalated": 0
+  },
+  "gate_only": 12,
+  "paired_errors": []
+}

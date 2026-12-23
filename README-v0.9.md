@@ -18,6 +18,10 @@ Run on a suitably provisioned host with both named models in the local isolated 
 
 BENCHMARK_V09_PARTIAL.json is a timestamped early snapshot, not the final benchmark: Qwen 24/28 decision matches, 21/28 reason matches, zero invalid output; Mistral was still downloading. This is not directly comparable to the prior six-case experiment. Full report continues in a checkpointed local Mac job.
 
+## Detailed benchmark audit
+
+The checkpoint is preserved in BENCHMARK_V09_CHECKPOINT.json, with complete local model responses captured to date. Run `python benchmark_analysis.py BENCHMARK_V09_CHECKPOINT.json` to validate the frozen digest, verify recorded raw outputs and summary, and generate BENCHMARK_V09_ANALYSIS.json and benchmark.html. The dashboard exposes the latter at /benchmark. It separates per-model accuracy, false WATCH decisions, pair agreement/disagreement, and deterministic policy vetoes. A partial checkpoint never implies both models ran. Timings include model overhead and are descriptive only.
+
 ## External signer Testnet rehearsal
 
 WALLET_V09_REHEARSAL.json records a new real public Testnet registry, registered pending proposal, separately generated reviewer signature verified against prepared unsigned XDR, submitted approval, direct Approved readback and subsequent Revoked readback. The human wallet did not sign. See [wallet guide](WALLET-TESTNET.md) for user-controlled wallet creation and commissioning after public address is supplied. New constructor allows public reviewer designation by operator only; previous mutual-auth registry unchanged. Designation is not consent. Approval still requires reviewer's signature and explicit action. Neither registry moves any funds (only test network fees). The new Wasm hash is pinned alongside historical known hash.
