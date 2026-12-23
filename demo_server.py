@@ -28,8 +28,10 @@ class Handler(BaseHTTPRequestHandler):
             data=(ROOT/'index.html').read_bytes();kind='text/html; charset=utf-8'
         elif self.path=='/jury':
             data=(ROOT/'jury.html').read_bytes();kind='text/html; charset=utf-8'
+        elif self.path=='/wallet':
+            data=(ROOT/'wallet.html').read_bytes();kind='text/html; charset=utf-8'
         elif self.path=='/health':
-            data=b'{"status":"ok","version":"0.8","mode":"read-only testnet demo"}';kind='application/json'
+            data=b'{"status":"ok","version":"0.9","mode":"read-only testnet demo"}';kind='application/json'
         elif self.path=='/api/payment':
             data=json.dumps(check()).encode();kind='application/json'
         elif self.path=='/api/monitor':

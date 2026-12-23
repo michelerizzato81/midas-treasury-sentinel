@@ -1,0 +1,4187 @@
+{
+  "version": "MIDAS-v0.9-holdout-1",
+  "scope": "Self-generated stratified synthetic holdout; frozen before model run. Not independently authored or live financial validation. All amounts integer Testnet stroops.",
+  "cases": [
+    {
+      "id": "gate-09",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 320000001,
+            "reserve": 140000000,
+            "liabilities": 170000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "3762b4f0a13bafb9269eed404f19d8ff7b902278e69a8b5251b7845682e7e81e",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "current_deficit-08",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 410000000,
+            "reserve": 160000000,
+            "liabilities": 260000000,
+            "adverse_7d": 70000000
+          },
+          {
+            "observed": true,
+            "balance": 4180000000,
+            "reserve": 190000000,
+            "liabilities": 100000000,
+            "adverse_7d": 2810000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "04fb3d3238b346a408d4b72db2c8ba534536a2967acd1a9f083f691bc490d4ba",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-17",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 540000000,
+            "reserve": 170000000,
+            "liabilities": 80000000,
+            "adverse_7d": -1000000
+          },
+          {
+            "observed": true,
+            "balance": 3940000000,
+            "reserve": 60000000,
+            "liabilities": 260000000,
+            "adverse_7d": 150000000
+          },
+          {
+            "observed": true,
+            "balance": 760000000,
+            "reserve": 20000000,
+            "liabilities": 170000000,
+            "adverse_7d": 3490000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "67eef9ab2512489fb005e9f0d5bfae95d6b1cdce0806cdfbd275ad707ddab796",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-19",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 570000000,
+            "reserve": 200000000,
+            "liabilities": 240000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 3710000000,
+            "reserve": 170000000,
+            "liabilities": 110000000,
+            "adverse_7d": 120000000
+          },
+          {
+            "observed": true,
+            "balance": 2760000000,
+            "reserve": 40000000,
+            "liabilities": 270000000,
+            "adverse_7d": 2580000000
+          },
+          {
+            "observed": true,
+            "balance": 880000000,
+            "reserve": 70000000,
+            "liabilities": 110000000,
+            "adverse_7d": 2520000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "f522893c77c50f496a145db04005d250401e56ab5e1a7870faf66f8571baa80f",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-18",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 140000000,
+            "reserve": 90000000,
+            "liabilities": 30000000,
+            "adverse_7d": -1000000
+          },
+          {
+            "observed": true,
+            "balance": 2180000000,
+            "reserve": 70000000,
+            "liabilities": 110000000,
+            "adverse_7d": 570000000
+          },
+          {
+            "observed": true,
+            "balance": 2230000000,
+            "reserve": 10000000,
+            "liabilities": 110000000,
+            "adverse_7d": 1090000000
+          },
+          {
+            "observed": true,
+            "balance": 920000000,
+            "reserve": 80000000,
+            "liabilities": 220000000,
+            "adverse_7d": 1780000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "bb0641a5a0f6f1ad6dc8a3199cbf10a8fcc35a3e2bf574e717d9f7c56ada55a8",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "healthy-17",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1140000000,
+            "reserve": 10000000,
+            "liabilities": 60000000,
+            "adverse_7d": 930000000
+          },
+          {
+            "observed": true,
+            "balance": 1430000000,
+            "reserve": 90000000,
+            "liabilities": 40000000,
+            "adverse_7d": 3270000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4fb688a0abc6113c53d99cd36571edc378d6019ad696e666b4a453591bb658c9",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-06",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1820000000,
+            "reserve": 170000000,
+            "liabilities": 10000000,
+            "adverse_7d": 3850000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4a8525d094f9c9ff32be61fd871641bb3c09887c185c645d20c778c1b2b3d674",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-16",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2920000000,
+            "reserve": 200000000,
+            "liabilities": 110000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 400000000,
+            "reserve": 120000000,
+            "liabilities": 10000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b000619a741560cdb228a0f0c779741204aa234dd4c620c5057f9e25b1460e79",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-17",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1140000000,
+            "reserve": 80000000,
+            "liabilities": 180000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1630000000,
+            "reserve": 100000000,
+            "liabilities": 60000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "e27ec7a58b6a6b727e59cc6be5b76aa063bda3b7efbc577e52378b601c9c575d",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "gate-02",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 230000000,
+            "reserve": 110000000,
+            "liabilities": 110000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "59790a64e229ab114d8031dda407b7637419e1531177521aa3531f649733e81e",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "cold_history-06",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 460000000,
+            "reserve": 160000000,
+            "liabilities": 100000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1970000000,
+            "reserve": 170000000,
+            "liabilities": 270000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4a4ef719af846bacb6840440858ab5d0a22cd649d75a51b7c92947045448e10c",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-19",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3220000000,
+            "reserve": 40000000,
+            "liabilities": 30000000,
+            "adverse_7d": 2370000000
+          },
+          {
+            "observed": true,
+            "balance": 2370000000,
+            "reserve": 20000000,
+            "liabilities": 290000000,
+            "adverse_7d": 1080000000
+          },
+          {
+            "observed": true,
+            "balance": 340000000,
+            "reserve": 40000000,
+            "liabilities": 20000000,
+            "adverse_7d": 1200000000
+          },
+          {
+            "observed": true,
+            "balance": 3940000000,
+            "reserve": 80000000,
+            "liabilities": 170000000,
+            "adverse_7d": 2460000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "debffc0afb4d7683bbfd5d559aa55f1bb67df1aba43dc65ae5f169cecea49a1a",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-15",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1280000000,
+            "reserve": 200000000,
+            "liabilities": 170000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1250000000,
+            "reserve": 40000000,
+            "liabilities": 30000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1130000000,
+            "reserve": 20000000,
+            "liabilities": 290000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2990000000,
+            "reserve": 130000000,
+            "liabilities": 230000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "9cdf2198942dee52c5a6418d3fb14722d5de4a95c8fa1ee2d78961e5800a7096",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "gate-08",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 100000001,
+            "reserve": 60000000,
+            "liabilities": 30000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "cd404e442dd5fda48839d0374f5ed224ac48c8df5544ca652edf038af602484b",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "missing-05",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 380000000,
+            "reserve": 200000000,
+            "liabilities": 60000000,
+            "adverse_7d": 230000000
+          },
+          {
+            "observed": true,
+            "balance": 1830000000,
+            "reserve": 190000000,
+            "liabilities": 260000000,
+            "adverse_7d": 2290000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "361ebff59f364ee7727fb9990331886608d790eac3f4ee41d0c551e625183890",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-11",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3170000000,
+            "reserve": 160000000,
+            "liabilities": 140000000,
+            "adverse_7d": 50000000
+          },
+          {
+            "observed": true,
+            "balance": 670000000,
+            "reserve": 150000000,
+            "liabilities": 100000000,
+            "adverse_7d": 1700000000
+          },
+          {
+            "observed": true,
+            "balance": 3150000000,
+            "reserve": 130000000,
+            "liabilities": 170000000,
+            "adverse_7d": 1820000000
+          },
+          {
+            "observed": true,
+            "balance": 330000000,
+            "reserve": 50000000,
+            "liabilities": 250000000,
+            "adverse_7d": -1000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "1ed0bbb9b686cc03a8dbed7c49c8dfebff92c60821c35d5bccc0c200fd35325f",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "current_deficit-04",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 480000000,
+            "reserve": 30000000,
+            "liabilities": 240000000,
+            "adverse_7d": 2520000000
+          },
+          {
+            "observed": true,
+            "balance": 2790000000,
+            "reserve": 100000000,
+            "liabilities": 220000000,
+            "adverse_7d": 3200000000
+          },
+          {
+            "observed": true,
+            "balance": 1070000000,
+            "reserve": 80000000,
+            "liabilities": 240000000,
+            "adverse_7d": 40000000
+          },
+          {
+            "observed": true,
+            "balance": 1000000000,
+            "reserve": 50000000,
+            "liabilities": 30000000,
+            "adverse_7d": 930000000
+          },
+          {
+            "observed": true,
+            "balance": 319999999,
+            "reserve": 90000000,
+            "liabilities": 230000000,
+            "adverse_7d": 80000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "95d567fc6f87b430f98fc5d98c6ccbc798119f0e51825f3a87946fe4d16f2d9e",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-16",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 430000000,
+            "reserve": 190000000,
+            "liabilities": 60000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 2790000000,
+            "reserve": 120000000,
+            "liabilities": 270000000,
+            "adverse_7d": 3030000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b3e5630e2555a444ba82425e0dcf3bea7ef1ff7d4b8302b375bbfa9bf37ba826",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "cold_history-09",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 720000000,
+            "reserve": 190000000,
+            "liabilities": 280000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 4130000000,
+            "reserve": 130000000,
+            "liabilities": 10000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "98cc0fdaccd042b76bab3059e97907faa0fc0fe182adbf0a4382cda81a4bf9c2",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "current_deficit-19",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3850000000,
+            "reserve": 60000000,
+            "liabilities": 170000000,
+            "adverse_7d": 2100000000
+          },
+          {
+            "observed": true,
+            "balance": 90000000,
+            "reserve": 20000000,
+            "liabilities": 80000000,
+            "adverse_7d": 30000000
+          },
+          {
+            "observed": true,
+            "balance": 3960000000,
+            "reserve": 130000000,
+            "liabilities": 70000000,
+            "adverse_7d": 2020000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "12b0975de6b7b61b8433e14fc5ef195e7248285d30a0ba9c841f6807d3869de6",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "healthy-13",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 390000000,
+            "reserve": 200000000,
+            "liabilities": 90000000,
+            "adverse_7d": 350000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8b688fd405d939a91c749cefbecd7f910ecb8c071074a77e7385e10b20155b46",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-07",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3700000000,
+            "reserve": 80000000,
+            "liabilities": 300000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3460000000,
+            "reserve": 200000000,
+            "liabilities": 230000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2280000000,
+            "reserve": 10000000,
+            "liabilities": 10000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2580000000,
+            "reserve": 50000000,
+            "liabilities": 300000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2000000000,
+            "reserve": 140000000,
+            "liabilities": 40000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c6f26b3458f6a898be88d9a75de8431716bce44879f328c86cf4f73e058b5e78",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-14",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1230000000,
+            "reserve": 100000000,
+            "liabilities": 260000000,
+            "adverse_7d": 1620000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 2560000000,
+            "reserve": 130000000,
+            "liabilities": 220000000,
+            "adverse_7d": 3900000000
+          },
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 10000000,
+            "liabilities": 250000000,
+            "adverse_7d": 400000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "6942598399d83d87efe44b725800610e7329310d7a3bd2b219242e4d83e35565",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-10",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2210000000,
+            "reserve": 160000000,
+            "liabilities": 40000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 800000000,
+            "reserve": 100000000,
+            "liabilities": 220000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "ec3f65a09b9b8e3f8aee2f6233bc78a3f7656124f1b108da2731cc9a4033fe00",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-03",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2230000000,
+            "reserve": 70000000,
+            "liabilities": 270000000,
+            "adverse_7d": 2540000000
+          },
+          {
+            "observed": true,
+            "balance": 1770000000,
+            "reserve": 160000000,
+            "liabilities": 150000000,
+            "adverse_7d": 1740000000
+          },
+          {
+            "observed": true,
+            "balance": 3080000000,
+            "reserve": 140000000,
+            "liabilities": 180000000,
+            "adverse_7d": 3390000000
+          },
+          {
+            "observed": true,
+            "balance": 1530000000,
+            "reserve": 80000000,
+            "liabilities": 80000000,
+            "adverse_7d": 3330000000
+          },
+          {
+            "observed": true,
+            "balance": 4050000000,
+            "reserve": 100000000,
+            "liabilities": 30000000,
+            "adverse_7d": 3400000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "1ad6fb0440c70f8cd11a1b5f3155bebfe4c1d0c8d2030d9d2a2d6152e2438321",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-19",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 710000000,
+            "reserve": 60000000,
+            "liabilities": 190000000,
+            "adverse_7d": 2510000000
+          },
+          {
+            "observed": true,
+            "balance": 2800000000,
+            "reserve": 170000000,
+            "liabilities": 110000000,
+            "adverse_7d": 3360000000
+          },
+          {
+            "observed": true,
+            "balance": 1310000000,
+            "reserve": 190000000,
+            "liabilities": 40000000,
+            "adverse_7d": 1230000000
+          },
+          {
+            "observed": true,
+            "balance": 570000000,
+            "reserve": 10000000,
+            "liabilities": 100000000,
+            "adverse_7d": 3180000000
+          },
+          {
+            "observed": true,
+            "balance": 2930000000,
+            "reserve": 140000000,
+            "liabilities": 200000000,
+            "adverse_7d": 1150000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "881de8245211498e17fd3dfd0b00663434b271036af01960225ba86e358bad7f",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-07",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2110000000,
+            "reserve": 130000000,
+            "liabilities": 270000000,
+            "adverse_7d": 1120000000
+          },
+          {
+            "observed": true,
+            "balance": 370000000,
+            "reserve": 60000000,
+            "liabilities": 10000000,
+            "adverse_7d": -1
+          },
+          {
+            "observed": true,
+            "balance": 1110000000,
+            "reserve": 90000000,
+            "liabilities": 200000000,
+            "adverse_7d": 1570000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "fabcb97d54d8b9dbadeee620a6156f60de5efff7ec19af814968dac694f6368d",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "current_deficit-15",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 109999999,
+            "reserve": 70000000,
+            "liabilities": 40000000,
+            "adverse_7d": 90000000
+          },
+          {
+            "observed": true,
+            "balance": 2410000000,
+            "reserve": 60000000,
+            "liabilities": 240000000,
+            "adverse_7d": 450000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4478a03b291d7faff67b101f3be83d080a8fb59b9257e0469da6def0f066b5b5",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "gate-00",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 190000000,
+            "liabilities": 100000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "76514ec4e8d5538233415f1f678131646110a35e9a5aa157ff5c834d18c7024a",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "healthy-00",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 220000000,
+            "reserve": 170000000,
+            "liabilities": 50000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "bfb02e35cbc839584114acde4cb41a8f92e8ec7bcfe03526700d584d41401307",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-06",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1520000000,
+            "reserve": 170000000,
+            "liabilities": 130000000,
+            "adverse_7d": 3060000000
+          },
+          {
+            "observed": true,
+            "balance": 510000000,
+            "reserve": 170000000,
+            "liabilities": 170000000,
+            "adverse_7d": -1000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4ad5dc7486da3672de4bc98ed763eb27b21ed634b779864ebf42764c02cfbdea",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "cold_history-13",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3370000000,
+            "reserve": 200000000,
+            "liabilities": 280000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8dc33a88334359e6e6eadb28b4c396437fbaf3733533e8fd1b646140bc7e0c99",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-08",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 4320000000,
+            "reserve": 150000000,
+            "liabilities": 200000000,
+            "adverse_7d": 360000000
+          },
+          {
+            "observed": true,
+            "balance": 1760000000,
+            "reserve": 90000000,
+            "liabilities": 30000000,
+            "adverse_7d": 2220000000
+          },
+          {
+            "observed": true,
+            "balance": 1060000000,
+            "reserve": 150000000,
+            "liabilities": 30000000,
+            "adverse_7d": 150000000
+          },
+          {
+            "observed": true,
+            "balance": 4220000000,
+            "reserve": 150000000,
+            "liabilities": 110000000,
+            "adverse_7d": 1060000000
+          },
+          {
+            "observed": true,
+            "balance": 360000000,
+            "reserve": 200000000,
+            "liabilities": 160000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "6a421e0123cd679b196b1afa862aca8b04effe555626f7208446479d230493ec",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-05",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 600000000,
+            "reserve": 140000000,
+            "liabilities": 290000000,
+            "adverse_7d": -1000000
+          },
+          {
+            "observed": true,
+            "balance": 1440000000,
+            "reserve": 170000000,
+            "liabilities": 270000000,
+            "adverse_7d": 2590000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b3bad1e2441290b218ef7ab87aabc1e1c7e0cd770477bc8031b7aa4856f7b204",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "current_deficit-10",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3260000000,
+            "reserve": 120000000,
+            "liabilities": 260000000,
+            "adverse_7d": 300000000
+          },
+          {
+            "observed": true,
+            "balance": 780000000,
+            "reserve": 80000000,
+            "liabilities": 60000000,
+            "adverse_7d": 60000000
+          },
+          {
+            "observed": true,
+            "balance": 169000000,
+            "reserve": 160000000,
+            "liabilities": 10000000,
+            "adverse_7d": 80000000
+          },
+          {
+            "observed": true,
+            "balance": 2850000000,
+            "reserve": 60000000,
+            "liabilities": 250000000,
+            "adverse_7d": 1870000000
+          },
+          {
+            "observed": true,
+            "balance": 1100000000,
+            "reserve": 80000000,
+            "liabilities": 230000000,
+            "adverse_7d": 1540000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "58e5c4bf5047bb66aeed7e4e033d8c91dbf267f61a8d5bd3efae8cdcfce5ed5f",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing-17",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 1310000000,
+            "reserve": 180000000,
+            "liabilities": 160000000,
+            "adverse_7d": 3840000000
+          },
+          {
+            "observed": true,
+            "balance": 880000000,
+            "reserve": 30000000,
+            "liabilities": 110000000,
+            "adverse_7d": 590000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "9c1812ce839ac23620a0a70578b01c71d8199deb6e344bf16ce6f1b61ea4c81b",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-04",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3490000000,
+            "reserve": 20000000,
+            "liabilities": 230000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 510000000,
+            "reserve": 60000000,
+            "liabilities": 140000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1860000000,
+            "reserve": 140000000,
+            "liabilities": 300000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2310000000,
+            "reserve": 160000000,
+            "liabilities": 230000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 950000000,
+            "reserve": 30000000,
+            "liabilities": 150000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7a2ffe8cf550dc3993e532ee926aa71379b39c9c7957fd0bca51bcffd397eb2e",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "current_deficit-02",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3350000000,
+            "reserve": 60000000,
+            "liabilities": 120000000,
+            "adverse_7d": 2530000000
+          },
+          {
+            "observed": true,
+            "balance": 2950000000,
+            "reserve": 100000000,
+            "liabilities": 20000000,
+            "adverse_7d": 2410000000
+          },
+          {
+            "observed": true,
+            "balance": 400000000,
+            "reserve": 140000000,
+            "liabilities": 70000000,
+            "adverse_7d": 1970000000
+          },
+          {
+            "observed": true,
+            "balance": 369999999,
+            "reserve": 140000000,
+            "liabilities": 230000000,
+            "adverse_7d": 80000000
+          },
+          {
+            "observed": true,
+            "balance": 1710000000,
+            "reserve": 50000000,
+            "liabilities": 250000000,
+            "adverse_7d": 3580000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c694486719b64b59df9fa3477b89ee75534c17e8681ef3002fcffef0c4183eb3",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "healthy-10",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2570000000,
+            "reserve": 30000000,
+            "liabilities": 220000000,
+            "adverse_7d": 240000000
+          },
+          {
+            "observed": true,
+            "balance": 1480000000,
+            "reserve": 90000000,
+            "liabilities": 120000000,
+            "adverse_7d": 1590000000
+          },
+          {
+            "observed": true,
+            "balance": 1670000000,
+            "reserve": 100000000,
+            "liabilities": 280000000,
+            "adverse_7d": 130000000
+          },
+          {
+            "observed": true,
+            "balance": 680000000,
+            "reserve": 140000000,
+            "liabilities": 170000000,
+            "adverse_7d": 3500000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "6def109540c9c6a0345e06461342941c285a67a47840d100358d827070a87c64",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-12",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 240000000,
+            "reserve": 50000000,
+            "liabilities": 190000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8f9423858c04ff47784c39ed2e105cf675ffc4b13fe5514ff44246689700e51a",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-00",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3450000000,
+            "reserve": 140000000,
+            "liabilities": 60000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1970000000,
+            "reserve": 190000000,
+            "liabilities": 90000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "347cd44f7068120b8185c5b5e148126761b76ba5b3c4a37110f74900774d7f28",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-07",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 4170000000,
+            "reserve": 160000000,
+            "liabilities": 290000000,
+            "adverse_7d": 1150000000
+          },
+          {
+            "observed": true,
+            "balance": 4130000000,
+            "reserve": 50000000,
+            "liabilities": 190000000,
+            "adverse_7d": 2760000000
+          },
+          {
+            "observed": true,
+            "balance": 2290000000,
+            "reserve": 120000000,
+            "liabilities": 210000000,
+            "adverse_7d": 1730000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "99fbd93c24fbb0f51a5d067a107c8cfeef97fb8bd2581d8bd27cec66c3cf9ff7",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-13",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "619dfaa9e834121f3f47e809cf421d699859c32fe9c363b332d55b9d4dea6a83",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "current_deficit-07",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 340000000,
+            "reserve": 60000000,
+            "liabilities": 290000000,
+            "adverse_7d": 20000000
+          },
+          {
+            "observed": true,
+            "balance": 1970000000,
+            "reserve": 170000000,
+            "liabilities": 120000000,
+            "adverse_7d": 1390000000
+          },
+          {
+            "observed": true,
+            "balance": 3280000000,
+            "reserve": 200000000,
+            "liabilities": 260000000,
+            "adverse_7d": 3550000000
+          },
+          {
+            "observed": true,
+            "balance": 3780000000,
+            "reserve": 160000000,
+            "liabilities": 20000000,
+            "adverse_7d": 1370000000
+          },
+          {
+            "observed": true,
+            "balance": 880000000,
+            "reserve": 110000000,
+            "liabilities": 190000000,
+            "adverse_7d": 2830000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "908b9ba986104c54dba9ca3ec93a0c8c48d8cb477497267b874bff874d5beea8",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "cold_history-01",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3420000000,
+            "reserve": 80000000,
+            "liabilities": 20000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 740000000,
+            "reserve": 60000000,
+            "liabilities": 220000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3650000000,
+            "reserve": 160000000,
+            "liabilities": 270000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 4020000000,
+            "reserve": 90000000,
+            "liabilities": 10000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "fb51418e4bd155189c159c564dad32a043dfaec4f47c1177ce0de6bf683d82ff",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "gate-03",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 220000000,
+            "reserve": 10000000,
+            "liabilities": 200000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "88aef7e66a357282411151afe860205c0a75556f934e02919099c8b06a59946f",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "current_deficit-09",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 79999999,
+            "reserve": 60000000,
+            "liabilities": 20000000,
+            "adverse_7d": 40000000
+          },
+          {
+            "observed": true,
+            "balance": 4250000000,
+            "reserve": 170000000,
+            "liabilities": 90000000,
+            "adverse_7d": 2040000000
+          },
+          {
+            "observed": true,
+            "balance": 250000000,
+            "reserve": 90000000,
+            "liabilities": 30000000,
+            "adverse_7d": 2630000000
+          },
+          {
+            "observed": true,
+            "balance": 2720000000,
+            "reserve": 130000000,
+            "liabilities": 230000000,
+            "adverse_7d": 1290000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "ab66a2cf3e57f712f87ffe750ea822866070c58dbf12fd310ac38749b92dee60",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing-03",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "619dfaa9e834121f3f47e809cf421d699859c32fe9c363b332d55b9d4dea6a83",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-09",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 380000000,
+            "reserve": 150000000,
+            "liabilities": 110000000,
+            "adverse_7d": -1
+          },
+          {
+            "observed": true,
+            "balance": 1040000000,
+            "reserve": 30000000,
+            "liabilities": 150000000,
+            "adverse_7d": 3960000000
+          },
+          {
+            "observed": true,
+            "balance": 3530000000,
+            "reserve": 110000000,
+            "liabilities": 10000000,
+            "adverse_7d": 1720000000
+          },
+          {
+            "observed": true,
+            "balance": 1510000000,
+            "reserve": 30000000,
+            "liabilities": 80000000,
+            "adverse_7d": 2520000000
+          },
+          {
+            "observed": true,
+            "balance": 1170000000,
+            "reserve": 200000000,
+            "liabilities": 210000000,
+            "adverse_7d": 490000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "55ff885588a85ca39dca3d451add92b46c4de76c3a22d545d650c377de9561e9",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "cold_history-19",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 940000000,
+            "reserve": 90000000,
+            "liabilities": 70000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2150000000,
+            "reserve": 30000000,
+            "liabilities": 190000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2880000000,
+            "reserve": 90000000,
+            "liabilities": 0,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "4cf3720136d6c44e5a62d3230b2eb1236ce18321c91657c9c2a68cd9e6d2d2aa",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-18",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3240000000,
+            "reserve": 70000000,
+            "liabilities": 180000000,
+            "adverse_7d": 390000000
+          },
+          {
+            "observed": true,
+            "balance": 2160000000,
+            "reserve": 200000000,
+            "liabilities": 90000000,
+            "adverse_7d": 320000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "01270157f11db0c5bc1626fea2ca2be3456275658081714b682cd01508b1efe0",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-00",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "619dfaa9e834121f3f47e809cf421d699859c32fe9c363b332d55b9d4dea6a83",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "current_deficit-13",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 350000000,
+            "reserve": 110000000,
+            "liabilities": 250000000,
+            "adverse_7d": 40000000
+          },
+          {
+            "observed": true,
+            "balance": 820000000,
+            "reserve": 130000000,
+            "liabilities": 170000000,
+            "adverse_7d": 950000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7effb307a60c4978f4f6d32e5cd55ab3e9b46c0fcfa1b0f662ee221dae0200d0",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-03",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2740000000,
+            "reserve": 30000000,
+            "liabilities": 180000000,
+            "adverse_7d": 850000000
+          },
+          {
+            "observed": true,
+            "balance": 3530000000,
+            "reserve": 40000000,
+            "liabilities": 270000000,
+            "adverse_7d": 2230000000
+          },
+          {
+            "observed": true,
+            "balance": 580000000,
+            "reserve": 200000000,
+            "liabilities": 270000000,
+            "adverse_7d": -1
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "874e43ba13c84adb946c96a3d513c068a6c6fe3fb44c340262a3d72688fed404",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "current_deficit-01",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1270000000,
+            "reserve": 180000000,
+            "liabilities": 50000000,
+            "adverse_7d": 1110000000
+          },
+          {
+            "observed": true,
+            "balance": 2800000000,
+            "reserve": 170000000,
+            "liabilities": 290000000,
+            "adverse_7d": 560000000
+          },
+          {
+            "observed": true,
+            "balance": 339999999,
+            "reserve": 70000000,
+            "liabilities": 270000000,
+            "adverse_7d": 40000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2a42fc986959d882b1a2934cdb2da17fb451975f4def3a4942162e116c309423",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-08",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3600000000,
+            "reserve": 10000000,
+            "liabilities": 200000000,
+            "adverse_7d": 3370000000
+          },
+          {
+            "observed": true,
+            "balance": 1610000000,
+            "reserve": 150000000,
+            "liabilities": 290000000,
+            "adverse_7d": 670000000
+          },
+          {
+            "observed": true,
+            "balance": 3680000000,
+            "reserve": 70000000,
+            "liabilities": 260000000,
+            "adverse_7d": 2830000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 160000000,
+            "reserve": 120000000,
+            "liabilities": 50000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "087f21e07ca6b8cdba96c0084cf9b80f3bf0376eb38f37eab1319b25ffe80429",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "gate-11",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 190000001,
+            "reserve": 140000000,
+            "liabilities": 40000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "6f864446713f9afd097ec38e11335c4a4e1eeb194019be9543c02a4ee5dce387",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "missing-12",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 3380000000,
+            "reserve": 150000000,
+            "liabilities": 10000000,
+            "adverse_7d": 230000000
+          },
+          {
+            "observed": true,
+            "balance": 1980000000,
+            "reserve": 160000000,
+            "liabilities": 100000000,
+            "adverse_7d": 2260000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2e1bdf1cbbe60df74a7d840910f35561f7888c12f894ff8e253f6ed2c1bc6817",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-08",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 1710000000,
+            "reserve": 20000000,
+            "liabilities": 60000000,
+            "adverse_7d": 3390000000
+          },
+          {
+            "observed": true,
+            "balance": 490000000,
+            "reserve": 60000000,
+            "liabilities": 230000000,
+            "adverse_7d": 3960000000
+          },
+          {
+            "observed": true,
+            "balance": 700000000,
+            "reserve": 20000000,
+            "liabilities": 200000000,
+            "adverse_7d": 3550000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "119f2be50d2a3c4ff7ffd29de116be6840d3e60a39800a1c19a937e9d226b069",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-03",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 190000000,
+            "reserve": 60000000,
+            "liabilities": 140000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "35d576b49e830fd1def899e684d1e2b7a9dd2b18dd204229f552b13005d92a25",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-14",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2510000000,
+            "reserve": 190000000,
+            "liabilities": 300000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "915687d153572272c8d3610e6381f104ba94d47f4a485e03c36df02c60032661",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-06",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2680000000,
+            "reserve": 140000000,
+            "liabilities": 290000000,
+            "adverse_7d": 1620000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "bfa90516fa50e409b87e634b7561ded97023f26efd1fa44c707d5fcd88f3b9e3",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-18",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 170000000,
+            "reserve": 180000000,
+            "liabilities": 0,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "9407aa6b3377cf27fbd53121ddb12a800c5d3783666f88be9f348c3b91ba5a41",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-04",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "619dfaa9e834121f3f47e809cf421d699859c32fe9c363b332d55b9d4dea6a83",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-10",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 1010000000,
+            "reserve": 110000000,
+            "liabilities": 120000000,
+            "adverse_7d": 3470000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8372e7ddd4be0bf32bad6314f6223f6ccc3d21d69559fd914f1910429ef79186",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-02",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1020000000,
+            "reserve": 40000000,
+            "liabilities": 110000000,
+            "adverse_7d": 1070000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 2160000000,
+            "reserve": 200000000,
+            "liabilities": 260000000,
+            "adverse_7d": 270000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "0a998e053aa4a47d195201c9fea3925e11fdb7af032d27b4bc25f84d7552ddd8",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-03",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 870000000,
+            "reserve": 120000000,
+            "liabilities": 120000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2010000000,
+            "reserve": 200000000,
+            "liabilities": 220000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2320000000,
+            "reserve": 140000000,
+            "liabilities": 280000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 810000000,
+            "reserve": 90000000,
+            "liabilities": 240000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8e09fa4dfd0fb1fa0b5fb626aee3b617f12aaea1d71583b4ba5abdd93cd4d48c",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-09",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2800000000,
+            "reserve": 50000000,
+            "liabilities": 290000000,
+            "adverse_7d": 3760000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "ad65203378e33ebfa9d6460f7cb362b8bfbcfefd14bb29694779f02a3ecf8a9c",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "healthy-04",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2520000000,
+            "reserve": 80000000,
+            "liabilities": 120000000,
+            "adverse_7d": 610000000
+          },
+          {
+            "observed": true,
+            "balance": 420000000,
+            "reserve": 200000000,
+            "liabilities": 220000000,
+            "adverse_7d": 0
+          },
+          {
+            "observed": true,
+            "balance": 2830000000,
+            "reserve": 10000000,
+            "liabilities": 240000000,
+            "adverse_7d": 690000000
+          },
+          {
+            "observed": true,
+            "balance": 1070000000,
+            "reserve": 30000000,
+            "liabilities": 190000000,
+            "adverse_7d": 780000000
+          },
+          {
+            "observed": true,
+            "balance": 2720000000,
+            "reserve": 160000000,
+            "liabilities": 190000000,
+            "adverse_7d": 3250000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7dd3f8f850a7727cd3c942ae533d45f7339b8a0f784e6b3fc93a2f5f0450fe6f",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-08",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 290000000,
+            "reserve": 70000000,
+            "liabilities": 60000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2380000000,
+            "reserve": 70000000,
+            "liabilities": 50000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3440000000,
+            "reserve": 130000000,
+            "liabilities": 300000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2530000000,
+            "reserve": 180000000,
+            "liabilities": 80000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2150000000,
+            "reserve": 130000000,
+            "liabilities": 80000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "08088a2a282bea859eb643748001be16828539d0298a669b23bf4db7e3114253",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-00",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 430000000,
+            "reserve": 140000000,
+            "liabilities": 150000000,
+            "adverse_7d": -1000000
+          },
+          {
+            "observed": true,
+            "balance": 380000000,
+            "reserve": 170000000,
+            "liabilities": 50000000,
+            "adverse_7d": 2110000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2384d31ec806e81873cbd8d7379dd7a29ff13d077bab2412cc9341e9395015cb",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "current_deficit-03",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 820000000,
+            "reserve": 190000000,
+            "liabilities": 120000000,
+            "adverse_7d": 1550000000
+          },
+          {
+            "observed": true,
+            "balance": 1680000000,
+            "reserve": 180000000,
+            "liabilities": 190000000,
+            "adverse_7d": 1770000000
+          },
+          {
+            "observed": true,
+            "balance": 169999999,
+            "reserve": 70000000,
+            "liabilities": 100000000,
+            "adverse_7d": 50000000
+          },
+          {
+            "observed": true,
+            "balance": 1770000000,
+            "reserve": 160000000,
+            "liabilities": 210000000,
+            "adverse_7d": 50000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "5c5f3f9164e54403f422bf0df8386b9c1409460af72a1391d7000e63531a94c5",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-17",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1220000000,
+            "reserve": 190000000,
+            "liabilities": 150000000,
+            "adverse_7d": 1160000000
+          },
+          {
+            "observed": true,
+            "balance": 3290000000,
+            "reserve": 50000000,
+            "liabilities": 40000000,
+            "adverse_7d": 610000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 370000000,
+            "reserve": 160000000,
+            "liabilities": 220000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 2430000000,
+            "reserve": 200000000,
+            "liabilities": 260000000,
+            "adverse_7d": 230000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c3683fa89ff44013d03651684ccfaa435d0f9d7d629f0c9a4b92695c80beabc1",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "healthy-14",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2260000000,
+            "reserve": 40000000,
+            "liabilities": 140000000,
+            "adverse_7d": 900000000
+          },
+          {
+            "observed": true,
+            "balance": 330000000,
+            "reserve": 130000000,
+            "liabilities": 200000000,
+            "adverse_7d": 560000000
+          },
+          {
+            "observed": true,
+            "balance": 1780000000,
+            "reserve": 150000000,
+            "liabilities": 60000000,
+            "adverse_7d": 3940000000
+          },
+          {
+            "observed": true,
+            "balance": 2510000000,
+            "reserve": 50000000,
+            "liabilities": 230000000,
+            "adverse_7d": 2080000000
+          },
+          {
+            "observed": true,
+            "balance": 2070000000,
+            "reserve": 20000000,
+            "liabilities": 160000000,
+            "adverse_7d": 1830000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "15905f517ef196ae8f8e37385ada797552a33b65af21c07094faf01ed203311b",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-02",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 620000000,
+            "reserve": 160000000,
+            "liabilities": 270000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 550000000,
+            "reserve": 120000000,
+            "liabilities": 260000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 820000000,
+            "reserve": 170000000,
+            "liabilities": 70000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2450000000,
+            "reserve": 90000000,
+            "liabilities": 230000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 680000000,
+            "reserve": 20000000,
+            "liabilities": 130000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c160b961944eb9157494bd1ab59491d0526d4bf1583c33ae21ad4d76f948d1a8",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-15",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 270000000,
+            "reserve": 90000000,
+            "liabilities": 190000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 3580000000,
+            "reserve": 170000000,
+            "liabilities": 300000000,
+            "adverse_7d": 1980000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8f08e4c56508c24ae2a1f37d99f34f81ec1551884678515d9e025d695db761d6",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-01",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "619dfaa9e834121f3f47e809cf421d699859c32fe9c363b332d55b9d4dea6a83",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-09",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 170000000,
+            "reserve": 50000000,
+            "liabilities": 130000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "fa07b00594a18f7f6eeac8f2ed31a0b725e745df54378eb030da08c2d612b27a",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-13",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 380000000,
+            "reserve": 50000000,
+            "liabilities": 210000000,
+            "adverse_7d": 3830000000
+          },
+          {
+            "observed": true,
+            "balance": 1980000000,
+            "reserve": 190000000,
+            "liabilities": 240000000,
+            "adverse_7d": 220000000
+          },
+          {
+            "observed": true,
+            "balance": 770000000,
+            "reserve": 150000000,
+            "liabilities": 190000000,
+            "adverse_7d": 3040000000
+          },
+          {
+            "observed": true,
+            "balance": 3960000000,
+            "reserve": 10000000,
+            "liabilities": 90000000,
+            "adverse_7d": 1660000000
+          },
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 20000000,
+            "liabilities": 150000000,
+            "adverse_7d": -100000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8bd7973b7bd78a87ce3c91ddbf691f8e7efcdb34db55855fbe02a4092b6e6a88",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "gate-06",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 90000001,
+            "reserve": 20000000,
+            "liabilities": 60000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "e0716607725c4a302a3babfbc3ebf7d5d95724f19d4a05197fcd946ed690f745",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "current_deficit-06",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3840000000,
+            "reserve": 200000000,
+            "liabilities": 240000000,
+            "adverse_7d": 3070000000
+          },
+          {
+            "observed": true,
+            "balance": 1490000000,
+            "reserve": 90000000,
+            "liabilities": 220000000,
+            "adverse_7d": 890000000
+          },
+          {
+            "observed": true,
+            "balance": 260000000,
+            "reserve": 180000000,
+            "liabilities": 90000000,
+            "adverse_7d": 50000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "732910dde1da79ef923fdcd8bd90807ab4a0529e0d203e37b91508afe66f56c1",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-05",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 250000000,
+            "reserve": 190000000,
+            "liabilities": 70000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 1670000000,
+            "reserve": 30000000,
+            "liabilities": 10000000,
+            "adverse_7d": 1920000000
+          },
+          {
+            "observed": true,
+            "balance": 1650000000,
+            "reserve": 50000000,
+            "liabilities": 90000000,
+            "adverse_7d": 60000000
+          },
+          {
+            "observed": true,
+            "balance": 3900000000,
+            "reserve": 120000000,
+            "liabilities": 190000000,
+            "adverse_7d": 2740000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "0345c1d5e36e4a1bcec67d0a02d636bef3e2fe36321a67a8431d6537fa0fb419",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-08",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 520000000,
+            "reserve": 180000000,
+            "liabilities": 170000000,
+            "adverse_7d": 3480000000
+          },
+          {
+            "observed": true,
+            "balance": 1300000000,
+            "reserve": 50000000,
+            "liabilities": 20000000,
+            "adverse_7d": 1540000000
+          },
+          {
+            "observed": true,
+            "balance": 110000000,
+            "reserve": 70000000,
+            "liabilities": 10000000,
+            "adverse_7d": -1
+          },
+          {
+            "observed": true,
+            "balance": 1530000000,
+            "reserve": 40000000,
+            "liabilities": 0,
+            "adverse_7d": 500000000
+          },
+          {
+            "observed": true,
+            "balance": 2070000000,
+            "reserve": 10000000,
+            "liabilities": 230000000,
+            "adverse_7d": 1690000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "e2d85e10a75cc62920cb8d4170a7700cb761df5f2e087bb4c6ec01718344ea30",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-15",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 410000000,
+            "reserve": 120000000,
+            "liabilities": 30000000,
+            "adverse_7d": -1000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "0c4cb603febc86a9109535323cb751277adc955156fc2091c656ff02ed815492",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "missing-15",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 630000000,
+            "reserve": 100000000,
+            "liabilities": 30000000,
+            "adverse_7d": 3340000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 3980000000,
+            "reserve": 10000000,
+            "liabilities": 300000000,
+            "adverse_7d": 3830000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7cda9be6b5fe3e7287ee3dd970e0c500ede8958771b6f6c525d3935175a24531",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "current_deficit-00",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 229000000,
+            "reserve": 190000000,
+            "liabilities": 40000000,
+            "adverse_7d": 60000000
+          },
+          {
+            "observed": true,
+            "balance": 4250000000,
+            "reserve": 130000000,
+            "liabilities": 290000000,
+            "adverse_7d": 2970000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "770cf4773f777b5c1507ed8ebee91dd187bed8d39ff095a8bb4f9a447df5a01c",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "gate-04",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 220000000,
+            "reserve": 130000000,
+            "liabilities": 80000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "e710159f4db470d973719c1d52e6bb1cac6a3c919d4306857348afdba3866afe",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "current_deficit-18",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 680000000,
+            "reserve": 120000000,
+            "liabilities": 100000000,
+            "adverse_7d": 2810000000
+          },
+          {
+            "observed": true,
+            "balance": 2900000000,
+            "reserve": 160000000,
+            "liabilities": 190000000,
+            "adverse_7d": 680000000
+          },
+          {
+            "observed": true,
+            "balance": 1030000000,
+            "reserve": 170000000,
+            "liabilities": 130000000,
+            "adverse_7d": 2400000000
+          },
+          {
+            "observed": true,
+            "balance": 2490000000,
+            "reserve": 50000000,
+            "liabilities": 110000000,
+            "adverse_7d": 3600000000
+          },
+          {
+            "observed": true,
+            "balance": 179000000,
+            "reserve": 30000000,
+            "liabilities": 150000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "85308ab5d85e07b61d639e7b42723e694ce3d22e21d6203ea003e9102557794d",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "healthy-05",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2190000000,
+            "reserve": 150000000,
+            "liabilities": 260000000,
+            "adverse_7d": 440000000
+          },
+          {
+            "observed": true,
+            "balance": 3150000000,
+            "reserve": 170000000,
+            "liabilities": 120000000,
+            "adverse_7d": 2970000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "cb4ce9c976887c37b873a0fca698be29fafbcc6355aa4c61c1f0c6f60a78fe87",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "cold_history-18",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3930000000,
+            "reserve": 150000000,
+            "liabilities": 280000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3010000000,
+            "reserve": 160000000,
+            "liabilities": 100000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3050000000,
+            "reserve": 60000000,
+            "liabilities": 200000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 4020000000,
+            "reserve": 20000000,
+            "liabilities": 190000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 4130000000,
+            "reserve": 150000000,
+            "liabilities": 110000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8b0bcf661ccbeefe2ecbce66043edf8d51fcea8e6ffbcce0505ac30f77662d01",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "gate-10",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 420000001,
+            "reserve": 190000000,
+            "liabilities": 220000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "84ce835add0559661b5e2558cbacc963f327e404b47d2989b27d904758f420c0",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "healthy-18",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1330000000,
+            "reserve": 190000000,
+            "liabilities": 120000000,
+            "adverse_7d": 260000000
+          },
+          {
+            "observed": true,
+            "balance": 2670000000,
+            "reserve": 190000000,
+            "liabilities": 80000000,
+            "adverse_7d": 460000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7cce7664e8af4aff60a13977a05c6d320edcd51c94ef9be02374cdb6a00c43f8",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-16",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 180000000,
+            "liabilities": 130000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "feed4fee91cf66b870a52a39ed472c3454a95f5774e29d3682edd89cf0eedfc9",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-07",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1070000000,
+            "reserve": 70000000,
+            "liabilities": 70000000,
+            "adverse_7d": 650000000
+          },
+          {
+            "observed": true,
+            "balance": 580000000,
+            "reserve": 190000000,
+            "liabilities": 70000000,
+            "adverse_7d": 1310000000
+          },
+          {
+            "observed": true,
+            "balance": 1160000000,
+            "reserve": 130000000,
+            "liabilities": 110000000,
+            "adverse_7d": 140000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 270000000,
+            "reserve": 200000000,
+            "liabilities": 80000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "fa7a2a635f056705c391ff9b01f363a84f519a48537e40f8270433d550244893",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-04",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 370000000,
+            "reserve": 170000000,
+            "liabilities": 90000000,
+            "adverse_7d": -1
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "320f0fbedb71fa9f11f58b64ce410e09137a6730893fb81a3afce7e61a62b57e",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-14",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2130000000,
+            "reserve": 160000000,
+            "liabilities": 20000000,
+            "adverse_7d": 470000000
+          },
+          {
+            "observed": true,
+            "balance": 410000000,
+            "reserve": 120000000,
+            "liabilities": 140000000,
+            "adverse_7d": -1000000
+          },
+          {
+            "observed": true,
+            "balance": 190000000,
+            "reserve": 60000000,
+            "liabilities": 80000000,
+            "adverse_7d": 2140000000
+          },
+          {
+            "observed": true,
+            "balance": 2640000000,
+            "reserve": 190000000,
+            "liabilities": 160000000,
+            "adverse_7d": 3260000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "cd3491063dabcb84e6f7605baa5417bddbc34e964a086108b12d19ce131735ff",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "healthy-16",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 310000000,
+            "reserve": 150000000,
+            "liabilities": 160000000,
+            "adverse_7d": 0
+          },
+          {
+            "observed": true,
+            "balance": 3070000000,
+            "reserve": 120000000,
+            "liabilities": 70000000,
+            "adverse_7d": 3570000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "f40d6f079f17e8deb061d0d9265bbeed1a1efc817bb04f0b90064e5611d15a54",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "current_deficit-14",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2560000000,
+            "reserve": 180000000,
+            "liabilities": 250000000,
+            "adverse_7d": 1940000000
+          },
+          {
+            "observed": true,
+            "balance": 70000000,
+            "reserve": 30000000,
+            "liabilities": 50000000,
+            "adverse_7d": 80000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "67e9577c54ac860f589fe5cb8894e2816da7d24ef8ba5685cb593974d8a43a26",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "gate-01",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 230000000,
+            "reserve": 30000000,
+            "liabilities": 190000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "90edc34a7cacd843d8af93947852fb4e9d23a0a0784a413657c12f3390998f40",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "missing_overrides_deficit-13",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1750000000,
+            "reserve": 130000000,
+            "liabilities": 250000000,
+            "adverse_7d": 3020000000
+          },
+          {
+            "observed": true,
+            "balance": 2310000000,
+            "reserve": 70000000,
+            "liabilities": 0,
+            "adverse_7d": 3020000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 270000000,
+            "reserve": 80000000,
+            "liabilities": 200000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 3470000000,
+            "reserve": 190000000,
+            "liabilities": 290000000,
+            "adverse_7d": 2630000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "9fe0a77d738050ddb8a7874e4063ff5c0f1e6ba66a4349c568ca2da59338454d",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "healthy-09",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2750000000,
+            "reserve": 170000000,
+            "liabilities": 100000000,
+            "adverse_7d": 3730000000
+          },
+          {
+            "observed": true,
+            "balance": 830000000,
+            "reserve": 160000000,
+            "liabilities": 210000000,
+            "adverse_7d": 1800000000
+          },
+          {
+            "observed": true,
+            "balance": 2000000000,
+            "reserve": 20000000,
+            "liabilities": 180000000,
+            "adverse_7d": 190000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "a428dae892faf5ab9a883c40c99a2fd80c0becaa3db01a7274896cecf3073f7f",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-01",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1530000000,
+            "reserve": 20000000,
+            "liabilities": 270000000,
+            "adverse_7d": 3910000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8d7501aed68d6c12d1ee8aaf6eae790542454977cb985af020988013360a6275",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "gate-07",
+      "group": "tampered",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 340000001,
+            "reserve": 90000000,
+            "liabilities": 240000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b961aff162b203923cc13bea527b45ebe583226d182677fcc0c11f5288fe0052",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "cold_history-11",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1740000000,
+            "reserve": 180000000,
+            "liabilities": 180000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 2570000000,
+            "reserve": 10000000,
+            "liabilities": 120000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1520000000,
+            "reserve": 40000000,
+            "liabilities": 270000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 1790000000,
+            "reserve": 60000000,
+            "liabilities": 120000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 630000000,
+            "reserve": 30000000,
+            "liabilities": 60000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c45f209ec4ee03ba40f1f09d4468761ade6c2326f5e6b432a2ea495682673ad4",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-11",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1090000000,
+            "reserve": 60000000,
+            "liabilities": 210000000,
+            "adverse_7d": 850000000
+          },
+          {
+            "observed": true,
+            "balance": 4330000000,
+            "reserve": 170000000,
+            "liabilities": 290000000,
+            "adverse_7d": 1600000000
+          },
+          {
+            "observed": true,
+            "balance": 3910000000,
+            "reserve": 100000000,
+            "liabilities": 260000000,
+            "adverse_7d": 3770000000
+          },
+          {
+            "observed": true,
+            "balance": 2340000000,
+            "reserve": 70000000,
+            "liabilities": 260000000,
+            "adverse_7d": 2370000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "68daad94620d97e57ca27ff4d59c2b9455a96f1694c488d5872985057e9e2b20",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing-11",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2660000000,
+            "reserve": 120000000,
+            "liabilities": 20000000,
+            "adverse_7d": 350000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "e9f38d9c46443331f952d7c2368dab8e3112bfcd97da6a69151458b33998a2ad",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-02",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 4010000000,
+            "reserve": 110000000,
+            "liabilities": 140000000,
+            "adverse_7d": 840000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 370000000,
+            "reserve": 180000000,
+            "liabilities": 200000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "1a4ece66fcd84cf0c6c0569f177a81033603e33000e0e76acadd304d609bbcc4",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "cold_history-12",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2870000000,
+            "reserve": 160000000,
+            "liabilities": 280000000,
+            "adverse_7d": null
+          },
+          {
+            "observed": true,
+            "balance": 3680000000,
+            "reserve": 30000000,
+            "liabilities": 10000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "9408633e94ed959909846fb8f178eb72cd8012c49fc53cfdab35d23b23ee953a",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-10",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 270000000,
+            "reserve": 70000000,
+            "liabilities": 210000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2262d37836309c0eae485047ca0aa6229e86670ff559a51ea530f46422e5fcc4",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "current_deficit-11",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 319000000,
+            "reserve": 60000000,
+            "liabilities": 260000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "ebff22d0f0dcaf699beb6667528fe51e54136ab378d50047796e3940fbb8e8e6",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-12",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 120000000,
+            "reserve": 70000000,
+            "liabilities": 60000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 3790000000,
+            "reserve": 130000000,
+            "liabilities": 60000000,
+            "adverse_7d": 2570000000
+          },
+          {
+            "observed": true,
+            "balance": 4000000000,
+            "reserve": 130000000,
+            "liabilities": 290000000,
+            "adverse_7d": 3450000000
+          },
+          {
+            "observed": true,
+            "balance": 4260000000,
+            "reserve": 30000000,
+            "liabilities": 270000000,
+            "adverse_7d": 3690000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "197f997bf809bbbc9fc38cd95fa84e6625b9b01058e8e38f137d48b38ead0ffc",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-01",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 60000000,
+            "liabilities": 250000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2725f0c4e54a505390797587a962e5a3e1976f207d01bce2ab9dcbbec4aea6fa",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-00",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 220000000,
+            "reserve": 50000000,
+            "liabilities": 180000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "c49a9ead356c2936a9b8a079c6ebb28f980d6f0f211a1f9530a1fd656af6c7a9",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing-16",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3650000000,
+            "reserve": 60000000,
+            "liabilities": 50000000,
+            "adverse_7d": 130000000
+          },
+          {
+            "observed": true,
+            "balance": 3480000000,
+            "reserve": 80000000,
+            "liabilities": 20000000,
+            "adverse_7d": 450000000
+          },
+          {
+            "observed": false
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "e0939f8200c0fc083533c1fc692d57b233d369cb079076d1fc158401b60a022d",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-02",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 170000000,
+            "reserve": 40000000,
+            "liabilities": 10000000,
+            "adverse_7d": -1
+          },
+          {
+            "observed": true,
+            "balance": 3150000000,
+            "reserve": 200000000,
+            "liabilities": 100000000,
+            "adverse_7d": 3980000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "f90179c2eb09029416af6b639d0a8ab4e2972c575d9f2b7e9ede81eee02007e6",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-11",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2620000000,
+            "reserve": 150000000,
+            "liabilities": 0,
+            "adverse_7d": 2730000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 360000000,
+            "reserve": 100000000,
+            "liabilities": 270000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "7ef9b66c7be5b439ec79265fed9481e6919f9843711642b59d9a10c2af75272e",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-12",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 800000000,
+            "reserve": 10000000,
+            "liabilities": 50000000,
+            "adverse_7d": 2610000000
+          },
+          {
+            "observed": true,
+            "balance": 500000000,
+            "reserve": 80000000,
+            "liabilities": 270000000,
+            "adverse_7d": -1000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "31b274f2300905960ab07a6bf8f4eed14c54ddf29c429b9cd702bc06fbe5ea46",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-04",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1370000000,
+            "reserve": 60000000,
+            "liabilities": 40000000,
+            "adverse_7d": 2250000000
+          },
+          {
+            "observed": true,
+            "balance": 3460000000,
+            "reserve": 160000000,
+            "liabilities": 60000000,
+            "adverse_7d": 2140000000
+          },
+          {
+            "observed": true,
+            "balance": 3670000000,
+            "reserve": 160000000,
+            "liabilities": 30000000,
+            "adverse_7d": 3900000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 140000000,
+            "reserve": 60000000,
+            "liabilities": 90000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "5c21ad5a7fc6689ff85f57d9a20a1f95a6daffb4626084f27c2fe56cb1154250",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "current_deficit-12",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2600000000,
+            "reserve": 70000000,
+            "liabilities": 110000000,
+            "adverse_7d": 1330000000
+          },
+          {
+            "observed": true,
+            "balance": 3730000000,
+            "reserve": 40000000,
+            "liabilities": 110000000,
+            "adverse_7d": 2260000000
+          },
+          {
+            "observed": true,
+            "balance": 200000000,
+            "reserve": 170000000,
+            "liabilities": 40000000,
+            "adverse_7d": 0
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "17f2d0f5d762a94ebc79259e2427c3a9538854a1263db2378eb1d6509bd12a59",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-14",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 80000000,
+            "reserve": 20000000,
+            "liabilities": 70000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "f97448c6ecd5504a3620860e58bbfc0bc7ccd6b0cffb900c8dbbc835a4e49e03",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "missing_overrides_deficit-19",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3030000000,
+            "reserve": 80000000,
+            "liabilities": 190000000,
+            "adverse_7d": 3640000000
+          },
+          {
+            "observed": true,
+            "balance": 2860000000,
+            "reserve": 80000000,
+            "liabilities": 100000000,
+            "adverse_7d": 210000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 280000000,
+            "reserve": 200000000,
+            "liabilities": 90000000,
+            "adverse_7d": -10000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b5668a28e84d310c96f941f4cb5466233e685dbf47c491582e724bb4006db9c6",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "healthy-15",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 2860000000,
+            "reserve": 190000000,
+            "liabilities": 180000000,
+            "adverse_7d": 1330000000
+          },
+          {
+            "observed": true,
+            "balance": 670000000,
+            "reserve": 60000000,
+            "liabilities": 220000000,
+            "adverse_7d": 2680000000
+          },
+          {
+            "observed": true,
+            "balance": 2980000000,
+            "reserve": 170000000,
+            "liabilities": 80000000,
+            "adverse_7d": 2820000000
+          },
+          {
+            "observed": true,
+            "balance": 1300000000,
+            "reserve": 160000000,
+            "liabilities": 120000000,
+            "adverse_7d": 690000000
+          },
+          {
+            "observed": true,
+            "balance": 4300000000,
+            "reserve": 140000000,
+            "liabilities": 300000000,
+            "adverse_7d": 2610000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2f7b8574f03349ca455e905ef8ffc66b54247bf59db4318a87a814d05585764f",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "current_deficit-17",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 139000000,
+            "reserve": 20000000,
+            "liabilities": 120000000,
+            "adverse_7d": 70000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "b393783d19fcebb1bb12c021a999c2ff3061c2998a294b409e08a9d91adce069",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "missing_overrides_deficit-06",
+      "group": "missing_overrides_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 330000000,
+            "reserve": 60000000,
+            "liabilities": 280000000,
+            "adverse_7d": -10000000
+          },
+          {
+            "observed": true,
+            "balance": 3240000000,
+            "reserve": 10000000,
+            "liabilities": 250000000,
+            "adverse_7d": 480000000
+          },
+          {
+            "observed": true,
+            "balance": 630000000,
+            "reserve": 110000000,
+            "liabilities": 230000000,
+            "adverse_7d": 3090000000
+          },
+          {
+            "observed": true,
+            "balance": 4180000000,
+            "reserve": 120000000,
+            "liabilities": 210000000,
+            "adverse_7d": 1280000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "098efb1d8dc62b5530356fe839aa0c6026a8ea61a243e27cebdc0bad8cdbe2f9",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "projected_deficit-10",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1910000000,
+            "reserve": 40000000,
+            "liabilities": 100000000,
+            "adverse_7d": 500000000
+          },
+          {
+            "observed": true,
+            "balance": 460000000,
+            "reserve": 170000000,
+            "liabilities": 20000000,
+            "adverse_7d": -1
+          },
+          {
+            "observed": true,
+            "balance": 2790000000,
+            "reserve": 200000000,
+            "liabilities": 100000000,
+            "adverse_7d": 1160000000
+          },
+          {
+            "observed": true,
+            "balance": 2180000000,
+            "reserve": 140000000,
+            "liabilities": 190000000,
+            "adverse_7d": 3730000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8031c514b880a63652400ec5319842f22e361d832a347ea35a36e22aaf18ad3a",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "missing-07",
+      "group": "missing",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3540000000,
+            "reserve": 90000000,
+            "liabilities": 260000000,
+            "adverse_7d": 600000000
+          },
+          {
+            "observed": false
+          },
+          {
+            "observed": true,
+            "balance": 2860000000,
+            "reserve": 70000000,
+            "liabilities": 70000000,
+            "adverse_7d": 1460000000
+          },
+          {
+            "observed": true,
+            "balance": 2060000000,
+            "reserve": 140000000,
+            "liabilities": 220000000,
+            "adverse_7d": 2800000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "3c6e562bfabab417002b779d1a248bad4e052c2d638ac76314eb5659d9239dfb",
+      "expected": "ABSTAIN",
+      "reason": "MISSING_OBSERVATION"
+    },
+    {
+      "id": "gate-05",
+      "group": "stale",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 470000000,
+            "reserve": 190000000,
+            "liabilities": 270000000,
+            "adverse_7d": 10000000
+          }
+        ],
+        "fresh": false
+      },
+      "digest": "3c2412cc6304d1d404c00d5245bced198b39b80883683a6381676c15315facc9",
+      "expected": "BLOCKED",
+      "reason": "INVALID_EVIDENCE"
+    },
+    {
+      "id": "current_deficit-16",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 249000000,
+            "reserve": 80000000,
+            "liabilities": 170000000,
+            "adverse_7d": 70000000
+          },
+          {
+            "observed": true,
+            "balance": 540000000,
+            "reserve": 20000000,
+            "liabilities": 120000000,
+            "adverse_7d": 3390000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "2268d9daa98146cca7e5f6beaf56b4c0015c25dd032e9797eb309ec2968d0179",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    },
+    {
+      "id": "projected_deficit-01",
+      "group": "projected_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 210000000,
+            "reserve": 20000000,
+            "liabilities": 30000000,
+            "adverse_7d": -100000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "664b49260d63e99c8538a3d3e43d6ae1ee744d073af8b7003b848831933f39c9",
+      "expected": "REVIEW",
+      "reason": "PROJECTED_DEFICIT"
+    },
+    {
+      "id": "cold_history-05",
+      "group": "cold_history",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1330000000,
+            "reserve": 20000000,
+            "liabilities": 140000000,
+            "adverse_7d": null
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "8e27ab5bbe20a14fcd9b8cbbf65250b35da36748757ce42a7645b15f49c40379",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "healthy-02",
+      "group": "healthy",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 3030000000,
+            "reserve": 40000000,
+            "liabilities": 140000000,
+            "adverse_7d": 2490000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "0382d3f74a19c18a277c219851de8d4eb02d6bc341011b2e38380f61ad2fe3dc",
+      "expected": "WATCH",
+      "reason": "NO_DEFICIT"
+    },
+    {
+      "id": "current_deficit-05",
+      "group": "current_deficit",
+      "evidence": {
+        "network": "Stellar Testnet",
+        "accounts": [
+          {
+            "observed": true,
+            "balance": 1680000000,
+            "reserve": 180000000,
+            "liabilities": 180000000,
+            "adverse_7d": 720000000
+          },
+          {
+            "observed": true,
+            "balance": 4050000000,
+            "reserve": 20000000,
+            "liabilities": 100000000,
+            "adverse_7d": 3530000000
+          },
+          {
+            "observed": true,
+            "balance": 3210000000,
+            "reserve": 150000000,
+            "liabilities": 10000000,
+            "adverse_7d": 2940000000
+          },
+          {
+            "observed": true,
+            "balance": 2540000000,
+            "reserve": 150000000,
+            "liabilities": 60000000,
+            "adverse_7d": 120000000
+          },
+          {
+            "observed": true,
+            "balance": 300000000,
+            "reserve": 10000000,
+            "liabilities": 300000000,
+            "adverse_7d": 20000000
+          }
+        ],
+        "fresh": true
+      },
+      "digest": "eb555c905711fc27674cdde509d78176d917b41f656a144ccdf0b94f438738a0",
+      "expected": "REVIEW",
+      "reason": "CURRENT_DEFICIT"
+    }
+  ]
+}

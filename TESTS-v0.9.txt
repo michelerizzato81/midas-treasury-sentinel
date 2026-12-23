@@ -1,0 +1,28 @@
+127.0.0.1 - - [23/Dec/2026 15:06:50] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:51] "GET /jury HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:52] "GET /api/monitor HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:52] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 15:06:52] "GET /memory.py HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 15:06:52] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 15:06:52] "GET /../state.db HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 15:06:52] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 15:06:52] "GET /CONTROLLED_TESTNET.json HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 15:06:52] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 15:06:52] "GET /api/payment?url=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 15:06:53] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 15:06:53] "GET /api/portfolio?address=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 15:06:54] "GET /api/payment HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:54] "GET /api/portfolio HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 15:06:55] "GET /wallet HTTP/1.1" 200 -
+----------------------------------------------------------------------
+Ran 132 tests in 8.162s
+
+OK
+PASS: unsigned review draft controls, exact digest and no submitted/signed flags (mock DOM).
+PASS: portfolio observation, native units, no valuation, stale content removed (mock DOM).
+PASS: jury case navigation, evidence veto, deterministic result, local JSON export (mock DOM).
+
+Verified Testnet wallet rehearsal: Pending -> Approved -> Revoked; signature and approval receipt hash matched.
+New wallet registry Wasm build passed and digest c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388.
+10 benchmark tests rerun after optional waiting mode.

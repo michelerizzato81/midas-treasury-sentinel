@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.9
+
+See [strong-model benchmark and wallet commissioning](README-v0.9.md) and [human Testnet wallet setup](WALLET-TESTNET.md). Historical milestones follow.
+
 # MIDAS – Stellar Treasury Sentinel v0.8
 
 See [independent AI council and jury demo](README-v0.8.md) and [3-minute jury walkthrough](JURY-DEMO.md). Historical milestones follow.

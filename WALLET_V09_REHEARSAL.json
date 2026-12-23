@@ -1,0 +1,155 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "scope": "Testnet attestation only; no token transfer. Disposable automated external signing rehearsal, not a human wallet.",
+  "operator": "GCHGELG6RMARZ3J36AOIVHOST7KSXGQDGR7BDWBYFR2X6SWFAWGDPPON",
+  "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+  "wasm_sha256": "c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388",
+  "transactions": {
+    "upload": {
+      "hash": "970a6b5c83579130c4f00d33a55abb295d19157d49e3e4faadcbfcd871d76346",
+      "fee_stroops": 22146375,
+      "status": "SUCCESS",
+      "ledger": 6402904
+    },
+    "deploy": {
+      "hash": "89ebcceea35ccdd9933f539d2e4147b3106753add0ea7bfcd5ca8147bb9541e8",
+      "fee_stroops": 85867,
+      "status": "SUCCESS",
+      "ledger": 6402905
+    },
+    "propose": {
+      "hash": "c4e644f52de99fd4a4bf0a054184fea5369e08d2488cf6441643f980c5ae58ab",
+      "fee_stroops": 70467,
+      "status": "SUCCESS",
+      "ledger": 6402906
+    },
+    "approve": {
+      "hash": "ef751390aafe8b3111ea1b470275520155e6fb8f957bed52f669aede293d97fc",
+      "fee_stroops": 9061,
+      "status": "SUCCESS",
+      "ledger": 6402908
+    },
+    "revoke": {
+      "hash": "549d8d9485d1e4051edbadf46c1787de1b97eefef22af13cd7bda927e0249e12",
+      "fee_stroops": 9061,
+      "status": "SUCCESS",
+      "ledger": 6402909
+    }
+  },
+  "human_signed": false,
+  "contract_id": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+  "agent_bundle": {
+    "body": {
+      "schema": "MIDAS_REVIEW_V1",
+      "target_network": "Test SDF Network ; September 2015",
+      "contract": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+      "recipient": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+      "amount_stroops": 5000000,
+      "chain_ledger_at_review": 6402905,
+      "expiry_ledger": 6410105,
+      "source_mode": "SYNTHETIC",
+      "policy": {
+        "XLM": "10"
+      },
+      "evidence": {
+        "mode": "SYNTHETIC",
+        "ledger": 101,
+        "observed_at": "2026-12-23T15:03:06.862296+00:00",
+        "complete": true,
+        "balances": {
+          "XLM": "9.5"
+        },
+        "reconciliation": {
+          "source_complete": true,
+          "invoices": [],
+          "alerts": []
+        }
+      },
+      "report": {
+        "mode": "SYNTHETIC",
+        "decision": "INVESTIGATE",
+        "at": "2026-12-23T15:03:06.862296+00:00",
+        "ledger": 101,
+        "source_digest": "3109e4c3ccca9d15417feeadd8bdc988dec87b6b57fcad204a7447bf6994d776",
+        "previous_report_digest": null,
+        "evidence_issues": [],
+        "events": [
+          {
+            "id": "reserve:XLM",
+            "state": "OPENED",
+            "code": "RESERVE_BELOW_POLICY",
+            "asset": "XLM",
+            "observed": "9.5",
+            "threshold": "10",
+            "shortfall": "0.5",
+            "proposal": "REVIEW_RESERVE_POLICY"
+          }
+        ],
+        "proposals": [
+          {
+            "incident_id": "reserve:XLM",
+            "action": "REVIEW_RESERVE_POLICY",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "execution": "DISABLED"
+          }
+        ],
+        "execution": "DISABLED"
+      },
+      "proposal": {
+        "incident_id": "reserve:XLM",
+        "action": "REVIEW_RESERVE_POLICY",
+        "status": "HUMAN_REVIEW_REQUIRED",
+        "execution": "DISABLED"
+      },
+      "purpose": "REVIEW_ATTESTATION_ONLY_NO_PAYMENT"
+    },
+    "commitment_sha256": "569cbb8eafcc6376a70e058bcf1d511968f5fac048b57d10548a96dea2f43819"
+  },
+  "pending": {
+    "state": "Pending",
+    "ledger": 6402906,
+    "wasm_sha256": "c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388",
+    "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+    "contract": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+    "expiry": 6410105
+  },
+  "external_signature": {
+    "signature_verified": true,
+    "hash": "ef751390aafe8b3111ea1b470275520155e6fb8f957bed52f669aede293d97fc",
+    "submitted": false,
+    "scope": "Cryptographic verification only; not a current authorization or network confirmation."
+  },
+  "unsigned_package": {
+    "network": "Test SDF Network ; September 2015",
+    "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+    "commitment_sha256": "569cbb8eafcc6376a70e058bcf1d511968f5fac048b57d10548a96dea2f43819",
+    "unsigned_xdr": "AAAAAgAAAABTbDI02v9RTQVEhaX538MyNvlO9RitEycvGFkAU53vLAAAI2UAYbNXAAAAAQAAAAEAAAAAAAAAAAAAAABrK+MoAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABD0rWE5tItlmhORHvDUhrCjfA0UUkJRzok1avynIiWjEAAAAHYXBwcm92ZQAAAAABAAAABQAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAQ9K1hObSLZZoTkR7w1Iawo3wNFFJCUc6JNWr8pyIloxAAAAB2FwcHJvdmUAAAAAAQAAAAUAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAHwnbHYU1H6OkdNJ2TJvp0SYEhyqYBsqaHKkCXPuPvA4gAAAABAAAABgAAAAEPStYTm0i2WaE5Ee8NSGsKN8DRRSQlHOiTVq/KciJaMQAAABQAAAABAAn/wQAAAAAAAAJkAAAAAAAAH30AAAAA",
+    "transaction_hash": "ef751390aafe8b3111ea1b470275520155e6fb8f957bed52f669aede293d97fc",
+    "state_observed": {
+      "state": "Pending",
+      "ledger": 6402906,
+      "wasm_sha256": "c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388",
+      "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+      "contract": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+      "expiry": 6410105
+    },
+    "scope": "Unsigned Testnet approval only. Sign externally. This tool does not submit."
+  },
+  "approved": {
+    "state": "Approved",
+    "ledger": 6402908,
+    "wasm_sha256": "c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388",
+    "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+    "contract": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+    "expiry": 6410105
+  },
+  "revoked": {
+    "state": "Revoked",
+    "ledger": 6402909,
+    "wasm_sha256": "c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388",
+    "reviewer": "GBJWYMRU3L7VCTIFISC2L6O7YMZDN6KO6UMK2EZHF4MFSACTTXXSZ7OA",
+    "contract": "CAHUVVQTTNELMWNBHEI66DKINMFDPQGRIUSCKHHISNLK7STSEJNDCHDJ",
+    "expiry": 6410105
+  },
+  "completed_at": "2026-12-23T15:03:25.203893+00:00"
+}

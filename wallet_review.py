@@ -6,6 +6,7 @@ from stellar_sdk.soroban_rpc import AuthMode
 from review_bridge import verify_bundle,verify_chain
 NET=Network.TESTNET_NETWORK_PASSPHRASE
 WASM='ab5769e8b6fdc28587ec281815407968ca93ffae9102709f4e05af4da89bc3ab'
+WALLET_REGISTRY_WASM='c276c7614d47e8e91d349d9326fa74498121caa601b2a6872a40973ee3ef0388'
 MAX_FEE=1_000_000  # 0.1 faucet XLM
 RPC='https://soroban-testnet.stellar.org'
 SOURCE_AUTH=xdr.SorobanCredentialsType.SOROBAN_CREDENTIALS_SOURCE_ACCOUNT
@@ -17,12 +18,12 @@ def inspect_registry(rpc,bundle,reviewer):
     res=rpc.get_ledger_entries([key])
     if not res.entries or len(res.entries)!=1:raise ValueError('registry unavailable')
     inst=xdr.LedgerEntryData.from_xdr(res.entries[0].xdr).contract_data.val.instance
-    if not inst or not inst.executable.wasm_hash or inst.executable.wasm_hash.hash.hex()!=WASM:raise ValueError('unrecognized registry Wasm')
+    if not inst or not inst.executable.wasm_hash or inst.executable.wasm_hash.hash.hex() not in (WASM,WALLET_REGISTRY_WASM):raise ValueError('unrecognized registry Wasm')
     fields={tuple(scval.to_native(e.key)):scval.to_native(e.val) for e in inst.storage.sc_map}
     if fields[('Reviewer',)].address!=reviewer or fields[('Operator',)].address==reviewer:raise ValueError('not the separate registered reviewer')
     p=fields[('Proposal',0)]
     verify_chain(bundle,{'contract_id':b['contract'],'recipient':p['recipient'].address,'proposal_stroops':p['stroops'],'expires':p['expires'],'evidence_digest':p['evidence'].hex()})
-    return {'state':p['state'][0],'ledger':res.latest_ledger,'wasm_sha256':WASM,'reviewer':reviewer,'contract':b['contract'],'expiry':p['expires']}
+    return {'state':p['state'][0],'ledger':res.latest_ledger,'wasm_sha256':inst.executable.wasm_hash.hash.hex(),'reviewer':reviewer,'contract':b['contract'],'expiry':p['expires']}
 
 def check_intent(tx,bundle,reviewer,now=None):
     verify_bundle(bundle);b=bundle['body'];t=tx.transaction
