@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.5
+
+See [v0.5 evidence-bound review and scenario lab](README-v0.5.md). Historical verified milestones follow.
+
 # MIDAS – Stellar Treasury Sentinel v0.4
 
 See [v0.4 human-review contract and private demo](README-v0.4.md). The verified v0.3 milestone remains below.

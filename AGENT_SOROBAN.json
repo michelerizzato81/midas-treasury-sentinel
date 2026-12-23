@@ -1,0 +1,135 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "started_at": "2026-12-23T14:32:07.609759+00:00",
+  "wasm_sha256": "ab5769e8b6fdc28587ec281815407968ca93ffae9102709f4e05af4da89bc3ab",
+  "operator": "GANINEQXB5QU4BNXZ7CMYUU4NTNL2776ZMP424RDBKCX5XH45RJD7LYL",
+  "reviewer": "GDW3OCHI3ENFLCURKSL6N6GSF5GSCKO4PMISGRWQJICBXNYJE7FFRMXL",
+  "transactions": {
+    "prior_upload": {
+      "hash": "d64305d8664812fbae3396d0f9a860d2f5b16abf5353a8056ec88e9a4147daa7",
+      "status": "SUCCESS",
+      "fee_stroops": 21467839,
+      "ledger": 6402464
+    },
+    "deploy": {
+      "hash": "de2976b758668853a57a14448c46cea2fd37c2c95f9544fc5acdf2aed04bc099",
+      "status": "SUCCESS",
+      "fee_stroops": 298410,
+      "ledger": 6402538
+    },
+    "propose": {
+      "hash": "7d8fca5270e791d206c75c7244f0122f119a0839ae0a81b0aa843349cd376477",
+      "status": "SUCCESS",
+      "fee_stroops": 68832,
+      "ledger": 6402539
+    },
+    "approve": {
+      "hash": "eda5cc362d51b2d4effa19eb0dbbd4250ba57adef3b072daea9e42506df304c9",
+      "status": "SUCCESS",
+      "fee_stroops": 9061,
+      "ledger": 6402540
+    },
+    "revoke": {
+      "hash": "9874754060f6b3b5737afd0cd0171ceff6adc7e5964e40338f4a21e68a6abb21",
+      "status": "SUCCESS",
+      "fee_stroops": 9061,
+      "ledger": 6402541
+    }
+  },
+  "checks": {
+    "pending_inactive": true,
+    "operator_cannot_approve": {
+      "passed": true,
+      "mode": "enforcing authorization simulation",
+      "error": "HostError: Error(Auth, InvalidAction)"
+    },
+    "operator_cannot_revoke": {
+      "passed": true,
+      "mode": "enforcing authorization simulation",
+      "error": "HostError: Error(Auth, InvalidAction)"
+    },
+    "over_cap": {
+      "passed": true,
+      "mode": "recording simulation to reach policy condition",
+      "error": "HostError: Error(WasmVm, InvalidAction)"
+    },
+    "reviewer_approval_active": true,
+    "duplicate_approval": {
+      "passed": true,
+      "mode": "recording simulation to reach policy condition",
+      "error": "HostError: Error(WasmVm, InvalidAction)"
+    },
+    "revoked_inactive": true
+  },
+  "scope": "Disposable Testnet accounts only; no token transfers. Negative cases use enforcing auth or recording policy RPC simulations as individually labeled; not submitted transactions. Agent bridge uses synthetic XLM reserve evidence; reviewer signing is automated solely for this disposable test harness, not a human action.",
+  "contract_id": "CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM",
+  "agent_bundle": {
+    "body": {
+      "schema": "MIDAS_REVIEW_V1",
+      "target_network": "Test SDF Network ; September 2015",
+      "contract": "CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM",
+      "recipient": "GDW3OCHI3ENFLCURKSL6N6GSF5GSCKO4PMISGRWQJICBXNYJE7FFRMXL",
+      "amount_stroops": 5000000,
+      "chain_ledger_at_review": 6402538,
+      "expiry_ledger": 6403538,
+      "source_mode": "SYNTHETIC",
+      "policy": {
+        "XLM": "10"
+      },
+      "evidence": {
+        "mode": "SYNTHETIC",
+        "ledger": 101,
+        "observed_at": "2026-12-23T14:32:30.138066+00:00",
+        "complete": true,
+        "balances": {
+          "XLM": "9.5"
+        },
+        "reconciliation": {
+          "source_complete": true,
+          "invoices": [],
+          "alerts": []
+        }
+      },
+      "report": {
+        "mode": "SYNTHETIC",
+        "decision": "INVESTIGATE",
+        "at": "2026-12-23T14:32:30.138066+00:00",
+        "ledger": 101,
+        "source_digest": "ff45be46cc1094077dcf465cfa50ba97827579e18375b3ddaec89203866063a5",
+        "previous_report_digest": null,
+        "evidence_issues": [],
+        "events": [
+          {
+            "id": "reserve:XLM",
+            "state": "OPENED",
+            "code": "RESERVE_BELOW_POLICY",
+            "asset": "XLM",
+            "observed": "9.5",
+            "threshold": "10",
+            "shortfall": "0.5",
+            "proposal": "REVIEW_RESERVE_POLICY"
+          }
+        ],
+        "proposals": [
+          {
+            "incident_id": "reserve:XLM",
+            "action": "REVIEW_RESERVE_POLICY",
+            "status": "HUMAN_REVIEW_REQUIRED",
+            "execution": "DISABLED"
+          }
+        ],
+        "execution": "DISABLED"
+      },
+      "proposal": {
+        "incident_id": "reserve:XLM",
+        "action": "REVIEW_RESERVE_POLICY",
+        "status": "HUMAN_REVIEW_REQUIRED",
+        "execution": "DISABLED"
+      },
+      "purpose": "REVIEW_ATTESTATION_ONLY_NO_PAYMENT"
+    },
+    "commitment_sha256": "55ebfe913bab66c8fadb3b0322b3f4cd2d03d7edd6cbf6e90b00be754b4fdfdd"
+  },
+  "completed_at": "2026-12-23T14:32:46.378764+00:00"
+}

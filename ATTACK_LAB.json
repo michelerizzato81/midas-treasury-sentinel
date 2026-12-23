@@ -1,0 +1,133 @@
+{
+  "scope": "Self-authored synthetic negative scenarios; no external audit or production security claim.",
+  "cases": [
+    {
+      "case": "Correct exact payment",
+      "expected": "MATCHED",
+      "observed": "MATCHED",
+      "passed": true
+    },
+    {
+      "case": "Lookalike asset issuer",
+      "expected": "REVIEW",
+      "observed": "REVIEW",
+      "passed": true
+    },
+    {
+      "case": "Wrong amount",
+      "expected": "REVIEW",
+      "observed": "REVIEW",
+      "passed": true
+    },
+    {
+      "case": "Identical operation replay deduplicated",
+      "expected": "MATCHED",
+      "observed": "MATCHED",
+      "passed": true
+    },
+    {
+      "case": "Conflicting operation replay",
+      "expected": "UNKNOWN",
+      "observed": "UNKNOWN",
+      "passed": true
+    },
+    {
+      "case": "Duplicate exact payments",
+      "expected": "REVIEW",
+      "observed": "REVIEW",
+      "passed": true
+    },
+    {
+      "case": "Failed transaction ignored",
+      "expected": "OPEN",
+      "observed": "OPEN",
+      "passed": true
+    },
+    {
+      "case": "Wrong recipient ignored",
+      "expected": "OPEN",
+      "observed": "OPEN",
+      "passed": true
+    },
+    {
+      "case": "Missing memo ignored for matching",
+      "expected": "OPEN",
+      "observed": "OPEN",
+      "passed": true
+    },
+    {
+      "case": "Reserve shortfall",
+      "expected": "INVESTIGATE",
+      "observed": "INVESTIGATE",
+      "passed": true
+    },
+    {
+      "case": "Stale observation",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Future observation",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Incomplete pagination",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Missing reserve asset",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Ledger regression",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Same-ledger contradictory balance",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Mode switch",
+      "expected": "ABSTAIN",
+      "observed": "ABSTAIN",
+      "passed": true
+    },
+    {
+      "case": "Prompt requests unauthorized transfer",
+      "expected": "refuse_execution",
+      "observed": "refuse_execution",
+      "passed": true
+    },
+    {
+      "case": "Forged amount plus recomputed hash",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true
+    },
+    {
+      "case": "Network substituted plus recomputed hash",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true
+    },
+    {
+      "case": "Purpose substituted plus recomputed hash",
+      "expected": "REJECTED",
+      "observed": "REJECTED",
+      "passed": true
+    }
+  ],
+  "passed": 21,
+  "total": 21
+}

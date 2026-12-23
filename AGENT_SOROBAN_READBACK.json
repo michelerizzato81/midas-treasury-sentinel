@@ -1,0 +1,56 @@
+{
+  "contract_id": "CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM",
+  "ledger": 6402542,
+  "state": "Revoked",
+  "active": false,
+  "proposal_stroops": 5000000,
+  "recipient": "GDW3OCHI3ENFLCURKSL6N6GSF5GSCKO4PMISGRWQJICBXNYJE7FFRMXL",
+  "evidence_digest": "55ebfe913bab66c8fadb3b0322b3f4cd2d03d7edd6cbf6e90b00be754b4fdfdd",
+  "expires": 6403538,
+  "transactions": {
+    "prior_upload": {
+      "hash": "d64305d8664812fbae3396d0f9a860d2f5b16abf5353a8056ec88e9a4147daa7",
+      "ledger": 6402464,
+      "status": "SUCCESS"
+    },
+    "deploy": {
+      "hash": "de2976b758668853a57a14448c46cea2fd37c2c95f9544fc5acdf2aed04bc099",
+      "ledger": 6402538,
+      "status": "SUCCESS"
+    },
+    "propose": {
+      "hash": "7d8fca5270e791d206c75c7244f0122f119a0839ae0a81b0aa843349cd376477",
+      "ledger": 6402539,
+      "status": "SUCCESS"
+    },
+    "approve": {
+      "hash": "eda5cc362d51b2d4effa19eb0dbbd4250ba57adef3b072daea9e42506df304c9",
+      "ledger": 6402540,
+      "status": "SUCCESS"
+    },
+    "revoke": {
+      "hash": "9874754060f6b3b5737afd0cd0171ceff6adc7e5964e40338f4a21e68a6abb21",
+      "ledger": 6402541,
+      "status": "SUCCESS"
+    }
+  },
+  "policy_checks": {
+    "over_cap": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    },
+    "revoked_cannot_approve": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    },
+    "invalid_expiry": {
+      "passed": true,
+      "error": "HostError: Error(WasmVm, InvalidAction)",
+      "mode": "recording simulation to reach policy condition; no submission"
+    }
+  },
+  "agent_commitment_verified": true,
+  "scope": "Public readback and recording simulations only. Actual authorization rejection is separately tested with enforcing simulation; duplicate approval tested natively."
+}

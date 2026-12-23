@@ -10,7 +10,7 @@ NET=Network.TESTNET_NETWORK_PASSPHRASE
 FEE_CAP=100_000_000  # 10 faucet Testnet XLM per non-upload transaction
 UPLOAD_CAP=1_000_000_000  # 100 faucet Testnet XLM, bounded Wasm storage fee
 
-def run(wasm_path, output, existing_upload=None):
+def run(wasm_path, output, existing_upload=None, agent_bridge=False):
     if not __debug__: raise RuntimeError('Assertions required')
     output=Path(output)
     if output.exists(): raise FileExistsError('Refusing to overwrite previous deployment evidence')
@@ -19,7 +19,7 @@ def run(wasm_path, output, existing_upload=None):
     wasm=Path(wasm_path).read_bytes()
     if wasm[:4]!=b'\0asm':raise ValueError('not Wasm')
     operator,reviewer=Keypair.random(),Keypair.random()
-    report={'network':NET,'rpc':RPC,'started_at':dt.datetime.now(dt.timezone.utc).isoformat(),'wasm_sha256':hashlib.sha256(wasm).hexdigest(),'operator':operator.public_key,'reviewer':reviewer.public_key,'transactions':{},'checks':{},'scope':'Disposable Testnet accounts only; no token transfers. Negative cases are enforcing RPC simulations, not submitted transactions.'}
+    report={'network':NET,'rpc':RPC,'started_at':dt.datetime.now(dt.timezone.utc).isoformat(),'wasm_sha256':hashlib.sha256(wasm).hexdigest(),'operator':operator.public_key,'reviewer':reviewer.public_key,'transactions':{},'checks':{},'scope':'Disposable Testnet accounts only; no token transfers. Negative cases use enforcing auth or recording policy RPC simulations as individually labeled; not submitted transactions.'}
     def save():
         temp=output.with_suffix('.tmp')
         temp.write_text(json.dumps(report,indent=2)+'\n')
@@ -96,14 +96,21 @@ def run(wasm_path, output, existing_upload=None):
     deployed=submit('deploy',builder(operator).append_create_contract_op(uploaded,operator.public_key,constructor_args=[scval.to_address(operator.public_key),scval.to_address(reviewer.public_key),scval.to_int128(cap)]).build(),operator,(reviewer,operator))
     contract=deployed.address
     report['contract_id']=contract;save()
-    expiry=rpc.get_latest_ledger().sequence+1000
+    chain_ledger=rpc.get_latest_ledger().sequence
+    expiry=chain_ledger+1000
     evidence=hashlib.sha256(b'MIDAS controlled testnet approval demonstration').digest()
-    args=[scval.to_bytes(evidence),scval.to_address(reviewer.public_key),scval.to_int128(5_000_000),scval.to_uint32(expiry)]
+    proposed_amount=5_000_000
+    if agent_bridge:
+        from review_bridge import sample,build_bundle,verify_bundle
+        fixture=sample(); bundle=build_bundle(fixture,fixture['observed_at'],contract,reviewer.public_key,chain_ledger,expiry)
+        evidence=bytes.fromhex(verify_bundle(bundle)); proposed_amount=bundle['body']['amount_stroops']
+        report['agent_bundle']=bundle; report['scope']+=' Agent bridge uses synthetic XLM reserve evidence; reviewer signing is automated solely for this disposable test harness, not a human action.';save()
+    args=[scval.to_bytes(evidence),scval.to_address(reviewer.public_key),scval.to_int128(proposed_amount),scval.to_uint32(expiry)]
     proposal=submit('propose',invoke(operator,'propose',args),operator)
     assert proposal==0
     pid=[scval.to_uint64(proposal)]
     p=read('get',pid)
-    assert p['evidence']==evidence and p['stroops']==5_000_000 and p['recipient'].address==reviewer.public_key and p['expires']==expiry and p['state']==['Pending']
+    assert p['evidence']==evidence and p['stroops']==proposed_amount and p['recipient'].address==reviewer.public_key and p['expires']==expiry and p['state']==['Pending']
     assert read('is_active',pid) is False
     report['checks']['pending_inactive']=True;save()
     reject('operator_cannot_approve',invoke(operator,'approve',pid),True)
@@ -120,4 +127,4 @@ def run(wasm_path, output, existing_upload=None):
     print(json.dumps(report,indent=2),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('wasm');p.add_argument('output');p.add_argument('--existing-upload');a=p.parse_args();run(a.wasm,a.output,a.existing_upload)
+    p=argparse.ArgumentParser();p.add_argument('wasm');p.add_argument('output');p.add_argument('--existing-upload');p.add_argument('--agent-bridge',action='store_true');a=p.parse_args();run(a.wasm,a.output,a.existing_upload,a.agent_bridge)

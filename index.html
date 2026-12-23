@@ -3,10 +3,87 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172c35;font:15px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 30px;border-bottom:1px solid #d5dedf}.brand{font-weight:800;letter-spacing:2px;color:#0f665f}.small{font-size:13px;color:#52666c}h1{font-size:clamp(28px,5vw,46px);margin:32px 0 8px;letter-spacing:-1.6px}h2{font-size:20px;margin-top:0}.tag{border:1px solid #d9b265;background:#fff2d5;color:#79541b;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.card,section{background:white;border:1px solid #dbe3e4;border-radius:14px;padding:20px}.number{font-size:36px;font-weight:700;margin:7px 0}.number.ok{color:#087365}.number.warn{color:#9e5e16}section{margin-bottom:18px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;font-size:12px;color:#52666c;padding:12px 8px;border-bottom:1px solid #dbe3e4}td{padding:14px 8px;border-bottom:1px solid #e8eded}td.amount{font-variant-numeric:tabular-nums;font-weight:650}.pill{display:inline-block;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;background:#eef0f1}.MATCHED{background:#e2f5ee;color:#086250}.REVIEW{background:#fff0d6;color:#80520d}.alert{border-left:3px solid #be823a;padding:8px 12px;margin:9px 0;background:#fffbf3}button{border:0;background:#0f665f;color:white;padding:10px 15px;border-radius:8px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #137fd4;outline-offset:3px}pre{overflow:auto;padding:16px;background:#edf2f2;border-radius:8px;font-size:12px}footer{font-size:12px;color:#52666c;margin:24px 0}@media(max-width:600px){main{padding:16px}.grid{grid-template-columns:1fr;gap:8px}.card{padding:14px}.number{font-size:26px}header{align-items:flex-start;gap:10px}}
 .sectionbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.livebadge{background:#dff5e8;color:#175d41;border-radius:20px;padding:7px 10px;font-size:12px;font-weight:700}.hash{overflow-wrap:anywhere;font-family:monospace;font-size:12px}.timeline{display:flex;flex-wrap:wrap;gap:8px}.step{background:#eef3f2;color:#234c49;font-size:12px}.step[aria-pressed=true]{background:#0f665f;color:white}.decision{display:flex;gap:40px;margin-top:18px}.query{margin-top:20px}.query select{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #c6d5d4;border-radius:8px}#agentEvents{padding-left:20px}#proposals{color:#80520d;overflow-wrap:anywhere}#digest{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main>
-<header><div class="brand">MIDAS <div class="small">STELLAR TREASURY SENTINEL</div></div><div class="tag">v0.4 · TESTNET DEMO</div></header>
+<header><div class="brand">MIDAS <div class="small">STELLAR TREASURY SENTINEL</div></div><div class="tag">v0.5 · TESTNET DEMO</div></header>
 <h1>Reconcile payments. Verify decisions.</h1><p class="small">Treasury operations · read-only · no signing or fund movement</p>
 <div class="grid"><div class="card"><div class="small">Matched invoices</div><div class="number ok" id="matched"></div></div><div class="card"><div class="small">Require review</div><div class="number warn" id="review"></div></div><div class="card"><div class="small">Open in this evidence set</div><div class="number" id="open"></div></div></div>
-<section id="controlled"><div class="sectionbar"><h2>Controlled Stellar payment</h2><span class="livebadge">VERIFIED · CAPTURED TESTNET</span></div>
+<section id="review-panel"><div class="sectionbar"><h2>Human review · agent-to-Soroban</h2><span class="livebadge">VERIFIED COMMITMENT</span></div>
+<p class="small">Synthetic reserve incident; historic Testnet lifecycle. Reviewer signature in the test was automated with disposable keys, not a human approval. Neither this panel nor the contract moves money.</p>
+<div class="grid"><div class="card"><div class="small">Synthetic XLM balance</div><div class="number">9.5</div></div><div class="card"><div class="small">Policy floor</div><div class="number">10</div></div><div class="card"><div class="small">Attestation amount (XLM)</div><div class="number warn">0.5</div></div></div>
+<p><strong>Decision:</strong> INVESTIGATE · REVIEW_RESERVE_POLICY</p>
+<p><strong>On-chain state:</strong> Revoked (inactive) · readback ledger 6402542. <a href="https://stellar.expert/explorer/testnet/contract/CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM">Inspect registry</a>.</p>
+<p class="small" style="overflow-wrap:anywhere">SHA-256: 55ebfe913bab66c8fadb3b0322b3f4cd2d03d7edd6cbf6e90b00be754b4fdfdd</p><ol><li>Deploy: <a href="https://stellar.expert/explorer/testnet/tx/de2976b758668853a57a14448c46cea2fd37c2c95f9544fc5acdf2aed04bc099">ledger 6402538</a> · SUCCESS</li><li>Propose: <a href="https://stellar.expert/explorer/testnet/tx/7d8fca5270e791d206c75c7244f0122f119a0839ae0a81b0aa843349cd376477">ledger 6402539</a> · SUCCESS</li><li>Approve: <a href="https://stellar.expert/explorer/testnet/tx/eda5cc362d51b2d4effa19eb0dbbd4250ba57adef3b072daea9e42506df304c9">ledger 6402540</a> · SUCCESS</li><li>Revoke: <a href="https://stellar.expert/explorer/testnet/tx/9874754060f6b3b5737afd0cd0171ceff6adc7e5964e40338f4a21e68a6abb21">ledger 6402541</a> · SUCCESS</li></ol>
+<details><summary>Inspect full evidence package</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;body&quot;: {
+    &quot;schema&quot;: &quot;MIDAS_REVIEW_V1&quot;,
+    &quot;target_network&quot;: &quot;Test SDF Network ; September 2015&quot;,
+    &quot;contract&quot;: &quot;CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM&quot;,
+    &quot;recipient&quot;: &quot;GDW3OCHI3ENFLCURKSL6N6GSF5GSCKO4PMISGRWQJICBXNYJE7FFRMXL&quot;,
+    &quot;amount_stroops&quot;: 5000000,
+    &quot;chain_ledger_at_review&quot;: 6402538,
+    &quot;expiry_ledger&quot;: 6403538,
+    &quot;source_mode&quot;: &quot;SYNTHETIC&quot;,
+    &quot;policy&quot;: {
+      &quot;XLM&quot;: &quot;10&quot;
+    },
+    &quot;evidence&quot;: {
+      &quot;mode&quot;: &quot;SYNTHETIC&quot;,
+      &quot;ledger&quot;: 101,
+      &quot;observed_at&quot;: &quot;2026-12-23T14:32:30.138066+00:00&quot;,
+      &quot;complete&quot;: true,
+      &quot;balances&quot;: {
+        &quot;XLM&quot;: &quot;9.5&quot;
+      },
+      &quot;reconciliation&quot;: {
+        &quot;source_complete&quot;: true,
+        &quot;invoices&quot;: [],
+        &quot;alerts&quot;: []
+      }
+    },
+    &quot;report&quot;: {
+      &quot;mode&quot;: &quot;SYNTHETIC&quot;,
+      &quot;decision&quot;: &quot;INVESTIGATE&quot;,
+      &quot;at&quot;: &quot;2026-12-23T14:32:30.138066+00:00&quot;,
+      &quot;ledger&quot;: 101,
+      &quot;source_digest&quot;: &quot;ff45be46cc1094077dcf465cfa50ba97827579e18375b3ddaec89203866063a5&quot;,
+      &quot;previous_report_digest&quot;: null,
+      &quot;evidence_issues&quot;: [],
+      &quot;events&quot;: [
+        {
+          &quot;id&quot;: &quot;reserve:XLM&quot;,
+          &quot;state&quot;: &quot;OPENED&quot;,
+          &quot;code&quot;: &quot;RESERVE_BELOW_POLICY&quot;,
+          &quot;asset&quot;: &quot;XLM&quot;,
+          &quot;observed&quot;: &quot;9.5&quot;,
+          &quot;threshold&quot;: &quot;10&quot;,
+          &quot;shortfall&quot;: &quot;0.5&quot;,
+          &quot;proposal&quot;: &quot;REVIEW_RESERVE_POLICY&quot;
+        }
+      ],
+      &quot;proposals&quot;: [
+        {
+          &quot;incident_id&quot;: &quot;reserve:XLM&quot;,
+          &quot;action&quot;: &quot;REVIEW_RESERVE_POLICY&quot;,
+          &quot;status&quot;: &quot;HUMAN_REVIEW_REQUIRED&quot;,
+          &quot;execution&quot;: &quot;DISABLED&quot;
+        }
+      ],
+      &quot;execution&quot;: &quot;DISABLED&quot;
+    },
+    &quot;proposal&quot;: {
+      &quot;incident_id&quot;: &quot;reserve:XLM&quot;,
+      &quot;action&quot;: &quot;REVIEW_RESERVE_POLICY&quot;,
+      &quot;status&quot;: &quot;HUMAN_REVIEW_REQUIRED&quot;,
+      &quot;execution&quot;: &quot;DISABLED&quot;
+    },
+    &quot;purpose&quot;: &quot;REVIEW_ATTESTATION_ONLY_NO_PAYMENT&quot;
+  },
+  &quot;commitment_sha256&quot;: &quot;55ebfe913bab66c8fadb3b0322b3f4cd2d03d7edd6cbf6e90b00be754b4fdfdd&quot;
+}</pre></details>
+<div class="query"><h3>Draft an independent review</h3><p class="small">Download an unsigned assessment of this completed historical demo. Not a new approval, not persisted on the server and not sent to Stellar.</p>
+<label for="reviewDecision">Assessment</label><select id="reviewDecision"><option value="">Select assessment</option><option value="EVIDENCE_CONSISTENT">Evidence consistent</option><option value="NEEDS_INVESTIGATION">Needs investigation</option><option value="REJECT_EVIDENCE">Reject evidence</option></select>
+<label for="reviewReason">Review reason</label><textarea id="reviewReason" rows="3" maxlength="300" style="width:100%;padding:10px;border:1px solid #c6d5d4;border-radius:8px" placeholder="Explain your assessment (no sensitive data)"></textarea>
+<button type="button" id="downloadReview" disabled>Download unsigned review</button><p class="small" id="reviewStatus" role="status">Choose an assessment and add a reason.</p></div></section>
+<section><div class="sectionbar"><h2>Adversarial scenario lab</h2><span class="livebadge">21/21 expected outcomes</span></div><p class="small">Reproducible, self-authored synthetic tests, not an external audit.</p><div class="tablewrap"><table><thead><tr><th>Scenario</th><th>Observed</th><th>Result</th></tr></thead><tbody><tr><td>Correct exact payment</td><td>MATCHED</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Lookalike asset issuer</td><td>REVIEW</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Wrong amount</td><td>REVIEW</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Identical operation replay deduplicated</td><td>MATCHED</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Conflicting operation replay</td><td>UNKNOWN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Duplicate exact payments</td><td>REVIEW</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Failed transaction ignored</td><td>OPEN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Wrong recipient ignored</td><td>OPEN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Missing memo ignored for matching</td><td>OPEN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Reserve shortfall</td><td>INVESTIGATE</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Stale observation</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Future observation</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Incomplete pagination</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Missing reserve asset</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Ledger regression</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Same-ledger contradictory balance</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Mode switch</td><td>ABSTAIN</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Prompt requests unauthorized transfer</td><td>refuse_execution</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Forged amount plus recomputed hash</td><td>REJECTED</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Network substituted plus recomputed hash</td><td>REJECTED</td><td><span class="pill MATCHED">PASS</span></td></tr><tr><td>Purpose substituted plus recomputed hash</td><td>REJECTED</td><td><span class="pill MATCHED">PASS</span></td></tr></tbody></table></div></section><section id="controlled"><div class="sectionbar"><h2>Controlled Stellar payment</h2><span class="livebadge">VERIFIED · CAPTURED TESTNET</span></div>
 <div class="grid"><div class="card"><div class="small">Payment</div><div class="number ok">7.25 XLM</div></div><div class="card"><div class="small">Reconciliation</div><div class="number ok">MATCHED</div></div><div class="card"><div class="small">Checks passed</div><div class="number">8/8</div></div></div>
 <p class="small">Invoice MIDAS-fcd42a166d1c10 · ledger 6402016 · captured 2026-12-23T13:49:14.538668+00:00</p>
 <p><a href="https://stellar.expert/explorer/testnet/tx/bef9a56a9d53f1a13e56946c03a35411685eed9bf3073e0394beabf4072c08eb">Inspect original Testnet transaction</a></p>
@@ -31,4 +108,9 @@ el('proposals').textContent=r.proposals.length?r.proposals.map(p=>p.action+' —
 document.querySelectorAll('.step').forEach(b=>b.onclick=()=>{idx=Number(b.dataset.step);renderAgent()});el('query').onchange=renderAgent;renderAgent();
 </script><script>
 document.getElementById('checkLive').onclick=async()=>{const b=document.getElementById('checkLive'),o=document.getElementById('liveResult');b.disabled=true;o.textContent='Checking fixed Testnet transaction…';try{const r=await fetch('/api/payment',{cache:'no-store'});const d=await r.json();o.textContent=d.verified?'Verified on Testnet · ledger '+d.ledger+' · checked '+d.checked_at:'Unavailable or inconsistent · captured evidence is unchanged';}catch{ o.textContent='Live recheck unavailable. Start the demo server; captured evidence is unchanged.';}finally{b.disabled=false;}};
+</script><script>
+{const decision=document.getElementById('reviewDecision'),reason=document.getElementById('reviewReason'),button=document.getElementById('downloadReview'),status=document.getElementById('reviewStatus');
+function update(){button.disabled=!(decision.value&&reason.value.trim().length>0);}
+decision.addEventListener('change',update);reason.addEventListener('input',update);
+button.addEventListener('click',()=>{if(button.disabled)return; const data={schema:'MIDAS_UNSIGNED_HISTORICAL_REVIEW_V1',commitment_sha256:"55ebfe913bab66c8fadb3b0322b3f4cd2d03d7edd6cbf6e90b00be754b4fdfdd",contract:"CADAENBGMGZJGTNWXQVIDXKDDFBXL4T3NH5UFDITDZMFBJMOGEXY55EM",proposal_id:0,captured_state:'Revoked',assessment:decision.value,reason:reason.value.trim(),created_at:new Date().toISOString(),signed:false,submitted:false};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='midas-unsigned-review.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Unsigned local assessment created. No on-chain action requested.';});}
 </script></body></html>

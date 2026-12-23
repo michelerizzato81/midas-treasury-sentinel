@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const code=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes("getElementById('downloadReview')"));
+assert.ok(code);
+const proof=JSON.parse(fs.readFileSync('AGENT_SOROBAN.json','utf8'));
+const elements={reviewDecision:{value:''},reviewReason:{value:''},downloadReview:{disabled:true},reviewStatus:{}};
+for(const el of Object.values(elements)){el.listeners={};el.addEventListener=(name,fn)=>el.listeners[name]=fn;}
+let downloaded=null,clicked=false;
+const fakeDocument={getElementById:id=>elements[id],createElement:()=>({click(){clicked=true;},remove(){}}),body:{appendChild(){}}};
+vm.runInNewContext(code,{document:fakeDocument,Date,JSON,Blob:class{constructor(parts){downloaded=JSON.parse(parts[0]);}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},setTimeout:f=>f()});
+assert.equal(elements.downloadReview.disabled,true);
+elements.reviewDecision.value='EVIDENCE_CONSISTENT';elements.reviewDecision.listeners.change();
+assert.equal(elements.downloadReview.disabled,true);
+elements.reviewReason.value='Evidence matches captured registry';elements.reviewReason.listeners.input();
+assert.equal(elements.downloadReview.disabled,false);
+elements.downloadReview.listeners.click();
+assert.equal(clicked,true);
+assert.equal(downloaded.commitment_sha256,proof.agent_bundle.commitment_sha256);
+assert.equal(downloaded.signed,false);assert.equal(downloaded.submitted,false);
+assert.equal(downloaded.captured_state,'Revoked');
+console.log('PASS: unsigned review draft controls, exact digest and no submitted/signed flags (mock DOM).');

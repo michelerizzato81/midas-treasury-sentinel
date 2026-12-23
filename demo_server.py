@@ -25,7 +25,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/':
             data=(ROOT/'index.html').read_bytes();kind='text/html; charset=utf-8'
         elif self.path=='/health':
-            data=b'{"status":"ok","version":"0.4","mode":"read-only testnet demo"}';kind='application/json'
+            data=b'{"status":"ok","version":"0.5","mode":"read-only testnet demo"}';kind='application/json'
         elif self.path=='/api/payment':
             data=json.dumps(check()).encode();kind='application/json'
         else:

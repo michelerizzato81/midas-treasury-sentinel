@@ -19,7 +19,7 @@ def verify(proof):
     inactive=simulate(operator,'is_active',pid,AuthMode.ENFORCE)
     assert not inactive.error and scval.to_native(inactive.results[0].xdr) is False
     assert p['state']==['Revoked'] and p['stroops']==5_000_000 and p['recipient'].address==reviewer
-    out={'contract_id':contract,'ledger':inactive.latest_ledger,'state':p['state'][0],'active':False,'proposal_stroops':p['stroops'],'evidence_digest':p['evidence'].hex(),'expires':p['expires'],'transactions':{},'policy_checks':{}}
+    out={'contract_id':contract,'ledger':inactive.latest_ledger,'state':p['state'][0],'active':False,'proposal_stroops':p['stroops'],'recipient':p['recipient'].address,'evidence_digest':p['evidence'].hex(),'expires':p['expires'],'transactions':{},'policy_checks':{}}
     for name,item in proof['transactions'].items():
         t=rpc.get_transaction(item['hash'])
         assert t.status==GetTransactionStatus.SUCCESS and t.ledger==item['ledger']
@@ -30,6 +30,9 @@ def verify(proof):
         s=simulate(src,fn,params,AuthMode.RECORD)
         assert s.error and 'Auth' not in s.error, (name,s.error)
         out['policy_checks'][name]={'passed':True,'error':s.error,'mode':'recording simulation to reach policy condition; no submission'}
+    if 'agent_bundle' in proof:
+        from review_bridge import verify_chain
+        out['agent_commitment_verified']=verify_chain(proof['agent_bundle'],out)
     out['scope']='Public readback and recording simulations only. Actual authorization rejection is separately tested with enforcing simulation; duplicate approval tested natively.'
     return out
 if __name__=='__main__':
