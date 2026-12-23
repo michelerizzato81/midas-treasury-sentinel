@@ -8,7 +8,7 @@ class DemoServerTests(unittest.TestCase):
  def tearDown(self):
   self.s.shutdown();self.s.server_close();self.t.join()
  def test_health(self):
-  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.6')
+  with urllib.request.urlopen(self.url+'/health') as r:self.assertEqual(json.load(r)['version'],'0.7')
  def test_index(self):
   with urllib.request.urlopen(self.url) as r:self.assertIn(b'Controlled Stellar payment',r.read())
  def test_no_file_serving(self):
@@ -22,3 +22,10 @@ class DemoServerTests(unittest.TestCase):
  def test_monitor_endpoint(self):
   with patch.object(d,'snapshot',return_value={'status':'FRESH','current':[],'alerts':[]}):
    with urllib.request.urlopen(self.url+'/api/monitor') as r:self.assertEqual(json.load(r)['status'],'FRESH')
+
+ def test_portfolio_endpoint(self):
+  with patch.object(d,'portfolio_snapshot',return_value={'status':'FRESH'}):
+   with urllib.request.urlopen(self.url+'/api/portfolio') as r:self.assertEqual(json.load(r)['status'],'FRESH')
+ def test_no_portfolio_query(self):
+  with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(self.url+'/api/portfolio?address=evil')
+  self.assertEqual(e.exception.code,404)

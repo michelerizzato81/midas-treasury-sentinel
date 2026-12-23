@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.7
+
+See [live portfolio and liquidity scenarios](README-v0.7.md). Historical milestones follow.
+
 # MIDAS – Stellar Treasury Sentinel v0.6
 
 See [v0.6 stress, receipt monitoring and external signing](README-v0.6.md). Historical milestones follow.

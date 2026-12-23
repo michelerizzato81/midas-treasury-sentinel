@@ -1,0 +1,33 @@
+{
+  "scope": "Synthetic walk-forward overlapping seven-day targets; no live validation, no probability claim. Naive baseline keeps current liquidity unchanged.",
+  "scenarios": [
+    {
+      "scenario": "steady_drain",
+      "origins": 77,
+      "model_mae_xlm": 0.0,
+      "naive_mae_xlm": 210.0,
+      "adverse_scenario_exceeded_count": 0
+    },
+    {
+      "scenario": "noisy_drain",
+      "origins": 77,
+      "model_mae_xlm": 153.47,
+      "naive_mae_xlm": 200.95,
+      "adverse_scenario_exceeded_count": 0
+    },
+    {
+      "scenario": "regime_reversal",
+      "origins": 77,
+      "model_mae_xlm": 168.18,
+      "naive_mae_xlm": 334.42,
+      "adverse_scenario_exceeded_count": 0
+    },
+    {
+      "scenario": "flat",
+      "origins": 77,
+      "model_mae_xlm": 0.0,
+      "naive_mae_xlm": 0.0,
+      "adverse_scenario_exceeded_count": 0
+    }
+  ]
+}

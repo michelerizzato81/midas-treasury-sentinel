@@ -1,0 +1,7 @@
+[Unit]
+Description=MIDAS native Testnet portfolio monitor
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/midas-stellar-demo/portfolio.py
+UMask=0077
+TimeoutStartSec=300

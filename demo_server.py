@@ -3,6 +3,7 @@ import argparse, datetime as dt, json, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from monitor import snapshot
+from portfolio import snapshot as portfolio_snapshot
 ROOT=Path(__file__).resolve().parent
 proof=json.loads((ROOT/'CONTROLLED_TESTNET.json').read_text())
 lock=threading.Lock()
@@ -26,11 +27,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/':
             data=(ROOT/'index.html').read_bytes();kind='text/html; charset=utf-8'
         elif self.path=='/health':
-            data=b'{"status":"ok","version":"0.6","mode":"read-only testnet demo"}';kind='application/json'
+            data=b'{"status":"ok","version":"0.7","mode":"read-only testnet demo"}';kind='application/json'
         elif self.path=='/api/payment':
             data=json.dumps(check()).encode();kind='application/json'
         elif self.path=='/api/monitor':
             data=json.dumps(snapshot()).encode();kind='application/json'
+        elif self.path=='/api/portfolio':
+            data=json.dumps(portfolio_snapshot()).encode();kind='application/json'
         else:
             self.send_error(404);return
         self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'");self.end_headers();self.wfile.write(data)

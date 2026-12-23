@@ -1,0 +1,21 @@
+127.0.0.1 - - [23/Dec/2026 14:47:09] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:47:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:47:09] "GET /api/monitor HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:47:10] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:47:10] "GET /memory.py HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:47:10] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:47:10] "GET /../state.db HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:47:10] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:47:10] "GET /CONTROLLED_TESTNET.json HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:47:10] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:47:10] "GET /api/payment?url=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:47:10] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:47:10] "GET /api/portfolio?address=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:47:11] "GET /api/payment HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:47:11] "GET /api/portfolio HTTP/1.1" 200 -
+----------------------------------------------------------------------
+Ran 109 tests in 7.128s
+
+OK
+PASS: unsigned review draft controls, exact digest and no submitted/signed flags (mock DOM).
+PASS: portfolio observation, native units, no valuation, stale content removed (mock DOM).

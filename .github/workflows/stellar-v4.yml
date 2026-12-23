@@ -1,7 +1,7 @@
-name: Stellar v0.6 validation
+name: Stellar v0.7 validation
 on:
   push:
-    branches: [stellar-sentinel-v0.4, stellar-sentinel-v0.5, stellar-sentinel-v0.6]
+    branches: [stellar-sentinel-v0.4, stellar-sentinel-v0.5, stellar-sentinel-v0.6, stellar-sentinel-v0.7]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,9 +14,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python render_v6.py
+      - run: python render_v7.py
       - run: python -m unittest -v
       - run: node test_review_ui.mjs
+      - run: node test_portfolio_ui.mjs
   soroban:
     runs-on: ubuntu-latest
     steps:
