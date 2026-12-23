@@ -1,3 +1,7 @@
+# MIDAS – Stellar Treasury Sentinel v0.4
+
+See [v0.4 human-review contract and private demo](README-v0.4.md). The verified v0.3 milestone remains below.
+
 # MIDAS – Stellar Treasury Sentinel v0.3
 
 **Evidence-first treasury monitoring for Stellar Testnet.** A read-only agent checks scoped invoice reconciliation, tracks incident lifecycles across process restarts and allows a trained ML model to route natural-language questions to deterministic report tools. Separately, a disposable-account harness proves that a real Testnet payment can be made and reconciled.

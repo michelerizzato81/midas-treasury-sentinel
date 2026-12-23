@@ -8,3 +8,7 @@ __pycache__/
 *.sqlite*
 private/
 *.key
+
+contracts/**/target/
+llm/node_modules/
+llm/.cache/

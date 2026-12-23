@@ -1,0 +1,15 @@
+127.0.0.1 - - [23/Dec/2026 14:01:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET /memory.py HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET /../state.db HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET /CONTROLLED_TESTNET.json HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] code 404, message Not Found
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET /api/payment?url=evil HTTP/1.1" 404 -
+127.0.0.1 - - [23/Dec/2026 14:01:48] "GET /api/payment HTTP/1.1" 200 -
+----------------------------------------------------------------------
+Ran 60 tests in 6.927s
+
+OK

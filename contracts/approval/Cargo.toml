@@ -1,0 +1,22 @@
+[package]
+name = "midas-approval"
+version = "0.4.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "=23.0.3"
+
+[dev-dependencies]
+soroban-sdk = { version = "=23.0.3", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
